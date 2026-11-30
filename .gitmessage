@@ -1,0 +1,16 @@
+# commit-message-format: gitmoji
+#
+# <gitmoji> [(scope): ]<subject>
+#
+# Use a valid Unicode gitmoji and a non-empty, sentence-case subject.
+# Keep the header within 100 characters; do not end the subject with a period.
+# If a scope is used, write it in lowercase.
+#
+# Examples:
+# ✨ Add a feature
+# 🐛 Fix a bug
+# 🔨 Update development tooling
+#
+# Separate an optional body and footer from the preceding section with a blank
+# line. Keep body and footer lines within 100 characters.
+# Explain why the change was made and include any required trailers.
