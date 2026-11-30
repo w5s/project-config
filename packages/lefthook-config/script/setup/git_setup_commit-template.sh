@@ -8,6 +8,7 @@ if is_falsy "${LEFTHOOK_GITMESSAGE_ENABLED:-true}"; then
   exit 0
 fi
 
+# cSpell:words toplevel
 repo_root="$(git rev-parse --show-toplevel)"
 if [[ ! -f "$repo_root/$LEFTHOOK_GITMESSAGE_FILENAME" ]]; then
   log info "(skip) no .gitmessage found"
