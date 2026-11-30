@@ -14,10 +14,45 @@ export interface ToolVersionsOption extends Omit<FileOptions, 'path' | 'update'>
   readonly update?: ((content: ToolVersions | undefined) => ToolVersions | undefined) | undefined;
 }
 
+/**
+ * Reads and updates tool versions from a file.
+ *
+ * @example
+ * ```ts
+ * await toolVersions({
+ *   path: '.tool-versions',
+ *   update: (content) => {
+ *     return {
+ *       ...content,
+ *       node: '18.15.0',
+ *     };
+ *   },
+ * });
+ * ```
+ * @param options
+ */
 export function toolVersions(options: ToolVersionsOption) {
   return file(toFileOption(options));
 }
 
+/**
+ * Reads and updates tool versions from a file synchronously.
+ *
+ * @example
+ * ```ts
+ * toolVersionsSync({
+ *   path: '.tool-versions',
+ *   update: (content) => {
+ *     return {
+ *       ...content,
+ *       node: '18.15.0',
+ *     };
+ *   },
+ * });
+ * ```
+ *
+ * @param options
+ */
 export function toolVersionsSync(options: ToolVersionsOption) {
   return fileSync(toFileOption(options));
 }

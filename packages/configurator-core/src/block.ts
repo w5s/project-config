@@ -78,6 +78,14 @@ const matchLast = (string: string, regexp: RegExp) => {
  * ...
  * marker(markerEnd)
  *
+ * @example
+ * ```ts
+ * await block({
+ *   block: 'content',
+ *   path: 'file.txt',
+ * });
+ * ```
+ *
  * @param options
  */
 export function block(options: BlockOptions) {
@@ -90,6 +98,14 @@ export function block(options: BlockOptions) {
  * marker(markerBegin)
  * ...
  * marker(markerEnd)
+ *
+ * @example
+ * ```ts
+ * blockSync({
+ *   block: 'content',
+ *   path: 'file.txt',
+ * });
+ * ```
  *
  * @param options
  */
