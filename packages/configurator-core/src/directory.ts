@@ -11,7 +11,7 @@ export interface DirectoryOptions {
   /**
    * File permissions
    */
-  readonly mode?: FileMode;
+  readonly mode?: FileMode | undefined;
 
   /**
    * Directory path

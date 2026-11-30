@@ -11,12 +11,12 @@ export interface FileOptions {
   /**
    * File encoding
    */
-  readonly encoding?: BufferEncoding;
+  readonly encoding?: BufferEncoding | undefined;
 
   /**
    * File permissions
    */
-  readonly mode?: FileMode;
+  readonly mode?: FileMode | undefined;
 
   /**
    * File path
