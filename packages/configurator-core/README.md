@@ -25,6 +25,28 @@ npm install --save-dev @w5s/configurator-core
 ```
 <!-- AUTO-GENERATED-CONTENT:END -->
 
+### Templates
+
+`template()` and `templateSync()` render a UTF-8 Handlebars template into a
+destination file:
+
+```ts
+await template({
+  mode: { owner: { read: true, write: true } },
+  path: 'config.txt',
+  src: 'templates/config.hbs',
+  variables: { name: 'project' },
+});
+```
+
+Missing variables cause an error. HTML escaping is disabled for plain-text
+configuration files; callers must escape values for the target format. Use
+trusted templates and plain data. Existing files are only rewritten when their
+content changes, and their permissions are preserved unless `mode` is supplied.
+This is a core rendering API, not full Ansible template module compatibility:
+Ansible-specific variables, ownership, backups, validation and atomic writes
+are not supported.
+
 ## License
 <!-- AUTO-GENERATED-CONTENT:START (PKG_JSON:template=[${license}][license-url] © ${author}) -->
 [MIT][license-url] © Julien Polo <julien.polo@gmail.com>

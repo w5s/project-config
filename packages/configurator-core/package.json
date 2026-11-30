@@ -54,6 +54,7 @@
     "typecheck:src": "pnpm exec tsc --noEmit"
   },
   "dependencies": {
+    "handlebars": "^4.7.10",
     "yaml": "^2.9.0"
   },
   "devDependencies": {

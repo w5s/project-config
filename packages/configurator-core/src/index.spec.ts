@@ -20,6 +20,8 @@ describe('index', () => {
         'json',
         'jsonSync',
         'meta',
+        'template',
+        'templateSync',
         'toolVersions',
         'toolVersionsSync',
         'yaml',
