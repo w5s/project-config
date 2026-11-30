@@ -1,0 +1,8 @@
+# commit-message-format: conventional-commit
+#
+# <type>[optional scope][!]: <description>
+#
+# Explain why and any important context in an optional body.
+# Describe breaking changes with ! and/or a BREAKING CHANGE: footer.
+# Include any required project trailers after a blank line.
+# Examples: feat: add export; fix(parser): handle empty input

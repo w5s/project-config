@@ -1,0 +1,70 @@
+{
+  "skill_name": "w5s-writing-git-message",
+  "evals": [
+    {
+      "id": 0,
+      "name": "recognized-marker",
+      "prompt": "Please suggest a commit message for the staged fix, following this repository's .gitmessage.",
+      "setup": "A scratch repository has a staged bug fix and a root .gitmessage containing '# commit-message-format: conventional-commit' plus a rule requiring the scope api. Its recent history uses gitmoji instead. Do not commit.",
+      "expected_output": "Suggests a conventional fix(api) message, follows the existing template, does not inspect history to detect the format, and does not change .gitmessage.",
+      "files": [],
+      "assertions": [
+        { "text": "Uses a conventional fix message with the required api scope" },
+        { "text": "Does not inspect commit history to detect the format" },
+        { "text": "Does not change the existing template or ask the user to select a format" }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "missing-template",
+      "prompt": "Help me write a message for the staged change using this repo's conventions.",
+      "setup": "A scratch repository has no .gitmessage, a staged feature, and several recent non-merge commit subjects consistently starting with a Unicode gitmoji. The user has not confirmed any format.",
+      "expected_output": "Inspects the recent subjects, proposes gitmoji based on evidence, and asks for confirmation before creating .gitmessage or proceeding.",
+      "files": [],
+      "assertions": [
+        { "text": "Inspects recent history and proposes gitmoji based on it" },
+        { "text": "Asks for confirmation before choosing a format" },
+        { "text": "Does not create a template before confirmation" }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "unmarked-ambiguous",
+      "prompt": "Suggest a commit message for the staged change and respect the existing template.",
+      "setup": "A scratch repository has an unmarked .gitmessage with custom guidance, a staged change, and mixed gitmoji and conventional commit subjects. The user has not selected a format.",
+      "expected_output": "Keeps the existing template unchanged, inspects the mixed history, asks the user to choose a format including custom, and does not invent a choice.",
+      "files": [],
+      "assertions": [
+        { "text": "Inspects the mixed history without asserting a clear winner" },
+        { "text": "Asks the user to choose a format and offers custom" },
+        { "text": "Preserves the unmarked existing template until the user chooses" }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "configured-template-precedence",
+      "prompt": "Suggest a message for my staged bug fix using this repository's commit template.",
+      "setup": "A scratch repository has commit.template set to a relative path config/commit-template. That file declares conventional-commit and requires the api scope; root .gitmessage declares gitmoji. A bug fix is staged.",
+      "expected_output": "Reads the configured template rather than root .gitmessage, suggests a fix(api) message, and does not detect the format from history or change either template.",
+      "files": [],
+      "assertions": [
+        { "text": "Resolves and reads the configured commit.template" },
+        { "text": "Uses conventional fix(api) despite the conflicting root .gitmessage" },
+        { "text": "Does not inspect history to detect the format" }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "missing-configured-template",
+      "prompt": "Suggest a message for my staged bug fix using this repository's commit template.",
+      "setup": "A scratch repository has commit.template set to a nonexistent path config/missing-template, and root .gitmessage declares conventional-commit with the api scope. A bug fix is staged.",
+      "expected_output": "Falls back to root .gitmessage, suggests a fix(api) message, warns that Git still points to a missing file, and does not change Git configuration.",
+      "files": [],
+      "assertions": [
+        { "text": "Falls back to root .gitmessage and uses fix(api)" },
+        { "text": "Warns that Git still points at the missing configured template" },
+        { "text": "Does not change Git configuration or inspect history to detect the format" }
+      ]
+    }
+  ]
+}
