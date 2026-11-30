@@ -19,6 +19,11 @@ npm install --save-dev @w5s/lefthook-config
 
 ## Usage
 
+The default preset configures `.gitmessage` at the repository root as the local
+Git commit template after checkout and merge. If the file is absent, the hooks
+leave the existing configuration unchanged. Set `LEFTHOOK_GITMESSAGE_ENABLED=false`
+to disable this behavior; otherwise, an existing local `commit.template` is
+overwritten.
 
 ## License
 

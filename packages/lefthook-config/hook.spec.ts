@@ -17,6 +17,14 @@ describe('yaml presets', () => {
     expect(readPackageFile('hook/commit-msg/commitlint.yml')).toMatchSnapshot();
   });
 
+  it('hook/setup/setup.yml matches snapshot', () => {
+    expect(readPackageFile('hook/setup/setup.yml')).toMatchSnapshot();
+  });
+
+  it('hook/post-merge/gitmessage.yml matches snapshot', () => {
+    expect(readPackageFile('hook/post-merge/gitmessage.yml')).toMatchSnapshot();
+  });
+
   it('hook/pre-commit/eslint.yml matches snapshot', () => {
     expect(readPackageFile('hook/pre-commit/eslint.yml')).toMatchSnapshot();
   });

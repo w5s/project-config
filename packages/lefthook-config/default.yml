@@ -4,5 +4,6 @@
 # Do not extend both this preset and a fragment it already includes.
 extends:
   - node_modules/@w5s/lefthook-config/hook/commit-msg/commitlint.yml
+  - node_modules/@w5s/lefthook-config/hook/setup/setup.yml
   - node_modules/@w5s/lefthook-config/hook/pre-commit/eslint.yml
   - node_modules/@w5s/lefthook-config/hook/pre-commit/prettier.yml

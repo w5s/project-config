@@ -7,6 +7,7 @@ exports[`yaml presets > default.yml matches snapshot 1`] = `
 # Do not extend both this preset and a fragment it already includes.
 extends:
   - node_modules/@w5s/lefthook-config/hook/commit-msg/commitlint.yml
+  - node_modules/@w5s/lefthook-config/hook/setup/setup.yml
   - node_modules/@w5s/lefthook-config/hook/pre-commit/eslint.yml
   - node_modules/@w5s/lefthook-config/hook/pre-commit/prettier.yml
 "
@@ -17,6 +18,14 @@ exports[`yaml presets > hook/commit-msg/commitlint.yml matches snapshot 1`] = `
   commands:
     commitlint:
       run: bash node_modules/@w5s/lefthook-config/script/commit-msg/commitlint.sh "{1}"
+"
+`;
+
+exports[`yaml presets > hook/post-merge/gitmessage.yml matches snapshot 1`] = `
+"post-merge:
+  commands:
+    setup-commit-template:
+      run: bash node_modules/@w5s/lefthook-config/script/setup.sh
 "
 `;
 
@@ -37,5 +46,18 @@ exports[`yaml presets > hook/pre-commit/prettier.yml matches snapshot 1`] = `
     prettier:
       glob: '**/*.{ts,tsx,js,jsx,mts,mtsx,cts,ctsx,cjs,mjs,json,json5,md,mdx,yml,yaml,html,css,scss,less,vue,graphql}'
       run: bash node_modules/@w5s/lefthook-config/script/pre-commit/prettier.sh {staged_files}
+"
+`;
+
+exports[`yaml presets > hook/setup/setup.yml matches snapshot 1`] = `
+"post-checkout:
+  commands:
+    setup:
+      run: bash node_modules/@w5s/lefthook-config/script/setup.sh
+
+post-merge:
+  commands:
+    setup:
+      run: bash node_modules/@w5s/lefthook-config/script/setup.sh
 "
 `;
