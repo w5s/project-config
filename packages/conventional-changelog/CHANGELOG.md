@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.35.0](https://github.com/w5s/project-config/compare/@w5s/conventional-changelog@3.34.0...@w5s/conventional-changelog@3.35.0) (2026-12-01)
+
+### ✨ Features
+
+- Update format and lint scripts to use managed-script across multiple packages ([9f03a41](https://github.com/w5s/project-config/commit/9f03a41))
+
+**Note:** Version bump only for package @w5s/conventional-changelog
+
 # [3.34.0](https://github.com/w5s/project-config/compare/@w5s/conventional-changelog@3.33.0...@w5s/conventional-changelog@3.34.0) (2026-11-23)
 
 ### ✨ Features

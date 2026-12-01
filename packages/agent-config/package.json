@@ -1,6 +1,6 @@
 {
   "name": "@w5s/agent-config",
-  "version": "1.0.0-alpha.1",
+  "version": "1.0.0-alpha.2",
   "private": true,
   "description": "Agent config developed in this repository. Skill directories live in ./skills (symlinked from the repository root ./skills folder).",
   "homepage": "https://github.com/w5s/project-config/blob/main/packages/agent-config#readme",
@@ -43,7 +43,9 @@
     {
       "source": "anthropics/skills",
       "ref": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
-      "skills": ["skill-creator"]
+      "skills": [
+        "skill-creator"
+      ]
     }
   ]
 }

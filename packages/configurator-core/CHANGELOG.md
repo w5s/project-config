@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.24.0](https://github.com/w5s/project-config/compare/@w5s/configurator-core@1.23.0...@w5s/configurator-core@1.24.0) (2026-12-01)
+
+### ✨ Features
+
+- Add Handlebars template rendering functions and update README ([fb903d6](https://github.com/w5s/project-config/commit/fb903d6)) 
+- Update format and lint scripts to use managed-script across multiple packages ([9f03a41](https://github.com/w5s/project-config/commit/9f03a41))
+
+**Note:** Version bump only for package @w5s/configurator-core
+
 # [1.23.0](https://github.com/w5s/project-config/compare/@w5s/configurator-core@1.22.0...@w5s/configurator-core@1.23.0) (2026-11-23)
 
 ### ✨ Features

@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-alpha.2](https://github.com/w5s/project-config/compare/@w5s/agent-config@1.0.0-alpha.1...@w5s/agent-config@1.0.0-alpha.2) (2026-12-01)
+
+### ✨ Features
+
+- Add Git commit message templates and evaluation scenarios for improved guidance ([d984585](https://github.com/w5s/project-config/commit/d984585)) 
+- Add using-git-worktrees agent skill ([96b22da](https://github.com/w5s/project-config/commit/96b22da)) 
+- Update format and lint scripts to use managed-script across multiple packages ([9f03a41](https://github.com/w5s/project-config/commit/9f03a41)) 
+
+### 🐛 Bug Fixes
+
+- Fix the trigger and optimize git-worktree-manager skill ([c64dbb8](https://github.com/w5s/project-config/commit/c64dbb8))
+
+**Note:** Version bump only for package @w5s/agent-config
+
 # 1.0.0-alpha.1 (2026-11-23)
 
 **Note:** Version bump only for package @w5s/agent-config

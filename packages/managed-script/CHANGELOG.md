@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-alpha.6](https://github.com/w5s/project-config/compare/@w5s/managed-script@1.0.0-alpha.5...@w5s/managed-script@1.0.0-alpha.6) (2026-12-01)
+
+### ✨ Features
+
+- Add support for ancestor package configuration loading in ConfigLoader ([af736a9](https://github.com/w5s/project-config/commit/af736a9)) 
+- Update format and lint scripts to use managed-script across multiple packages ([9f03a41](https://github.com/w5s/project-config/commit/9f03a41))
+
+**Note:** Version bump only for package @w5s/managed-script
+
 # [1.0.0-alpha.5](https://github.com/w5s/project-config/compare/@w5s/managed-script@1.0.0-alpha.4...@w5s/managed-script@1.0.0-alpha.5) (2026-11-23)
 
 ### ✨ Features

@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [7.3.0](https://github.com/w5s/project-config/compare/@w5s/eslint-config@7.2.0...@w5s/eslint-config@7.3.0) (2026-12-01)
+
+### ✨ Features
+
+- Update format and lint scripts to use managed-script across multiple packages ([9f03a41](https://github.com/w5s/project-config/commit/9f03a41)) 
+
+### 🐛 Bug Fixes
+
+- Add restriction for for...in statements to encourage use of for...of ([8961f29](https://github.com/w5s/project-config/commit/8961f29))
+
+**Note:** Version bump only for package @w5s/eslint-config
+
 # [7.2.0](https://github.com/w5s/project-config/compare/@w5s/eslint-config@7.1.2...@w5s/eslint-config@7.2.0) (2026-11-23)
 
 ### ✨ Features

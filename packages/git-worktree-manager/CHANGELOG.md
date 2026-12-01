@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.2.0](https://github.com/w5s/project-config/compare/@w5s/git-worktree-manager@1.1.0...@w5s/git-worktree-manager@1.2.0) (2026-12-01)
+
+### ✨ Features
+
+- Update format and lint scripts to use managed-script across multiple packages ([9f03a41](https://github.com/w5s/project-config/commit/9f03a41))
+
+**Note:** Version bump only for package @w5s/git-worktree-manager
+
 # 1.1.0 (2026-11-23)
 
 ### ✨ Features
