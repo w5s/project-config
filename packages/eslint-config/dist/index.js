@@ -192,7 +192,10 @@ const restrictedImportPaths = Object.freeze([
 *
 * @see https://eslint.org/docs/latest/rules/no-restricted-syntax
 */
-const restrictedSyntax = Object.freeze([]);
+const restrictedSyntax = Object.freeze([{
+	message: "for...in also walks inherited properties. Use for...of over Object.keys() or Object.entries().",
+	selector: "ForInStatement"
+}]);
 // src/internal/lazy.ts
 function lazy(fn) {
 	let isSet = false;
