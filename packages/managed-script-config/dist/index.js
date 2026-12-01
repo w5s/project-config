@@ -37,7 +37,7 @@ const config = defineConfig({ scripts: {
 const meta = Object.freeze({
 	buildNumber: 0,
 	name: "@w5s/managed-script-config",
-	version: "1.0.0-alpha.5"
+	version: "1.0.0-alpha.6"
 });
 export { config as default, meta };
 

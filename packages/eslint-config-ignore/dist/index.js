@@ -308,7 +308,7 @@ async function eslintIgnores(options = {}) {
 const meta = Object.freeze({
 	buildNumber: 0,
 	name: "@w5s/eslint-config-ignore",
-	version: "1.34.1"
+	version: "1.35.0"
 });
 export { eslintIgnores as default, eslintIgnores, meta };
 
