@@ -617,7 +617,8 @@ async function githubActions(options = {}) {
 			...recommended ? recommendedConfig.rules : {},
 			...stylistic.enabled ? {
 				...stylisticConfig.rules,
-				"github-actions/action-name-casing": "off"
+				"github-actions/action-name-casing": "off",
+				"github-actions/step-name-casing": "off"
 			} : {},
 			...rules
 		}
