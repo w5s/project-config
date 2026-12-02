@@ -30,7 +30,7 @@ concurrency:
 
 jobs:
   release:
-    name: Validate and publish
+    name: Release
     runs-on: ubuntu-latest
     timeout-minutes: 20
     if: github.event.head_commit.author.name != 'machine-user' # prevent loop
