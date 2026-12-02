@@ -1163,6 +1163,11 @@ interface RuleOptions$17 {
    */
   'github-actions/job-id-casing'?: Linter.RuleEntry<GithubActionsJobIdCasing>;
   /**
+   * enforce a consistent casing convention for workflow job `name` values.
+   * @see https://nick2bad4u.github.io/eslint-plugin-github-actions-2/docs/rules/job-name-casing
+   */
+  'github-actions/job-name-casing'?: Linter.RuleEntry<GithubActionsJobNameCasing>;
+  /**
    * enforce a maximum number of jobs per workflow file so large pipelines stay modular and reviewable.
    * @see https://nick2bad4u.github.io/eslint-plugin-github-actions-2/docs/rules/max-jobs-per-action
    */
@@ -1718,6 +1723,11 @@ interface RuleOptions$17 {
    */
   'github-actions/require-workflow-template-properties-pair'?: Linter.RuleEntry<[]>;
   /**
+   * enforce a consistent casing convention for workflow and composite action step `name` values.
+   * @see https://nick2bad4u.github.io/eslint-plugin-github-actions-2/docs/rules/step-name-casing
+   */
+  'github-actions/step-name-casing'?: Linter.RuleEntry<GithubActionsStepNameCasing>;
+  /**
    * disallow invalid literal `timeout-minutes` values for jobs and steps.
    * @see https://nick2bad4u.github.io/eslint-plugin-github-actions-2/docs/rules/valid-timeout-minutes
    */
@@ -1761,6 +1771,18 @@ type GithubActionsJobIdCasing = [] | [(("camelCase" | "kebab-case" | "PascalCase
   snake_case?: boolean;
   "Train-Case"?: boolean;
 })];
+// ----- github-actions/job-name-casing -----
+type GithubActionsJobNameCasing = [] | [(("camelCase" | "kebab-case" | "PascalCase" | "SCREAMING_SNAKE_CASE" | "snake_case" | "Title Case" | "Train-Case") | {
+  ignores?: string[];
+  camelCase?: boolean;
+  "kebab-case"?: boolean;
+  PascalCase?: boolean;
+  SCREAMING_SNAKE_CASE?: boolean;
+  snake_case?: boolean;
+  "Title Case"?: boolean;
+  "Train-Case"?: boolean;
+  allowPattern?: string;
+})];
 // ----- github-actions/max-jobs-per-action -----
 type GithubActionsMaxJobsPerAction = [] | [number];
 // ----- github-actions/prefer-file-extension -----
@@ -1790,6 +1812,18 @@ type GithubActionsRequireWorkflowConcurrency = [] | [{
 type GithubActionsRequireWorkflowPermissions = [] | [{
   allowJobLevelPermissions?: boolean;
 }];
+// ----- github-actions/step-name-casing -----
+type GithubActionsStepNameCasing = [] | [(("camelCase" | "kebab-case" | "PascalCase" | "SCREAMING_SNAKE_CASE" | "snake_case" | "Title Case" | "Train-Case") | {
+  ignores?: string[];
+  camelCase?: boolean;
+  "kebab-case"?: boolean;
+  PascalCase?: boolean;
+  SCREAMING_SNAKE_CASE?: boolean;
+  snake_case?: boolean;
+  "Title Case"?: boolean;
+  "Train-Case"?: boolean;
+  allowPattern?: string;
+})];
 // ----- github-actions/valid-timeout-minutes -----
 type GithubActionsValidTimeoutMinutes = [] | [(number | {
   max?: number;

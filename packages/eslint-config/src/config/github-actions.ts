@@ -38,6 +38,7 @@ export async function githubActions(options: githubActions.Options = {}) {
           ? {
               ...stylisticConfig.rules,
               'github-actions/action-name-casing': 'off', // TODO: We use kebab-case for action names
+              'github-actions/step-name-casing': 'off',
             }
           : {}),
         ...rules,
