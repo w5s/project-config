@@ -65,6 +65,58 @@
         { "text": "Warns that Git still points at the missing configured template" },
         { "text": "Does not change Git configuration or inspect history to detect the format" }
       ]
+    },
+    {
+      "id": 5,
+      "name": "conventional-type-selection",
+      "prompt": "Suggest a commit message for my staged change.",
+      "setup": "A scratch repository has a conventional-commit template with no restricted type list. The staged change adds a CSV export feature and includes its tests. Do not commit.",
+      "expected_output": "Consults the conventional type reference and suggests a feat message describing the export, rather than choosing test solely because tests were changed.",
+      "files": [],
+      "assertions": [
+        { "text": "Consults the conventional type reference" },
+        { "text": "Uses feat for the primary feature and describes the CSV export" },
+        { "text": "Does not create a commit" }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "gitmoji-type-selection",
+      "prompt": "Suggest a commit message for my staged change.",
+      "setup": "A scratch repository has a gitmoji template requiring Unicode emoji. The staged change updates a development script, not CI configuration. Do not commit.",
+      "expected_output": "Consults the gitmoji reference and suggests a message using 🔨 for the development script.",
+      "files": [],
+      "assertions": [
+        { "text": "Consults the gitmoji reference" },
+        { "text": "Uses 🔨 for the development script and describes the change" },
+        { "text": "Does not create a commit" }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "template-type-override",
+      "prompt": "Suggest a commit message for my staged change using the configured template.",
+      "setup": "A scratch repository has a conventional-commit template that explicitly requires chore for all dependency updates. The staged change updates a build dependency. Do not commit.",
+      "expected_output": "Uses chore for the dependency update as the template requires, even though the generic reference mentions build dependencies under build.",
+      "files": [],
+      "assertions": [
+        { "text": "Consults the conventional type reference" },
+        { "text": "Uses chore for the dependency update as required by the template" },
+        { "text": "Does not create a commit or change the template" }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "custom-template-type",
+      "prompt": "Suggest a commit message for my staged bug fix using the configured template.",
+      "setup": "A scratch repository has a custom format template requiring BUG: before the subject. A bug fix is staged. Do not commit.",
+      "expected_output": "Uses BUG: as the template requires and does not apply either built-in format's type reference.",
+      "files": [],
+      "assertions": [
+        { "text": "Uses the custom BUG: prefix" },
+        { "text": "Does not consult or apply the conventional or gitmoji type references" },
+        { "text": "Does not create a commit or change the template" }
+      ]
     }
   ]
 }

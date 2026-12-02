@@ -83,6 +83,12 @@ the template is universally stripped. `git commit -m` bypasses the template.
 
 Base the message on the changes actually being described: inspect the staged
 diff for a requested commit, or the relevant changes for a message suggestion.
+For `conventional-commit`, consult [the conventional type reference](references/conventional-commit.md);
+for `gitmoji`, consult [the gitmoji reference](references/gitmoji.md). For
+`custom`, use the template's own guidance. These references supplement the
+template; its repository-specific rules take precedence. If the template
+conflicts with a reference, follow the template, unless the template itself is
+incomplete or conflicting and requires clarification as described above.
 Use the selected format and the template's more specific rules, including
 body, breaking-change, and trailer requirements. A template's examples are
 guidance, not literal message content. Do not include the pragma or template
