@@ -186,8 +186,8 @@ importers:
   .:
     devDependencies:
       '@commitlint/cli':
-        specifier: 21.2.4
-        version: 21.2.4(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3)
+        specifier: 21.3.0
+        version: 21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3)
       '@lerna-lite/cli':
         specifier: 5.9.0
         version: 5.9.0(@lerna-lite/publish@5.9.0(@types/node@26.6.11)(conventional-commits-filter@6.0.1)(supports-color@7.2.0))(@lerna-lite/version@5.9.0(@lerna-lite/publish@5.9.0(@types/node@26.6.11)(conventional-commits-filter@6.0.1)(supports-color@7.2.0))(@types/node@26.6.11)(conventional-commits-filter@6.0.1))(@types/node@26.6.11)
@@ -298,7 +298,7 @@ importers:
     dependencies:
       '@commitlint/cli':
         specifier: ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0
-        version: 21.2.4(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3)
+        version: 21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3)
       '@commitlint/types':
         specifier: ^21.0.0
         version: 21.3.0
@@ -307,8 +307,8 @@ importers:
         version: link:../conventional-changelog
     devDependencies:
       '@commitlint/lint':
-        specifier: 21.2.4
-        version: 21.2.4
+        specifier: 21.3.0
+        version: 21.3.0
       '@w5s/tsdown-config':
         specifier: workspace:*
         version: link:../tsdown-config
@@ -523,7 +523,7 @@ importers:
     dependencies:
       '@commitlint/cli':
         specifier: ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0
-        version: 21.2.4(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3)
+        version: 21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3)
       eslint:
         specifier: '>=8.0.0'
         version: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -668,8 +668,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@commitlint/cli@21.2.4':
-    resolution: {integrity: sha512-g3M/wrQdElqGH5vROIeL2QiYIxrzqUkhCgsDyDlWfKEyQdCt10OyMB28W2cJtpZ+VNGMvmaN923infr1hOfyrg==}
+  '@commitlint/cli@21.3.0':
+    resolution: {integrity: sha512-64hJOwbVJJHG22QtHtJyyvksh9cvNN8fS6LhazEayjaR0vY20uug9RL5wMqyA7FV5sqfXC5PunyPMsxHqATRPA==}
     engines: {node: '>=22.12.0'}
     hasBin: true
 
@@ -695,10 +695,6 @@ packages:
 
   '@commitlint/is-ignored@21.3.0':
     resolution: {integrity: sha512-YF13lm57pxSN++LklBZmrAMOPAJSm/jNm3ictyRoFw2Zro7d9cMRttQ4pLKPE+UVHzbUCq+hVrZKtH9hGKG9gw==}
-    engines: {node: '>=22.12.0'}
-
-  '@commitlint/lint@21.2.4':
-    resolution: {integrity: sha512-HR8SGl1oEGfi/cqyBipanVY0a9CfEzIcJjPC37t7oQedaUUngw3d5E17g5Cfr2S3p6KsZM7UOHFq5fXHLRh7DQ==}
     engines: {node: '>=22.12.0'}
 
   '@commitlint/lint@21.3.0':
@@ -6609,7 +6605,7 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@commitlint/cli@21.2.4(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3)':
+  '@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@commitlint/format': 21.3.0
@@ -6650,13 +6646,6 @@ snapshots:
     dependencies:
       '@commitlint/types': 21.3.0
       semver: 7.8.6
-
-  '@commitlint/lint@21.2.4':
-    dependencies:
-      '@commitlint/is-ignored': 21.3.0
-      '@commitlint/parse': 21.3.0
-      '@commitlint/rules': 21.3.0
-      '@commitlint/types': 21.3.0
 
   '@commitlint/lint@21.3.0':
     dependencies:
