@@ -53,7 +53,7 @@
     ]
   },
   "devDependencies": {
-    "@commitlint/cli": "21.2.4",
+    "@commitlint/cli": "21.3.0",
     "@lerna-lite/cli": "5.9.0",
     "@lerna-lite/publish": "5.9.0",
     "@types/node": "26.6.11",
