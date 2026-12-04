@@ -12,7 +12,7 @@ export async function main() {
 
   // Always sync the generic .agents/skills directory; append only specifically detected agents.
   const agentList = ['universal', ...(await skillsAgentList())];
-  await npmExec($)('skills', ['experimental_sync', '--yes', '--agent', ...agentList]);
+  await npmExec($)('skills', ['sync', '--yes', '--agent', ...agentList]);
 }
 
 if (import.meta.main) await main();

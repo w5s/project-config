@@ -55,7 +55,7 @@ async function main() {
 	if (isCI() || !isUsingSkills) return;
 	const agentList = ["universal", ...await skillsAgentList()];
 	await npmExec($)("skills", [
-		"experimental_sync",
+		"sync",
 		"--yes",
 		"--agent",
 		...agentList
