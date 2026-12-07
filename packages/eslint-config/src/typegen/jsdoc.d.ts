@@ -1104,6 +1104,13 @@ type JsdocRequireThrows = []|[{
   })[]
   
   exemptedBy?: string[]
+  
+  publicOnly?: (boolean | {
+    ancestorsOnly?: boolean
+    cjs?: boolean
+    esm?: boolean
+    window?: boolean
+  })
 }]
 // ----- jsdoc/require-yields -----
 type JsdocRequireYields = []|[{
