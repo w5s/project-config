@@ -23,7 +23,7 @@ describe(npmRunAll, () => {
     // @ts-expect-error minimal shell stub for testing purposes
     await npmRunAll(shell)('prepare');
 
-    expect(shell).toHaveBeenCalledWith(expect.anything(), 'prepare');
+    expect(shell).toHaveBeenCalledWith(expect.anything(), 'prepare', ':');
     expect(npmRunAllTasks).not.toHaveBeenCalled();
   });
 
