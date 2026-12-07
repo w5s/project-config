@@ -49,5 +49,9 @@ export const config: UserConfig = defineConfig({
       args: [scriptDir('test.js')],
       runner: 'node',
     },
+    typecheck: {
+      args: [scriptDir('typecheck.js')],
+      runner: 'node',
+    },
   },
 });

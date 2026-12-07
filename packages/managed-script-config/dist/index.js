@@ -44,6 +44,10 @@ const config = defineConfig({ scripts: {
 	test: {
 		args: [scriptDir("test.js")],
 		runner: "node"
+	},
+	typecheck: {
+		args: [scriptDir("typecheck.js")],
+		runner: "node"
 	}
 } });
 // src/meta.ts
