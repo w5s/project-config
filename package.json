@@ -54,8 +54,8 @@
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
-    "@lerna-lite/cli": "5.9.0",
-    "@lerna-lite/publish": "5.9.0",
+    "@lerna-lite/cli": "5.9.1",
+    "@lerna-lite/publish": "5.9.1",
     "@types/node": "26.6.11",
     "@types/parse-gitignore": "1.0.2",
     "@w5s/agent-config": "workspace:*",
