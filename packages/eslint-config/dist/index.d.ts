@@ -10754,8 +10754,8 @@ type StyleYieldStarSpacing = [] | [(("before" | "after" | "both" | "neither") | 
   before?: boolean;
   after?: boolean;
 })];
-export declare function stylistic(options?: stylistic.Options): Promise<[Config, Config]>;
-export declare namespace stylistic {
+declare function stylistic$1(options?: stylistic$1.Options): Promise<[Config, Config]>;
+declare namespace stylistic$1 {
   interface Options extends Pick<PluginOptionsBase<Rules>, 'rules'>, StylisticParameters {}
   type Rules = RuleOptions$6;
 }
@@ -16318,7 +16318,7 @@ export interface DefineConfigOptions extends ignores.Options {
     'perfectionist'?: boolean | perfectionist.Options | undefined;
     'react'?: boolean | react.Options | undefined;
     'regexp'?: boolean | regexp.Options | undefined;
-    'stylistic'?: boolean | stylistic.Options | undefined;
+    'stylistic'?: boolean | stylistic$1.Options | undefined;
     'test'?: boolean | test.Options | undefined;
     'toml'?: boolean | toml.Options | undefined;
     'ts'?: boolean | ts.Options | undefined;
@@ -16361,5 +16361,5 @@ export declare const restrictedImportPaths: Readonly<RestrictedImportPaths>;
  * @see https://eslint.org/docs/latest/rules/no-restricted-syntax
  */
 export declare const restrictedSyntax: Readonly<RestrictedSyntax>;
-export {};
+export { stylistic$1 as stylistic };
 //# sourceMappingURL=index.d.ts.map
