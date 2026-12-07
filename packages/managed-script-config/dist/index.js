@@ -16,15 +16,15 @@ const config = defineConfig({ scripts: {
 		args: [scriptDir("prepare.js")],
 		runner: "node"
 	},
-	"prepare:gitmodules": {
+	"prepare/gitmodules": {
 		args: [scriptDir("prepare", "gitmodules.js")],
 		runner: "node"
 	},
-	"prepare:lefthook": {
+	"prepare/lefthook": {
 		args: [scriptDir("prepare", "lefthook.js")],
 		runner: "node"
 	},
-	"prepare:skills": {
+	"prepare/skills": {
 		args: [scriptDir("prepare", "skills.js")],
 		runner: "node"
 	},

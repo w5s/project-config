@@ -19,19 +19,19 @@
     "skills"
   ],
   "scripts": {
-    "build": "pnpm run \"/^build:.*/\"",
-    "build:skills": "node scripts/sync-skill-metadata.ts",
-    "build:vendored-cli": "node scripts/sync-vendored-cli.ts",
-    "clean": "pnpm run \"/^clean:.*/\"",
-    "clean:empty": ":",
+    "build": "pnpm run \"/^build\\/.*/\"",
+    "build/skills": "node scripts/sync-skill-metadata.ts",
+    "build/vendored-cli": "node scripts/sync-vendored-cli.ts",
+    "clean": "pnpm run \"/^clean\\/.*/\"",
+    "clean/empty": ":",
     "format": "managed-script",
-    "format:src": "pnpm exec eslint . --fix",
+    "format/src": "pnpm exec eslint . --fix",
     "lint": "managed-script",
-    "lint:src": "pnpm exec eslint .",
-    "test": "pnpm run \"/^test:.*/\"",
-    "test:src": "pnpm exec vitest run",
-    "typecheck": "pnpm run \"/^typecheck:.*/\"",
-    "typecheck:src": "pnpm exec tsc --noEmit"
+    "lint/src": "pnpm exec eslint .",
+    "test": "pnpm run \"/^test\\/.*/\"",
+    "test/src": "pnpm exec vitest run",
+    "typecheck": "pnpm run \"/^typecheck\\/.*/\"",
+    "typecheck/src": "pnpm exec tsc --noEmit"
   },
   "devDependencies": {
     "@w5s/git-worktree-manager": "workspace:*"
