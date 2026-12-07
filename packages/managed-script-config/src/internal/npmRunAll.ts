@@ -24,16 +24,16 @@ import { npmCommandOrThrow } from './npmCommandOrThrow.js';
  * ```
  */
 export function npmRunAll(shell: ZXShell) {
-  return async (scriptPrefix: string): Promise<void> => {
+  return async (scriptPrefix: string, separator = ':'): Promise<void> => {
     const agent = await detectAgent();
     switch (agent) {
       case 'pnpm':
-        await shell`pnpm run "/^${scriptPrefix}:.*/"`;
+        await shell`pnpm run "/^${scriptPrefix}${separator}.*\/"`;
         return;
       default:
         // Fallback to npm-run-all2 for other package managers (npm, yarn, bun, ...)
         const { command: npmPath } = npmCommandOrThrow(agent, 'agent', []);
-        await npmRunAllTasks(`${scriptPrefix}:*`, {
+        await npmRunAllTasks(`${scriptPrefix}${separator}*`, {
           npmPath,
           parallel: true,
           printLabel: true,

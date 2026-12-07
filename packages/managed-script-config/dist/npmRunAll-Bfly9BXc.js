@@ -20,15 +20,15 @@ import { n as detectAgent, t as npmCommandOrThrow } from "./npmCommandOrThrow-D7
 * ```
 */
 function npmRunAll(shell) {
-	return async (scriptPrefix) => {
+	return async (scriptPrefix, separator = ":") => {
 		const agent = await detectAgent();
 		switch (agent) {
 			case "pnpm":
-				await shell`pnpm run "/^${scriptPrefix}:.*/"`;
+				await shell`pnpm run "/^${scriptPrefix}${separator}.*\/"`;
 				return;
 			default:
 				const { command: npmPath } = npmCommandOrThrow(agent, "agent", []);
-				await npmRunAllTasks(`${scriptPrefix}:*`, {
+				await npmRunAllTasks(`${scriptPrefix}${separator}*`, {
 					npmPath,
 					parallel: true,
 					printLabel: true,
@@ -41,4 +41,4 @@ function npmRunAll(shell) {
 }
 export { npmRunAll as t };
 
-//# sourceMappingURL=npmRunAll-CYA0yE5H.js.map
+//# sourceMappingURL=npmRunAll-Bfly9BXc.js.map
