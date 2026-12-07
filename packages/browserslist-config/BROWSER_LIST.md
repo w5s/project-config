@@ -1,4 +1,4 @@
-_Generated Automatically at Fri, 20 Nov 2026 17:39:48 GMT_
+_Generated Automatically at Mon, 07 Dec 2026 08:24:57 GMT_
 
 ### Desktop
 
@@ -11,8 +11,8 @@ _Generated Automatically at Fri, 20 Nov 2026 17:39:48 GMT_
 
 ### Mobile
 
-- Chrome for Android (157)
-- Firefox for Android (160)
+- Chrome for Android (158)
+- Firefox for Android (161)
 - UC Browser (15.5)
 - Safari for iOS (27.0, 26.6, 26.5, 26.3, 26.2, 18.5-18.7, 16.6-16.7)
 - Opera Mobile (80)
