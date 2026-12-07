@@ -21,6 +21,10 @@ const config = defineConfig({ scripts: {
 		args: [scriptDir("build.js")],
 		runner: "node"
 	},
+	clean: {
+		args: [scriptDir("clean.js")],
+		runner: "node"
+	},
 	format: {
 		args: [scriptDir("format.js")],
 		runner: "node"
