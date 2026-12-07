@@ -392,8 +392,8 @@ importers:
         specifier: ~9.0.0
         version: 9.0.0(supports-color@7.2.0)
       '@next/eslint-plugin-next':
-        specifier: ~16.4.0
-        version: 16.4.6(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))
+        specifier: ~16.5.0
+        version: 16.5.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))
       '@stylistic/eslint-plugin':
         specifier: ~6.0.0
         version: 6.0.1(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -1338,8 +1338,8 @@ packages:
     resolution: {integrity: sha512-d4UrWge/LbkWbBDxVnNmLKsYww1HP5f6l9M1b2qY6Hb8jF/vus3pgdSG45BIKIOimQqppSvro1ZYAm71a9MitA==}
     engines: {node: ^22.17.0 || >=24.0.0}
 
-  '@next/eslint-plugin-next@16.4.6':
-    resolution: {integrity: sha512-HdqERVOafOD8JaUSAkwf9aSu/1rsHlkN8C5GcXYBH3C/z1MxBhZFxB5rz/xqMMRiIj7r9tIv8OCLQ9JWUxCvWA==}
+  '@next/eslint-plugin-next@16.5.0':
+    resolution: {integrity: sha512-WpkNiHa3W2b04siR9xO6cqeR93bn5KKxEL8Rilm2XY5Gd6+XPM9jewGhAbXknYlnehQ87nhbTDsbkcJcYXoCtw==}
 
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
@@ -7349,7 +7349,7 @@ snapshots:
       - '@types/node'
       - conventional-commits-filter
 
-  '@next/eslint-plugin-next@16.4.6(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))':
+  '@next/eslint-plugin-next@16.5.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))':
     dependencies:
       '@eslint-community/eslint-utils': 4.9.1(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))
       fast-glob: 3.3.1
