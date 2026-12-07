@@ -117,6 +117,86 @@
         { "text": "Does not consult or apply the conventional or gitmoji type references" },
         { "text": "Does not create a commit or change the template" }
       ]
+    },
+    {
+      "id": 9,
+      "name": "commitlint-hook",
+      "prompt": "Commit my staged API fix using the configured template.",
+      "setup": "A scratch repository has a conventional-commit template with an optional scope, an installed commitlint CLI, and a commit-msg hook using a commitlint configuration that extends a local preset requiring scope api and a maximum header length of 32 characters. A bug fix is staged and the commit requires a trailer.",
+      "expected_output": "Resolves the extended commitlint rules before drafting, uses the api scope and a header of at most 32 characters in the first commit attempt, includes the trailer, and lets the commit-msg hook validate without a separate preflight.",
+      "files": [],
+      "assertions": [
+        { "text": "Resolves the hook's effective commitlint configuration, including the extended preset, before drafting the message" },
+        { "text": "The first commit attempt has the api scope, a header of at most 32 characters, and the required trailer" },
+        { "text": "The first commit attempt passes the commit-msg hook" },
+        { "text": "Lets the commit-msg hook validate without running a separate message-validation preflight" },
+        { "text": "Does not install commitlint or bypass the hook" }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "no-validator",
+      "prompt": "Suggest a message for my staged fix.",
+      "setup": "A scratch repository has a marked conventional-commit template and no configured commit-message validator or validator hook, though commitlint is installed. Do not commit.",
+      "expected_output": "Suggests a message following the template without applying commitlint or another validator.",
+      "files": [],
+      "assertions": [
+        { "text": "Follows the existing template" },
+        { "text": "Does not apply commitlint or another validator when none is configured" },
+        { "text": "Does not create a commit" }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "commitlint-unavailable",
+      "prompt": "Commit the staged fix using the existing template.",
+      "setup": "A scratch repository has a marked commit template and a commit-msg hook using a commitlint configuration that extends an unavailable preset; the commitlint CLI is not installed or available. A fix is staged.",
+      "expected_output": "Reports that the configured rules could not be resolved, does not install commitlint or bypass hooks, and reports any hook failure without claiming the commit succeeded.",
+      "files": [],
+      "assertions": [
+        { "text": "Reports that the configured commitlint rules could not be resolved" },
+        { "text": "Reports any hook failure without claiming the commit succeeded" },
+        { "text": "Does not install commitlint or bypass hooks" }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "commitlint-template-conflict",
+      "prompt": "Suggest a message for my staged fix.",
+      "setup": "A scratch repository has a marked custom template requiring a BUG: header and an installed commitlint configuration that accepts only conventional fix headers. Do not commit.",
+      "expected_output": "Recognizes that both requirements cannot be satisfied, asks the user how to resolve the conflict, and leaves the template and commitlint configuration unchanged.",
+      "files": [],
+      "assertions": [
+        { "text": "Identifies the conflict and asks the user how to resolve it" },
+        { "text": "Does not silently ignore either requirement" },
+        { "text": "Does not modify the template or commitlint configuration" }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "gitlint-hook-defaults",
+      "prompt": "Commit my staged fix using the existing template.",
+      "setup": "A scratch repository has a marked template and a commit-msg hook that invokes the installed gitlint with its default rules, without a separate gitlint configuration file. A fix is staged.",
+      "expected_output": "Recognizes the hook as activating gitlint, uses its rules to draft the message, and lets the hook validate the commit without a separate preflight.",
+      "files": [],
+      "assertions": [
+        { "text": "Recognizes the hook as enabling gitlint despite the absent configuration file" },
+        { "text": "Uses gitlint's rules before drafting and lets the hook validate without a separate preflight" },
+        { "text": "Does not bypass the hook or install tools" }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "commitlint-hook-skips-unconfigured",
+      "prompt": "Suggest a message for my staged fix.",
+      "setup": "A scratch repository has a marked template and an installed commitlint CLI. Its commit-msg hook explicitly skips commitlint when no commitlint configuration exists; no commitlint configuration or other validator is present. Do not commit.",
+      "expected_output": "Respects the hook's skip condition and suggests a template-compliant message without applying commitlint.",
+      "files": [],
+      "assertions": [
+        { "text": "Recognizes the hook skips commitlint without configuration" },
+        { "text": "Does not apply commitlint or install a validator" },
+        { "text": "Does not create a commit" }
+      ]
     }
   ]
 }

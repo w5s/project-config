@@ -79,6 +79,22 @@ are removed; `commit.cleanup=verbatim` or `whitespace`, or passing the template
 directly with `-F`, can retain them. Warn about such modes rather than claiming
 the template is universally stripped. `git commit -m` bypasses the template.
 
+## Find validator rules
+
+Before drafting the message, check whether the repository configures a
+commit-message validator, such as commitlint, gitlint, or Commitizen, through
+its configuration or hooks. A hook can explicitly enable a validator's
+defaults; respect any conditions that disable or skip it. If no validator is
+configured, skip this check.
+
+Use the installed validator's documentation and CLI to resolve its effective
+rules before drafting, matching the hook's options and working directory when
+identifiable. For commitlint, `--print-config` can show resolved rules, but an
+empty result alone does not establish that configuration is absent. If the
+validator and template requirements conflict, ask the user how to resolve
+them. If rules cannot be resolved, report the limitation rather than assuming
+the message satisfies them. Do not install tools automatically.
+
 ## Write the message
 
 Base the message on the changes actually being described: inspect the staged
@@ -89,12 +105,15 @@ for `gitmoji`, consult [the gitmoji reference](references/gitmoji.md). For
 template; its repository-specific rules take precedence. If the template
 conflicts with a reference, follow the template, unless the template itself is
 incomplete or conflicting and requires clarification as described above.
-Use the selected format and the template's more specific rules, including
-body, breaking-change, and trailer requirements. A template's examples are
-guidance, not literal message content. Do not include the pragma or template
-comments in the generated message.
+Use the selected format, the template's more specific rules, and the resolved
+validator rules to make the first draft compliant, including body,
+breaking-change, and trailer requirements. A template's examples are guidance,
+not literal message content. Do not include the pragma or template comments in
+the generated message.
 
 Return the proposed message, or create a commit only if the user requested one
 and authorized the relevant changes. Do not stage unrelated changes or change
 Git's commit-template configuration. Respect applicable instructions for
-trailers.
+trailers. Let Git run its normal hooks rather than manually running a separate
+validation preflight. If a hook fails, report the error and address it without
+bypassing the hook. A message suggestion has not been checked by the hook.
