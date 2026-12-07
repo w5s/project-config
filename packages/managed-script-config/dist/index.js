@@ -17,6 +17,10 @@ const config = defineConfig({ scripts: {
 		args: [scriptDir("prepare", "skills.js")],
 		runner: "node"
 	},
+	build: {
+		args: [scriptDir("build.js")],
+		runner: "node"
+	},
 	format: {
 		args: [scriptDir("format.js")],
 		runner: "node"
@@ -31,6 +35,10 @@ const config = defineConfig({ scripts: {
 	},
 	rescue: {
 		args: [scriptDir("rescue.js")],
+		runner: "node"
+	},
+	test: {
+		args: [scriptDir("test.js")],
 		runner: "node"
 	}
 } });

@@ -21,6 +21,10 @@ export const config: UserConfig = defineConfig({
       args: [scriptDir('prepare', 'skills.js')],
       runner: 'node',
     },
+    build: {
+      args: [scriptDir('build.js')],
+      runner: 'node',
+    },
     format: {
       args: [scriptDir('format.js')],
       runner: 'node',
@@ -35,6 +39,10 @@ export const config: UserConfig = defineConfig({
     },
     rescue: {
       args: [scriptDir('rescue.js')],
+      runner: 'node',
+    },
+    test: {
+      args: [scriptDir('test.js')],
       runner: 'node',
     },
   },
