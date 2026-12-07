@@ -1,9 +1,9 @@
 import { $ } from '@w5s/managed-script/zx';
 
-import { npmRunAll } from '../internal/npmRunAll.js';
+import { npmRunAll, npmRunAllSeparator } from '../internal/npmRunAll.js';
 
 export async function main() {
-  await npmRunAll($)('lint');
+  await npmRunAll($)('lint', npmRunAllSeparator);
 }
 
 if (import.meta.main) await main();

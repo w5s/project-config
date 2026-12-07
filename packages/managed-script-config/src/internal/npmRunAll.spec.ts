@@ -2,7 +2,7 @@ import npmRunAllTasks from 'npm-run-all2';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { detectAgent } from './detectAgent.js';
-import { npmRunAll } from './npmRunAll.js';
+import { npmRunAll, npmRunAllSeparator } from './npmRunAll.js';
 
 vi.mock('./detectAgent.js', () => ({
   detectAgent: vi.fn(),
@@ -21,9 +21,9 @@ describe(npmRunAll, () => {
     const shell = vi.fn(async () => undefined);
 
     // @ts-expect-error minimal shell stub for testing purposes
-    await npmRunAll(shell)('prepare');
+    await npmRunAll(shell)('prepare', npmRunAllSeparator);
 
-    expect(shell).toHaveBeenCalledWith(expect.anything(), 'prepare');
+    expect(shell).toHaveBeenCalledWith(expect.anything(), '/^prepare\\/.*/');
     expect(npmRunAllTasks).not.toHaveBeenCalled();
   });
 
@@ -32,7 +32,7 @@ describe(npmRunAll, () => {
     const shell = vi.fn(async () => undefined);
 
     // @ts-expect-error minimal shell stub for testing purposes
-    await npmRunAll(shell)('prepare');
+    await npmRunAll(shell)('prepare', npmRunAllSeparator);
 
     expect(npmRunAllTasks).toHaveBeenCalledWith(
       'prepare/*',
@@ -46,7 +46,7 @@ describe(npmRunAll, () => {
     const shell = vi.fn(async () => undefined);
 
     // @ts-expect-error minimal shell stub for testing purposes
-    await npmRunAll(shell)('prepare');
+    await npmRunAll(shell)('prepare', npmRunAllSeparator);
 
     expect(npmRunAllTasks).toHaveBeenCalledWith('prepare/*', expect.objectContaining({ npmPath: 'yarn' }));
   });
@@ -58,10 +58,42 @@ describe(npmRunAll, () => {
       const shell = vi.fn(async () => undefined);
 
       // @ts-expect-error minimal shell stub for testing purposes
-      await npmRunAll(shell)('prepare');
+      await npmRunAll(shell)('prepare', npmRunAllSeparator);
 
       expect(npmRunAllTasks).toHaveBeenCalledOnce();
       expect(shell).not.toHaveBeenCalled();
     }
+  });
+
+  it('escapes regex metacharacters in the prefix and a custom separator for pnpm', async () => {
+    vi.mocked(detectAgent).mockResolvedValue('pnpm');
+    const shell = vi.fn(async () => undefined);
+
+    // @ts-expect-error minimal shell stub for testing purposes
+    await npmRunAll(shell)('build.v2', ':');
+
+    expect(shell).toHaveBeenCalledWith(expect.anything(), '/^build\\.v2:.*/');
+  });
+
+  it('escapes glob metacharacters and argument placeholders in the fallback pattern', async () => {
+    vi.mocked(detectAgent).mockResolvedValue('npm');
+    const shell = vi.fn(async () => undefined);
+
+    // @ts-expect-error minimal shell stub for testing purposes
+    await npmRunAll(shell)('build{1}*', '?');
+
+    expect(npmRunAllTasks).toHaveBeenCalledWith(
+      'build[{]1[}]\\*\\?*',
+      expect.objectContaining({ npmPath: 'npm' }),
+    );
+  });
+
+  it('rejects whitespace the fallback would interpret as task arguments', async () => {
+    vi.mocked(detectAgent).mockResolvedValue('npm');
+    const shell = vi.fn(async () => undefined);
+
+    // @ts-expect-error minimal shell stub for testing purposes
+    await expect(npmRunAll(shell)('build task', ':')).rejects.toThrow('does not support whitespace');
+    expect(npmRunAllTasks).not.toHaveBeenCalled();
   });
 });

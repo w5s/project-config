@@ -21,15 +21,15 @@
       "source": "@w5s/agent-config",
       "sourceType": "node_modules",
       "skillPath": "skills/w5s-using-git-worktrees/SKILL.md",
-      "version": "1.0.0-alpha.2",
-      "computedHash": "e31aa4c4e61abdd9f5bcf130c75493fc83ea559240eefdab335058dcf48b1974"
+      "version": "1.0.0-alpha.3",
+      "computedHash": "7bef7c1802166a72660d8a1aa1783fefa8d16bf0ae0298998357aabde347d377"
     },
     "w5s-writing-git-message": {
       "source": "@w5s/agent-config",
       "sourceType": "node_modules",
       "skillPath": "skills/w5s-writing-git-message/SKILL.md",
-      "version": "1.0.0-alpha.2",
-      "computedHash": "d44044509e1551a671d5b26ef8b1051c61e1a6dbc21c59083f68c3d9d3d84203"
+      "version": "1.0.0-alpha.3",
+      "computedHash": "081d23ce046afebd52f9fe9be787c11639d1e69e3381bfc96c741d66768cf59b"
     }
   }
 }
