@@ -310,7 +310,7 @@ async function createPreset() {
 const meta = Object.freeze({
 	buildNumber: 0,
 	name: "@w5s/conventional-changelog",
-	version: "3.35.0"
+	version: "3.35.1"
 });
 export { Emoji, GitmojiCode, createPreset as default, meta };
 

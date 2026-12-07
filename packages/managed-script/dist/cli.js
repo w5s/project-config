@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { createRequire } from "node:module";
 import tty from "tty";
-import { n as meta, t as ManagedScript } from "./ManagedScript-ByzPOz9r.js";
+import { n as meta, t as ManagedScript } from "./ManagedScript-yVyrT8mv.js";
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;

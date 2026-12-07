@@ -93,7 +93,7 @@ const config = {
 const meta = Object.freeze({
 	buildNumber: 0,
 	name: "@w5s/cspell-config",
-	version: "3.34.0"
+	version: "3.34.1"
 });
 export { config as default, meta };
 

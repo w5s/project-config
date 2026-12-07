@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires a Git repository and shell access.
 metadata:
   author: Julien Polo <julien.polo@gmail.com>
-  version: 1.0.0-alpha.2
+  version: 1.0.0-alpha.3
   repository: https://github.com/w5s/project-config
   package: '@w5s/agent-config'
   category: development

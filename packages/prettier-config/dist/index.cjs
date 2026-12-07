@@ -15,7 +15,7 @@ const config = {
 const meta = Object.freeze({
 	buildNumber: 0,
 	name: "@w5s/prettier-config",
-	version: "3.30.0"
+	version: "3.30.1"
 });
 exports.default = config;
 exports.meta = meta;

@@ -8,10 +8,10 @@ import path$1 from "node:path/win32";
 const meta = Object.freeze({
 	binaryLabel: "W5S Managed Script",
 	binaryName: "managed-script",
-	binaryVersion: "1.0.0-alpha.6",
+	binaryVersion: "1.0.0-alpha.7",
 	buildNumber: 1,
 	name: "@w5s/managed-script",
-	version: "1.0.0-alpha.6"
+	version: "1.0.0-alpha.7"
 });
 // src/internal/ConfigLoader.ts
 const ConfigLoader = { 
@@ -358,4 +358,4 @@ async function runScript(options) {
 const ManagedScript = Object.freeze({ runScript });
 export { meta as n, ManagedScript as t };
 
-//# sourceMappingURL=ManagedScript-ByzPOz9r.js.map
+//# sourceMappingURL=ManagedScript-yVyrT8mv.js.map
