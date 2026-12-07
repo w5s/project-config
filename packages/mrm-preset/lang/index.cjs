@@ -51,17 +51,17 @@ function createLang({ language: languageDefault = 'typescript', tsConfig: tsConf
         const projectTsConfigBuild = json(`${projectDir}/tsconfig.build.json`);
         const hasTypecript = projectTsConfig.exists();
         pkg.script(projectPackageFile, {
-          name: 'build:tsc',
+          name: 'build/tsc',
           state: hasTypecript ? 'present' : 'absent',
           update: () => 'tsc -b tsconfig.build.json',
         });
         pkg.script(projectPackageFile, {
-          name: 'clean:tsc',
+          name: 'clean/tsc',
           state: hasTypecript ? 'present' : 'absent',
           update: () => 'rm -rf dist',
         });
         pkg.script(projectPackageFile, {
-          name: `${project.typecheck}:src`,
+          name: `${project.typecheck}/src`,
           state: hasTypecript ? 'present' : 'absent',
           update: () => 'tsc --noEmit',
         });
@@ -107,7 +107,7 @@ function createLang({ language: languageDefault = 'typescript', tsConfig: tsConf
         })
         .save();
       pkg.script(packageFile, {
-        name: `${project.typecheck}:src`,
+        name: `${project.typecheck}/src`,
         state: 'present',
         update: () => 'tsc --noEmit',
       });

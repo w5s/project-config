@@ -23,7 +23,7 @@ describe(npmRunAll, () => {
     // @ts-expect-error minimal shell stub for testing purposes
     await npmRunAll(shell)('prepare');
 
-    expect(shell).toHaveBeenCalledWith(expect.anything(), 'prepare', ':');
+    expect(shell).toHaveBeenCalledWith(expect.anything(), 'prepare');
     expect(npmRunAllTasks).not.toHaveBeenCalled();
   });
 
@@ -35,7 +35,7 @@ describe(npmRunAll, () => {
     await npmRunAll(shell)('prepare');
 
     expect(npmRunAllTasks).toHaveBeenCalledWith(
-      'prepare:*',
+      'prepare/*',
       expect.objectContaining({ npmPath: 'npm', parallel: true }),
     );
     expect(shell).not.toHaveBeenCalled();
@@ -48,7 +48,7 @@ describe(npmRunAll, () => {
     // @ts-expect-error minimal shell stub for testing purposes
     await npmRunAll(shell)('prepare');
 
-    expect(npmRunAllTasks).toHaveBeenCalledWith('prepare:*', expect.objectContaining({ npmPath: 'yarn' }));
+    expect(npmRunAllTasks).toHaveBeenCalledWith('prepare/*', expect.objectContaining({ npmPath: 'yarn' }));
   });
 
   it('routes pnpm-rush, pnpm@6 and yarn@berry through the npm-run-all2 fallback too', async () => {

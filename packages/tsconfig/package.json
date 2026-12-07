@@ -29,22 +29,22 @@
     "!*.d.ts.map"
   ],
   "scripts": {
-    "build": "pnpm run \"/^build:.*/\"",
-    "build:empty": ":",
-    "clean": "pnpm run \"/^clean:.*/\"",
-    "clean:empty": ":",
+    "build": "pnpm run \"/^build\\/.*/\"",
+    "build/empty": ":",
+    "clean": "pnpm run \"/^clean\\/.*/\"",
+    "clean/empty": ":",
     "docs": "node ../../markdown.mjs",
     "format": "managed-script",
-    "format:src": "pnpm exec eslint . --fix",
+    "format/src": "pnpm exec eslint . --fix",
     "lint": "managed-script",
-    "lint:src": "pnpm exec eslint .",
+    "lint/src": "pnpm exec eslint .",
     "postpack": "clean-package restore",
     "prepack": "clean-package",
     "spellcheck": "pnpm exec cspell --no-progress '**'",
-    "test": "pnpm run \"/^test:.*/\"",
-    "test:script": "pnpm exec tsc -p test/tsconfig.json --noEmit --skipLibCheck",
-    "typecheck": "pnpm run \"/^typecheck:.*/\"",
-    "typecheck:src": "pnpm exec tsc --noEmit"
+    "test": "pnpm run \"/^test\\/.*/\"",
+    "test/script": "pnpm exec tsc -p test/tsconfig.json --noEmit --skipLibCheck",
+    "typecheck": "pnpm run \"/^typecheck\\/.*/\"",
+    "typecheck/src": "pnpm exec tsc --noEmit"
   },
   "peerDependencies": {
     "typescript": ">=5.x"
