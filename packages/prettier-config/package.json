@@ -1,6 +1,6 @@
 {
   "name": "@w5s/prettier-config",
-  "version": "3.30.0",
+  "version": "3.30.1",
   "description": "Prettier shared configuration",
   "keywords": [
     "typescript",

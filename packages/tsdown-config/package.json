@@ -1,6 +1,6 @@
 {
   "name": "@w5s/tsdown-config",
-  "version": "1.19.0",
+  "version": "1.19.1",
   "description": "Shared tsdown configuration",
   "keywords": [
     "typescript",

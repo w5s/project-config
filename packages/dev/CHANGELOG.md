@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [7.2.1](https://github.com/w5s/project-config/compare/@w5s/dev@7.2.0...@w5s/dev@7.2.1) (2026-12-07)
+
+**Note:** Version bump only for package @w5s/dev
+
 # [7.2.0](https://github.com/w5s/project-config/compare/@w5s/dev@7.1.0...@w5s/dev@7.2.0) (2026-12-01)
 
 ### ✨ Features

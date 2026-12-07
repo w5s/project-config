@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-alpha.3](https://github.com/w5s/project-config/compare/@w5s/agent-config@1.0.0-alpha.2...@w5s/agent-config@1.0.0-alpha.3) (2026-12-07)
+
+### ✨ Features
+
+- Add skill portability guidelines and references for conventional commits and gitmoji ([b2cc9f4](https://github.com/w5s/project-config/commit/b2cc9f4))
+
+**Note:** Version bump only for package @w5s/agent-config
+
 # [1.0.0-alpha.2](https://github.com/w5s/project-config/compare/@w5s/agent-config@1.0.0-alpha.1...@w5s/agent-config@1.0.0-alpha.2) (2026-12-01)
 
 ### ✨ Features
