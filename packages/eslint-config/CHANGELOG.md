@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [7.3.2](https://github.com/w5s/project-config/compare/@w5s/eslint-config@7.3.1...@w5s/eslint-config@7.3.2) (2026-12-09)
+
+**Note:** Version bump only for package @w5s/eslint-config
+
 ## [7.3.1](https://github.com/w5s/project-config/compare/@w5s/eslint-config@7.3.0...@w5s/eslint-config@7.3.1) (2026-12-07)
 
 **Note:** Version bump only for package @w5s/eslint-config
