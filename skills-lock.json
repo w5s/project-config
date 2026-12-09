@@ -17,18 +17,18 @@
       "version": "0.23.8"
     },
     "w5s-using-git-worktrees": {
-      "computedHash": "7bef7c1802166a72660d8a1aa1783fefa8d16bf0ae0298998357aabde347d377",
+      "computedHash": "241e798a01d0bc29d7df2be7b5df4f65f9f79687a0c2791daeec4f60fdef5867",
       "skillPath": "skills/w5s-using-git-worktrees/SKILL.md",
       "source": "@w5s/agent-config",
       "sourceType": "node_modules",
-      "version": "1.0.0-alpha.3"
+      "version": "1.0.0-alpha.5"
     },
     "w5s-writing-git-message": {
-      "computedHash": "081d23ce046afebd52f9fe9be787c11639d1e69e3381bfc96c741d66768cf59b",
+      "computedHash": "b4d2aba84c6e027884ca7a82b92976866804f139f4b7fea078c82764acac51ef",
       "skillPath": "skills/w5s-writing-git-message/SKILL.md",
       "source": "@w5s/agent-config",
       "sourceType": "node_modules",
-      "version": "1.0.0-alpha.3"
+      "version": "1.0.0-alpha.5"
     }
   },
   "version": 2
