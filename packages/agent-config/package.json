@@ -1,6 +1,6 @@
 {
   "name": "@w5s/agent-config",
-  "version": "1.0.0-alpha.4",
+  "version": "1.0.0-alpha.5",
   "description": "Agent config developed in this repository. Skill directories live in ./skills (symlinked from the repository root ./skills folder).",
   "homepage": "https://github.com/w5s/project-config/blob/main/packages/agent-config#readme",
   "bugs": {
