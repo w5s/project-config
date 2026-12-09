@@ -45,6 +45,7 @@
     "spellcheck": "turbo run spellcheck spellcheck:root",
     "spellcheck:root": "cspell --no-progress '**' --exclude='packages/*/**'",
     "test": "turbo run test test:root",
+    "test:root": "bash .make/test-version-bump.sh",
     "typecheck": "managed-script",
     "typecheck/src": "turbo run typecheck typecheck:root",
     "validate": "turbo run build build:root lint lint:root test test:root typecheck spellcheck"

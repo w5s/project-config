@@ -30,8 +30,12 @@ if [ -n "${CI:-}" ]; then
   VERSION_ARGS=(--yes "${VERSION_ARGS[@]}")
 fi
 
-# Step 0: Reset working tree (build/validate steps may leave uncommitted artifacts)
-git checkout -- .
+# Refuse to overwrite changes left by build/validate or a local user.
+if [ -n "$(git status --porcelain)" ]; then
+  echo "Working tree is not clean; resolve changes before releasing." >&2
+  git status --short >&2
+  exit 1
+fi
 
 HEAD_BEFORE=$(git rev-parse HEAD)
 
@@ -76,7 +80,7 @@ $NODEJS_RUN build
 # the final commit so generated artifacts are inside the release boundary.
 git add .
 if ! git diff --cached --quiet; then
-  git commit --no-verify -m "🔨 Build artifacts"
+  git commit -m "🔨 Build artifacts"
 fi
 
 # Recreate tags as annotated tags so their type is explicit and predictable.
@@ -88,4 +92,4 @@ while IFS= read -r tag; do
 done <<< "$VERSION_TAGS"
 
 # Step 5: Atomically push the branch and exactly the release tags.
-git push --atomic --no-verify origin "${PUSH_REFS[@]}"
+git push --atomic origin "${PUSH_REFS[@]}"

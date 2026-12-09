@@ -1,6 +1,7 @@
 # Manual release: validate, then version + publish to GitHub Packages (npm).
 # Trigger via Actions → Release → "Run workflow". Choose "alpha" (prerelease) or "stable" (graduate).
 # Requires GITHUB_TOKEN (default) with contents + packages write; optional TURBO_TOKEN/TURBO_TEAM for remote cache.
+# Build and validation must leave a clean checkout; release commits and pushes run Git hooks.
 
 name: Release
 
