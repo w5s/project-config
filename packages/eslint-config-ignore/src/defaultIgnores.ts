@@ -37,7 +37,8 @@ export const defaultIgnores = [
   // Generated markdown
   '**/CHANGELOG.md',
 
-  // git submodules (makefile-core / makefile-ci)
+  // Vendored makefile modules
+  '.make/',
   '.modules/',
 
   // AI related

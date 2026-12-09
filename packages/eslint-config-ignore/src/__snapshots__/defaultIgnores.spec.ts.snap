@@ -30,6 +30,7 @@ exports[`defaultIgnores > has defined values 1`] = `
   "**/.yarn",
   "**/__snapshots__/**",
   "**/CHANGELOG.md",
+  ".make/",
   ".modules/",
   "**/.context",
   "**/.claude",
