@@ -34,6 +34,7 @@ const defaultIgnores = [
 	"**/.yarn",
 	"**/__snapshots__/**",
 	"**/CHANGELOG.md",
+	".make/",
 	".modules/",
 	"**/.context",
 	"**/.claude",
