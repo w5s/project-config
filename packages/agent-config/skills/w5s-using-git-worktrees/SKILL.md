@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires a Git repository and shell access. Uses the git-worktree-manager CLI, resolved from the repo, PATH, or a vendored copy bundled with this skill.
 metadata:
   author: Julien Polo <julien.polo@gmail.com>
-  version: 1.0.0-alpha.5
+  version: 1.0.0-alpha.6
   repository: https://github.com/w5s/project-config
   package: '@w5s/agent-config'
   category: development
