@@ -48,6 +48,22 @@ When you want to use the managed-script configuration simply execute the cli to 
 }
 ```
 
+For an entry containing exactly `managed-script`, the package script's name selects the configured script. All arguments are forwarded unchanged, including flags that are normally managed-script options:
+
+```console
+npm run my-script -- "hello world" --help
+pnpm run my-script "hello world" --help
+```
+
+In direct usage, the first positional argument selects the script and managed-script options are parsed normally. Use `--` to forward flags that might otherwise be interpreted by managed-script:
+
+```console
+managed-script --dry-run my-script
+managed-script my-script -- --help
+```
+
+An explicit package script such as `"my-script": "managed-script my-script --"` also forwards subsequent arguments. Shorthand is identified using the package manager's lifecycle metadata and the script declaration, not merely by the presence of `npm_lifecycle_event`.
+
 ### Direct runner
 
 A string script is a shell command (shorthand for `{ "run": "..." }`, like a lefthook `run`). To run a program directly, set `runner` and `args`, the same idea as a lefthook script runner. Arguments passed on the CLI are appended after `args`.
@@ -109,11 +125,11 @@ Configuration is searched from that directory upward and the nearest directory t
 
 ### Dry run
 
-Use `--dry-run,-n` to print the resolved command instead of executing it. This is a CLI-only flag; it is not part of the configuration.
+Use `--dry-run,-n` in a direct invocation to print the resolved command instead of executing it. It is forwarded to the configured command in package-script shorthand.
 
 ### Logging
 
-Use `--loglevel <level>` to control status messages, with `silent`, `error`, `warn`, `info` (default) and `debug` levels. `--silent,-s` and `--verbose,-v` are shortcuts for `--loglevel silent` and `--loglevel debug`; `--silent` takes precedence if both are passed. Status messages are written to stderr, keeping stdout free for `--dry-run` output.
+In direct invocations, use `--loglevel <level>` to control status messages, with `silent`, `error`, `warn`, `info` (default) and `debug` levels. `--silent,-s` and `--verbose,-v` are shortcuts for `--loglevel silent` and `--loglevel debug`; `--silent` takes precedence if both are passed. Status messages are written to stderr, keeping stdout free for `--dry-run` output.
 
 The equivalent environment variable is `MANAGED_SCRIPT_LOGLEVEL`; the CLI option takes precedence over the environment variable. This is a CLI-only flag; it is not part of the configuration.
 

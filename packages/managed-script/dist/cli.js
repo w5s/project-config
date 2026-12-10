@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { createRequire } from "node:module";
 import tty from "tty";
+import { readFile } from "node:fs/promises";
 import { n as meta, t as ManagedScript } from "./ManagedScript-yVyrT8mv.js";
 // \0rolldown/runtime.js
 var __create = Object.create;
@@ -2708,7 +2709,7 @@ var RootCommand = class extends Command {
 	static paths = [Command.Default];
 	static usage = Command.Usage({
 		description: "Run a script from the managed-script configuration.",
-		details: "Resolves the script name from the first positional argument or npm_lifecycle_event, then executes it. Use --dry-run,-n to print the resolved command without executing it. Use --loglevel, --silent,-s or --verbose,-v to control status messages, forwarded to the script as MANAGED_SCRIPT_LOGLEVEL. Use --color[=WHEN] or --no-color to control ANSI colors (WHEN: auto, always, never)."
+		details: "In a package script defined as \"managed-script\", uses npm_lifecycle_event as the name and forwards every argument, including flags. Direct usage: managed-script [options] <name> [-- <arguments>]. Use -- to forward flags instead of interpreting them as managed-script options. Use --dry-run,-n to print the resolved command without executing it. Use --loglevel, --silent,-s or --verbose,-v to control status messages, forwarded to the script as MANAGED_SCRIPT_LOGLEVEL. Use --color[=WHEN] or --no-color to control ANSI colors (WHEN: auto, always, never)."
 	});
 	color = String$1("--color", {
 		description: "Control ANSI colors (auto, always, never). Bare --color means always.",
@@ -2767,6 +2768,8 @@ var RootCommand = class extends Command {
 	}
 };
 // src/cli/runCLI.ts
+const lifecycleCommand = /^managed-script(?:\s|$)/;
+const activeLifecycleEnv = "MANAGED_SCRIPT_ACTIVE_LIFECYCLE";
 async function runCLI() {
 	const cli = new Cli({
 		binaryLabel: meta.binaryLabel,
@@ -2777,7 +2780,15 @@ async function runCLI() {
 	cli.register(HelpCommand);
 	cli.register(VersionCommand);
 	try {
-		await cli.runExit(process.argv.slice(2), {
+		const args = process.argv.slice(2);
+		const lifecycleName = process.env["npm_lifecycle_event"];
+		const isShorthand = lifecycleName != null && lifecycleName !== "" && await isPackageScriptShorthand(lifecycleName);
+		if (isShorthand) process.env[activeLifecycleEnv] = JSON.stringify([process.env["npm_package_json"], lifecycleName]);
+		await cli.runExit(isShorthand ? [
+			"--",
+			lifecycleName,
+			...args
+		] : args, {
 			stderr: process.stderr,
 			stdin: process.stdin,
 			stdout: process.stdout
@@ -2785,6 +2796,18 @@ async function runCLI() {
 	} catch (error) {
 		console.error(error instanceof Error ? error.message : error);
 		process.exitCode = 1;
+	}
+	async function isPackageScriptShorthand(lifecycleName) {
+		const lifecycleScript = process.env["npm_lifecycle_script"]?.trim();
+		const packageJson = process.env["npm_package_json"];
+		if (packageJson == null || lifecycleScript == null || !lifecycleCommand.test(lifecycleScript)) return false;
+		if (process.env[activeLifecycleEnv] === JSON.stringify([packageJson, lifecycleName])) return false;
+		const manifest = JSON.parse(await readFile(packageJson, "utf8"));
+		if (manifest == null || typeof manifest !== "object" || !("scripts" in manifest)) return false;
+		const scripts = manifest.scripts;
+		if (scripts == null || typeof scripts !== "object" || !Object.hasOwn(scripts, lifecycleName)) return false;
+		const script = Reflect.get(scripts, lifecycleName);
+		return typeof script === "string" && script.trim() === meta.binaryName;
 	}
 }
 // src/cli.ts
