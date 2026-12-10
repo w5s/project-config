@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-alpha.8](https://github.com/w5s/project-config/compare/@w5s/managed-script@1.0.0-alpha.7...@w5s/managed-script@1.0.0-alpha.8) (2026-12-10)
+
+### ✨ Features
+
+- Enhance script execution and add integration tests ([3dbc61a](https://github.com/w5s/project-config/commit/3dbc61a))
+
+**Note:** Version bump only for package @w5s/managed-script
+
 # [1.0.0-alpha.7](https://github.com/w5s/project-config/compare/@w5s/managed-script@1.0.0-alpha.6...@w5s/managed-script@1.0.0-alpha.7) (2026-12-07)
 
 **Note:** Version bump only for package @w5s/managed-script
