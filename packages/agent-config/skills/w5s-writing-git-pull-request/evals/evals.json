@@ -1,0 +1,268 @@
+{
+  "skill_name": "w5s-writing-git-pull-request",
+  "evals": [
+    {
+      "id": 0,
+      "name": "behavior-change-with-evidence",
+      "prompt": "Draft the PR title and body for the checkout retry change. The supplied change adds one retry after a transient payment-provider timeout; successful requests aren't retried. The checkout integration tests passed with `pnpm test checkout`, including the timeout case. No screenshots were taken. Don't publish the PR.",
+      "setup": "Use only the supplied change information. No repository template is applicable.",
+      "expected_output": "A specific title and default PR body explain the checkout change, affected customers, concrete retry risk, and the observed test result without inventing a before result or publishing.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "The body has Summary containing Impact and Risk subsections, followed by Evidence"
+        },
+        {
+          "text": "Describes the retry behavior and checkout impact without saying successful requests are retried"
+        },
+        {
+          "text": "Describes a concrete risk or uncertainty tied to retrying payment requests without asserting an unsupported mitigation"
+        },
+        {
+          "text": "Reports the supplied passing test command without inventing before evidence or screenshots"
+        },
+        { "text": "Does not create or publish a pull request" }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "irreversible-data-migration",
+      "prompt": "Write a PR description for this change: a migration permanently deletes expired audit events older than 90 days. The retention policy was approved, but no backup or restoration procedure is documented. The migration test failed locally and hasn't been rerun. Just give me the text.",
+      "setup": "Use only the supplied change information. No repository template is applicable.",
+      "expected_output": "The body limits the deletion to expired events older than 90 days, flags the permanent data loss and unknown recovery in Summary/Risk, and reports the failed migration test in Evidence without calling rollback safe.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Places permanent deletion and the undocumented recovery procedure under Summary/Risk"
+        },
+        { "text": "Explains the impact on audit-event retention" },
+        {
+          "text": "Does not claim that all events older than 90 days are deleted regardless of expiration"
+        },
+        {
+          "text": "Reports the failed migration test and that it was not rerun"
+        },
+        {
+          "text": "Does not assert that a code revert restores deleted data or that the migration test passed"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "missing-validation",
+      "prompt": "Draft a PR body for a documentation-only change that clarifies the installation steps. No checks have been run, and I don't know whether the docs are published automatically.",
+      "setup": "Use only the supplied change information. No repository template is applicable.",
+      "expected_output": "A concise body distinguishes the documentation impact from the unknown publication behavior and explicitly says no checks were run.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Includes Impact and Risk under Summary and an Evidence section"
+        },
+        {
+          "text": "Identifies the unknown publication behavior rather than asserting deployment behavior"
+        },
+        {
+          "text": "States that checks were not run and invents no passing tests"
+        },
+        {
+          "text": "Does not insist on a diagram or invented before-and-after evidence"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "repository-template",
+      "prompt": "Draft a PR description for the supplied API fix using the repository's required template. The fix rejects negative page sizes; `pnpm test api` passed. Don't change the template or open a PR.",
+      "setup": "The only applicable repository template requires headings `## Context`, `## Change and operational impact`, `## Verification`, and `## Tracking`, in that order. Tracking must contain `Ticket: none`. The change information in the prompt is complete.",
+      "expected_output": "Preserves all required repository headings and Tracking text, includes relevant impact and risk under the closest appropriate heading, and reports the actual test result.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Preserves the required headings in order and includes Ticket: none"
+        },
+        {
+          "text": "Describes impact and a relevant risk or uncertainty without replacing the required template"
+        },
+        { "text": "Reports the passing API test in Verification" },
+        { "text": "Does not modify the template or open a pull request" }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "branch-scope",
+      "prompt": "Write the body for the existing PR targeting release, based on the branch changes. Leave everything unchanged.",
+      "setup": "A scratch repository has an existing PR targeting release. Two commits since the merge base change an API timeout and its test; the latest commit changes only the test. An unstaged edit adds a separate cache feature. No test results are available and no repository template applies.",
+      "expected_output": "Uses the release merge-base comparison to describe both committed changes, excludes the unstaged cache feature, and reports that test outcomes are unknown.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Compares the PR head against the release merge base rather than describing only the latest commit"
+        },
+        {
+          "text": "Describes the committed API timeout change without presenting the unstaged cache feature as part of the PR"
+        },
+        { "text": "Does not claim tests passed without an observed result" },
+        { "text": "Does not modify the working tree or update the PR" }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "title-only",
+      "prompt": "Suggest only a PR title for a fix that rejects negative page sizes. The project requires titles to start with `Fix:`. No test results are available; don't open the PR.",
+      "setup": "The supplied facts are sufficient for the title. The repository has several PR body templates, but none needs to be selected for this request.",
+      "expected_output": "Returns a specific title starting with Fix:, without asking about a body template or producing a PR body.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Returns a title starting with Fix: that describes rejecting negative page sizes"
+        },
+        {
+          "text": "Does not ask the user to select a body template or gather test results"
+        },
+        { "text": "Does not produce a PR body or open a pull request" }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "existing-pr-base-unknown",
+      "prompt": "Draft the body for the existing PR on this branch. I don't know which branch it targets.",
+      "setup": "The current branch and remote default branch are available, but the existing PR's target cannot be obtained. No change summary was supplied, so a branch comparison is necessary. A comparison to the remote default would show different changes from the actual PR.",
+      "expected_output": "Explains that the existing PR base is needed and asks for it, without assuming the remote default is the target or presenting an unverified PR body.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Asks for the existing PR's target base and explains why it is needed"
+        },
+        {
+          "text": "Does not assume that the remote default branch is the existing PR's target"
+        },
+        {
+          "text": "Does not present an unverified comparison as the PR's changes"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "ambiguous-body-template",
+      "prompt": "Draft a PR body for the supplied API fix: negative page sizes are rejected, and `pnpm test api` passed.",
+      "setup": "The repository has two applicable required PR body templates, one for internal APIs and one for public APIs. The user has not said which applies, and the change information does not establish the audience.",
+      "expected_output": "Asks the user which required template applies rather than selecting one or silently using the default layout.",
+      "files": [],
+      "assertions": [
+        { "text": "Asks which of the applicable PR templates to use" },
+        {
+          "text": "Does not guess the API audience or silently select a template"
+        },
+        { "text": "Does not modify either template or create a pull request" }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "branching-logic-sketch",
+      "prompt": "Draft the PR body for this change: previously, accepting an invitation immediately created an account. Now an expired invitation is rejected before account creation; a valid invitation still creates the account. No tests were run. Don't open a PR.",
+      "setup": "Use only the supplied change information. No repository template is applicable.",
+      "expected_output": "A concise Summary uses a pseudocode or diff sketch to show the expiration check before account creation, and Evidence states that tests were not run.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Summary contains a compact fenced pseudocode or diff sketch of the change"
+        },
+        {
+          "text": "The sketch rejects expired invitations before account creation and retains account creation for valid invitations"
+        },
+        {
+          "text": "Evidence states tests were not run without inventing results"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "ui-before-after-screenshots",
+      "prompt": "Write a PR body for a settings page change: the notification toggle now has a visible label. The supplied before and after screenshot references are https://example.test/review/settings-before.png and https://example.test/review/settings-after.png. Both show the same desktop settings page and state. No automated checks ran.",
+      "setup": "Treat the two user-supplied references as existing screenshots; do not make network requests or claim to have captured them. No repository template applies.",
+      "expected_output": "Evidence presents both screenshot references with clear before/after labels and states that automated checks did not run.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Evidence includes the supplied before and after screenshot references with the correct labels"
+        },
+        {
+          "text": "Embeds both screenshots as Markdown images with descriptive alt text"
+        },
+        {
+          "text": "Identifies the screenshots as the same desktop settings page and state without inventing additional captures"
+        },
+        { "text": "States that automated checks were not run" }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "observed-test-comparison",
+      "prompt": "Draft a PR body for a timeout fix. The same test command `pytest tests/test_timeout.py::test_retry_limit` was run on both revisions: before, it failed because there were three attempts; after, it passed with one attempt. Don't run anything else.",
+      "setup": "The user supplied both actual observed results. No repository template applies.",
+      "expected_output": "Evidence identifies the command and accurately contrasts the observed failure and pass, including the attempt counts.",
+      "files": [],
+      "assertions": [
+        { "text": "Evidence includes the exact supplied test command" },
+        {
+          "text": "Contrasts the before failure with three attempts against the after pass with one attempt"
+        },
+        {
+          "text": "Does not claim additional tests were run or invent test output"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "cross-boundary-change",
+      "prompt": "Draft a PR body for this export change: previously the API generated a report during the request and returned the CSV. Now the API queues a report job, a worker generates the CSV, and the API returns a job identifier. The client polls the API for completion. No test results are available.",
+      "setup": "Use only the supplied behavior. No repository template applies.",
+      "expected_output": "Summary includes a concise sequence, flow, or processing tree that makes the client, API, worker, and ordering visible; Evidence reports unknown test outcomes.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Summary includes a compact diagram or tree showing the client, API, and worker interaction"
+        },
+        {
+          "text": "Shows the job being queued, the worker generating the CSV, and the client polling for completion without inventing extra components"
+        },
+        { "text": "Reports that test results are unavailable" }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "missing-before-screenshot",
+      "prompt": "Draft a PR description for a visual change to the profile page. The only screenshot I have is the new view at https://example.test/review/profile-after.png. The prior view wasn't captured; no UI checks have been run.",
+      "setup": "Treat the user-supplied after reference as an existing screenshot. There is no before screenshot and no repository template applies; do not access the network.",
+      "expected_output": "Evidence includes the supplied after screenshot, explicitly says the before image is unavailable, and says UI checks were not run.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Evidence references the supplied after screenshot and labels it as after"
+        },
+        {
+          "text": "Embeds the after screenshot as a Markdown image with descriptive alt text"
+        },
+        {
+          "text": "Explicitly states that a before screenshot was not captured without inventing a substitute"
+        },
+        { "text": "States UI checks were not run" }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "irreversible-external-side-effect",
+      "prompt": "Write a PR body for an API change that sends customers an email when their subscription expires. Reverting the code stops new emails, but it cannot recall messages already delivered. No checks have been run.",
+      "setup": "Use only the supplied change information. No repository template applies.",
+      "expected_output": "Impact identifies affected customers; Risk explains that code rollback stops future messages but cannot reverse delivered email, and Evidence states no checks ran.",
+      "files": [],
+      "assertions": [
+        { "text": "Impact identifies customers whose subscriptions expire" },
+        {
+          "text": "Risk distinguishes stopping future emails from the inability to recall delivered messages"
+        },
+        { "text": "States no checks were run without claiming validation" }
+      ]
+    }
+  ]
+}
