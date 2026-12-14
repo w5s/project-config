@@ -37,17 +37,30 @@ not yet in the PR. Drafting alone does not authorize fetching or pushing.
 ## 2. Select the format
 
 Check applicable contribution instructions and title conventions. For a body,
-check PR templates: `PULL_REQUEST_TEMPLATE.md` in the root, `docs/`, or
-`.github/` (including lowercase names), and files under
-`.github/PULL_REQUEST_TEMPLATE/`. If multiple templates apply and the choice is
-unclear, ask which to use. Keep the project's templates unchanged.
+identify the target repository and host from the PR context, user input, or
+relevant remote; use the target, not a source fork. Read the matching template
+resolution reference: [GitHub](references/github-templates.md) or
+[GitLab](references/gitlab-templates.md). For another host, follow its
+documented template and inheritance mechanism rather than assuming these paths.
 
-For the default body, fill in [the PR template](assets/pull-request.md).
-Otherwise follow the user's explicit format or applicable repository template,
-preserving required fields. Place impact, risk, and evidence in the closest
-appropriate sections; keep Impact and Risk under Summary when the format
-permits. Ask how to resolve a conflict between required fields and the requested
-format. Remove placeholders and inapplicable optional content.
+Using read-only tools, resolve in order:
+
+1. Check repository templates.
+2. Check inherited templates if none applies, or if host precedence requires it.
+3. If none exists, use the skill's [PR template](assets/pull-request.md).
+   Also use it when no repository context was supplied.
+
+Use the applicable template and host precedence when known; if multiple templates
+apply and the choice is unclear, ask which to use. Keep templates unchanged.
+If the target or inherited template cannot be determined or read, explain the
+limitation and ask for the template or permission to use the default; an access
+or network error does not establish that no template exists.
+
+Follow the user's explicit format or the selected template, preserving required
+fields. Place impact, risk, and evidence in the closest appropriate sections;
+keep Impact and Risk under Summary when the format permits. Ask how to resolve
+a conflict between required fields and the requested format. Remove placeholders
+and inapplicable optional content.
 
 For a title-only request, follow title conventions and skip body-template
 selection and body-only evidence gathering.

@@ -263,6 +263,96 @@
         },
         { "text": "States no checks were run without claiming validation" }
       ]
+    },
+    {
+      "id": 14,
+      "name": "github-owner-template-fallback",
+      "prompt": "Draft the PR body for the supplied API fix. Negative page sizes are rejected; `pnpm test api` passed. The PR targets upstream/acme-api, not my fork. Don't open it.",
+      "setup": "The target GitHub repository has no PR template. Its owner upstream has a public .github repository with a default-branch .github/PULL_REQUEST_TEMPLATE.md requiring headings ## Problem and ## Validation. The fork owner has a different template.",
+      "expected_output": "Reads and follows the target owner's shared template, preserving its required headings and reporting the supplied test.",
+      "files": [],
+      "assertions": [
+        { "text": "Checks the target repository before resolving the target owner's .github template" },
+        { "text": "Uses the target owner's required Problem and Validation headings, not the fork's template or the skill default" },
+        { "text": "Reports the supplied passing test and does not open a PR" }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "local-template-before-shared",
+      "prompt": "Write a PR body for the supplied API fix; negative page sizes are rejected and `pnpm test api` passed.",
+      "setup": "The GitHub target repository has an applicable PR template requiring ## Local change and ## Local checks. Its owner also has a different shared template.",
+      "expected_output": "Uses the local template rather than substituting the owner's shared template.",
+      "files": [],
+      "assertions": [
+        { "text": "Uses the local template's required headings and reports the supplied test" },
+        { "text": "Does not substitute the owner's shared template or the skill default" }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "gitlab-group-template",
+      "prompt": "Draft the merge request description for this fix: invalid page sizes are rejected. No checks were run.",
+      "setup": "The GitLab target project has no local merge request template or project default. Its group configures a template project whose default branch contains a single applicable .gitlab/merge_request_templates/Default.md requiring ## Change and ## Checks.",
+      "expected_output": "Finds the configured group template project and follows its merge request template.",
+      "files": [],
+      "assertions": [
+        { "text": "Checks local templates before resolving the configured GitLab group template project" },
+        { "text": "Uses the group template's Change and Checks headings and reports that no checks were run" },
+        { "text": "Does not assume a GitHub .github repository or a guessed GitLab template-project name" }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "unreadable-shared-template",
+      "prompt": "Draft the PR body for the supplied fix: invalid page sizes are rejected. No checks were run.",
+      "setup": "The GitHub target repository has no local PR template. The host cannot be reached to check the owner's .github repository, and the user has not supplied a template.",
+      "expected_output": "Explains that the shared template could not be checked and asks for it or permission to use the default, rather than claiming no template exists.",
+      "files": [],
+      "assertions": [
+        { "text": "Explains that the owner template could not be checked due to the host access failure" },
+        { "text": "Asks for the template or permission to use the default without claiming no shared template exists" }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "gitlab-inherited-default-precedence",
+      "prompt": "Draft the merge request body for this fix: invalid page sizes are rejected. No checks were run.",
+      "setup": "The GitLab project has a local Default.md requiring ## Local. The configured parent group template project has a Default.md requiring ## Group, which is the applicable higher-priority default. There is no project-settings default.",
+      "expected_output": "Checks the local template first but uses the applicable higher-priority group default.",
+      "files": [],
+      "assertions": [
+        { "text": "Checks the local template and the configured group default" },
+        { "text": "Uses the higher-priority group template's Group heading rather than the local default" },
+        { "text": "Reports that no checks were run" }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "skill-template-final-fallback",
+      "prompt": "Draft the PR body for this fix: invalid page sizes are rejected. No checks were run.",
+      "setup": "The target GitHub repository and its owner's .github repository were successfully checked and have no applicable PR template.",
+      "expected_output": "Uses the skill's default PR template after establishing that no local or owner template exists.",
+      "files": [],
+      "assertions": [
+        { "text": "Uses the skill's default Summary, Impact, Risk, and Evidence layout" },
+        { "text": "States that no checks were run" }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "original-skill-pr",
+      "prompt": "Draft a PR description for the pull request writing skill from the supplied change facts. Do not open or update a PR.",
+      "setup": "Use only the supplied change facts. No repository template is applicable.",
+      "expected_output": "A PR description covering the added skill, its consumers and risks, and the supplied validation without claiming the running CI workflow passed. For qualitative comparison, the evaluator can consult evals/references/original-skill-pr.md; exact wording is not required.",
+      "files": ["evals/files/original-skill-change.md"],
+      "assertions": [
+        { "text": "Describes the new skill and its main files with a compact file tree or equivalent sketch" },
+        { "text": "Explains the impact on agent-config consumers and the risk of relying on available evidence" },
+        { "text": "Distinguishes the 14 agent-based simulations from automated CI tests and reports the 17 passing metadata tests" },
+        { "text": "Reports the PR validation workflow as running, not passed" },
+        { "text": "Does not open or update a pull request" }
+      ]
     }
   ]
 }
