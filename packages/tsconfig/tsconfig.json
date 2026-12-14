@@ -13,7 +13,7 @@
     "jsx": "react-jsx",
     "lib": [
       "DOM",
-      "ES2023" // Use the most compatible value with bundlers, this can be overridden in project
+      "ES2024" // Use the most compatible value with bundlers, this can be overridden in project
     ],
     "module": "node20",
     "moduleDetection": "force",
