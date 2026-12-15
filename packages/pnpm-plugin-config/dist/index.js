@@ -180,7 +180,7 @@ const hooks = { updateConfig(config) {
 const meta = Object.freeze({
 	buildNumber: 0,
 	name: "@w5s/pnpm-plugin-config",
-	version: "1.22.1"
+	version: "1.23.0"
 });
 export { PnpmPermissions, PnpmUserConfig, defaultConfig, hooks, meta };
 
