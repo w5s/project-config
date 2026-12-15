@@ -131,6 +131,35 @@ test_remove_safety_checks() {
   assert_no_file "$wt"
 }
 
+test_remove_prunes_empty_parents() {
+  new_repo
+  local base=$REPO/.worktrees
+  run_in "$REPO" add --branch=first --dir=group/nested/first >/dev/null
+  run_in "$REPO" add --branch=second --dir=group/second >/dev/null
+  run_in "$REPO" remove --dir=group/nested/first >/dev/null
+  assert_no_file "$base/group/nested"
+  assert_file "$base/group/second/.git"
+
+  printf 'keep\n' > "$base/group/.keep"
+  run_in "$REPO" remove --dir=group/second >/dev/null
+  assert_file "$base/group/.keep"
+  rm "$base/group/.keep"
+  run_in "$REPO" add --branch=third --dir=group/nested/third >/dev/null
+  run_in "$REPO" remove --dir=group/nested/third >/dev/null
+  assert_no_file "$base/group"
+  [ -d "$base" ] || fail "worktrees root should be kept"
+}
+
+test_remove_keeps_parents_outside_root() {
+  new_repo
+  local base=$REPO/.worktrees
+  mkdir -p "$base" "$BASE/outside/nested"
+  ln -s "$BASE/outside" "$base/link"
+  run_in "$REPO" add --branch=feature --dir=link/nested/feature >/dev/null
+  run_in "$REPO" remove --dir=link/nested/feature >/dev/null
+  [ -d "$BASE/outside/nested" ] || fail "directories outside the worktrees root should be kept"
+}
+
 test_move_and_checkout() {
   new_repo
   local base=$REPO/.worktrees
@@ -144,6 +173,18 @@ test_move_and_checkout() {
   assert_no_file "$base/renamed"
   assert_equal "$(git -C "$base/other" branch --show-current)" other
   git -C "$REPO" worktree list | grep -q "$base/other" || fail "checked out worktree not registered"
+}
+
+test_move_and_checkout_prune_empty_parents() {
+  new_repo
+  local base=$REPO/.worktrees
+  run_in "$REPO" add --branch=feature --dir=old/nested/feature >/dev/null
+  mkdir -p "$base/next"
+  run_in "$REPO" move --old-dir=old/nested/feature --new-dir=next/feature >/dev/null
+  assert_no_file "$base/old"
+  run_in "$REPO" checkout --from-dir=next/feature --branch=other --to-dir=other >/dev/null
+  assert_no_file "$base/next"
+  assert_file "$base/other/.git"
 }
 
 test_sync_all_updates_worktrees() {
@@ -413,13 +454,27 @@ test_cleanup_confirmation_and_dry_run() {
 test_cleanup_prunes_missing_directories() {
   new_repo
   local base=$REPO/.worktrees output
-  run_in "$REPO" add --branch=lost >/dev/null
-  rm -rf "$base/lost"
+  run_in "$REPO" add --branch=lost --dir=missing/nested/lost >/dev/null
+  rm -rf "$base/missing/nested/lost"
   output=$(cleanup --dry-run)
-  assert_contains "$output" "remove  .worktrees/lost  (missing directory)"
+  assert_contains "$output" "remove  .worktrees/missing/nested/lost  (missing directory)"
+  [ -d "$base/missing/nested" ] || fail "dry run should keep empty parent directories"
   cleanup --yes >/dev/null
-  git -C "$REPO" worktree list | grep -q "$base/lost" && fail "missing worktree should be pruned"
+  git -C "$REPO" worktree list | grep -q "$base/missing/nested/lost" && fail "missing worktree should be pruned"
+  assert_no_file "$base/missing"
+  [ -d "$base" ] || fail "worktrees root should be kept"
   return 0
+}
+
+test_cleanup_prunes_empty_parents() {
+  new_repo
+  local base=$REPO/.worktrees
+  run_in "$REPO" add --branch=done --dir=group/nested/done >/dev/null
+  cleanup --dry-run >/dev/null
+  [ -d "$base/group/nested" ] || fail "dry run should keep parent directories"
+  cleanup --yes >/dev/null
+  assert_no_file "$base/group"
+  [ -d "$base" ] || fail "worktrees root should be kept"
 }
 
 test_cleanup_base_and_config() {
@@ -450,11 +505,15 @@ test_cleanup_older_than
 test_cleanup_safety_guards
 test_cleanup_confirmation_and_dry_run
 test_cleanup_prunes_missing_directories
+test_cleanup_prunes_empty_parents
 test_cleanup_base_and_config
 test_add_refuses_checked_out_branch
 test_config_file_and_env_precedence
 test_remove_safety_checks
+test_remove_prunes_empty_parents
+test_remove_keeps_parents_outside_root
 test_move_and_checkout
+test_move_and_checkout_prune_empty_parents
 test_sync_all_updates_worktrees
 test_list_and_find
 test_init_creates_default_config

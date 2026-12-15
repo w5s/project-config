@@ -31,6 +31,8 @@ git worktree-manager <command> [options]
 
 Safety rules: the main worktree is never removed, moved or checked out. A worktree with uncommitted changes or unpushed commits is refused by `remove`, `move` and `checkout`. `add` refuses a branch that is already checked out in another worktree.
 
+After removing or moving a worktree, empty parent directories are removed up to, but not including, the worktrees root. Non-empty directories are kept.
+
 `add` runs `git fetch` first when `autoFetch` is enabled. If the branch exists locally, it is checked out. If it exists only on `origin`, a tracking branch is created. Otherwise a new branch is created from the main worktree's `HEAD`.
 
 ### Cleanup

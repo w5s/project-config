@@ -26,6 +26,7 @@ SRC_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd) # @bundle:remove
 . "$SRC_DIR/lib/require_repo.sh"
 . "$SRC_DIR/lib/worktrees_root_path.sh"
 . "$SRC_DIR/lib/resolve_worktree_path.sh"
+. "$SRC_DIR/lib/prune_empty_parents.sh"
 . "$SRC_DIR/lib/ref_exists.sh"
 . "$SRC_DIR/lib/branch_worktree.sh"
 . "$SRC_DIR/lib/require_removable.sh"

@@ -17,4 +17,5 @@ cmd_move() {
   mv "$old_path" "$new_path"
   git -C "$MAIN_ROOT" worktree repair "$new_path"
   printf 'Moved worktree %s -> %s\n' "$old_path" "$new_path"
+  prune_empty_parents "$old_path"
 }

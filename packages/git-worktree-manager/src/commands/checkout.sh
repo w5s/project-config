@@ -36,4 +36,7 @@ cmd_checkout() {
     git -C "$MAIN_ROOT" worktree repair "$to_path"
   fi
   printf 'Checked out worktree %s to branch %s at %s\n' "$from_path" "$branch" "$to_path"
+  if [ "$to_path" != "$from_path" ]; then
+    prune_empty_parents "$from_path"
+  fi
 }

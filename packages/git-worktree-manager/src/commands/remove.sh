@@ -10,4 +10,5 @@ cmd_remove() {
   require_removable "$WT_PATH"
   git -C "$MAIN_ROOT" worktree remove "$WT_PATH"
   printf 'Removed worktree %s\n' "$WT_PATH"
+  prune_empty_parents "$WT_PATH"
 }

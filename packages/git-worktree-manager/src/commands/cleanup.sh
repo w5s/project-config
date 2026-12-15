@@ -91,6 +91,9 @@ cmd_cleanup() {
     if git -C "$MAIN_ROOT" worktree remove "$path" </dev/null; then
       printf 'Removed worktree %s (%s)\n' "$path" "$reason"
       removed=$((removed + 1))
+      if ! prune_empty_parents "$path"; then
+        failures=$((failures + 1))
+      fi
       if [ "$delete_branch" = true ] && [ "$deletable" = true ]; then
         if git -C "$MAIN_ROOT" branch -D "$branch" >/dev/null </dev/null; then
           printf 'Deleted branch %s\n' "$branch"
@@ -106,6 +109,11 @@ cmd_cleanup() {
   if [ "$prune_missing" = true ]; then
     git -C "$MAIN_ROOT" worktree prune
     printf 'Pruned missing worktrees\n'
+    while IFS=$'\t' read -r path branch reason deletable; do
+      if [ "$reason" = "missing directory" ] && ! prune_empty_parents "$path"; then
+        failures=$((failures + 1))
+      fi
+    done <<< "$removals"
   fi
   printf 'Cleaned up %s worktree(s)\n' "$removed"
   [ "$failures" -eq 0 ]

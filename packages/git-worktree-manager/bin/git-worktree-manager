@@ -199,6 +199,34 @@ resolve_worktree_path() {
   WT_PATH=$root/$1
 }
 
+prune_empty_parents() {
+  local root parent entries
+  worktrees_root_path
+  root=$(abs_path "$WORKTREES_ABS")
+  [ -n "$root" ] || return 0
+  parent=$(dirname "$1")
+  while [ ! -d "$parent" ] && [ "$parent" != / ]; do
+    parent=$(dirname "$parent")
+  done
+  parent=$(abs_path "$parent")
+  case $parent in
+    "$root"/*) ;;
+    *) return 0 ;;
+  esac
+  while [ "$parent" != "$root" ]; do
+    if ! entries=$(find "$parent" -mindepth 1 -maxdepth 1 -print -quit); then
+      warn "could not inspect directory: $parent"
+      return 1
+    fi
+    [ -z "$entries" ] || break
+    if ! rmdir "$parent"; then
+      warn "could not remove empty directory: $parent"
+      return 1
+    fi
+    parent=$(dirname "$parent")
+  done
+}
+
 ref_exists() {
   git -C "$MAIN_ROOT" show-ref --verify --quiet "$1"
 }
@@ -589,6 +617,7 @@ cmd_remove() {
   require_removable "$WT_PATH"
   git -C "$MAIN_ROOT" worktree remove "$WT_PATH"
   printf 'Removed worktree %s\n' "$WT_PATH"
+  prune_empty_parents "$WT_PATH"
 }
 
 cmd_move() {
@@ -609,6 +638,7 @@ cmd_move() {
   mv "$old_path" "$new_path"
   git -C "$MAIN_ROOT" worktree repair "$new_path"
   printf 'Moved worktree %s -> %s\n' "$old_path" "$new_path"
+  prune_empty_parents "$old_path"
 }
 
 cmd_checkout() {
@@ -648,6 +678,9 @@ cmd_checkout() {
     git -C "$MAIN_ROOT" worktree repair "$to_path"
   fi
   printf 'Checked out worktree %s to branch %s at %s\n' "$from_path" "$branch" "$to_path"
+  if [ "$to_path" != "$from_path" ]; then
+    prune_empty_parents "$from_path"
+  fi
 }
 
 cmd_sync() {
@@ -767,6 +800,9 @@ cmd_cleanup() {
     if git -C "$MAIN_ROOT" worktree remove "$path" </dev/null; then
       printf 'Removed worktree %s (%s)\n' "$path" "$reason"
       removed=$((removed + 1))
+      if ! prune_empty_parents "$path"; then
+        failures=$((failures + 1))
+      fi
       if [ "$delete_branch" = true ] && [ "$deletable" = true ]; then
         if git -C "$MAIN_ROOT" branch -D "$branch" >/dev/null </dev/null; then
           printf 'Deleted branch %s\n' "$branch"
@@ -782,6 +818,11 @@ cmd_cleanup() {
   if [ "$prune_missing" = true ]; then
     git -C "$MAIN_ROOT" worktree prune
     printf 'Pruned missing worktrees\n'
+    while IFS=$'\t' read -r path branch reason deletable; do
+      if [ "$reason" = "missing directory" ] && ! prune_empty_parents "$path"; then
+        failures=$((failures + 1))
+      fi
+    done <<< "$removals"
   fi
   printf 'Cleaned up %s worktree(s)\n' "$removed"
   [ "$failures" -eq 0 ]
