@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -11,7 +11,8 @@ let cwd: string;
 const echo = { args: ['echo.cjs'], runner: process.execPath };
 
 beforeAll(() => {
-  cwd = mkdtempSync(path.join(packageDir, '.cli-test-'));
+  mkdirSync(path.join(packageDir, '.temp'), { recursive: true });
+  cwd = mkdtempSync(path.join(packageDir, '.temp', 'cli-test-'));
   writeFileSync(path.join(cwd, 'echo.cjs'), 'console.log("RESULT:" + JSON.stringify({name: process.env.MANAGED_SCRIPT_NAME, args: process.argv.slice(2)}));\n');
   writeFileSync(path.join(cwd, 'package.json'), JSON.stringify({
     'managed-script': {
