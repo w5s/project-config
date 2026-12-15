@@ -144,10 +144,10 @@ describe('PnpmUserConfig.merge', () => {
       'drizzle-kit': { skills: true },
       'esbuild': { build: true, skills: ['guide'] },
     });
-    expect(result.allowBuilds).toEqual({ esbuild: true });
+    expect(result.allowBuilds).toEqual({});
   });
 
-  it('writes permissions.build into allowBuilds without dropping an allowBuilds-only entry', () => {
+  it('merges allowBuilds independently from permissions', () => {
     const result = PnpmUserConfig.merge(
       {},
       {
@@ -157,9 +157,10 @@ describe('PnpmUserConfig.merge', () => {
     );
 
     expect(result.allowBuilds).toEqual({
-      'esbuild': false,
+      'esbuild': true,
       'some-native': true,
     });
+    expect(result.permissions).toEqual({ esbuild: { build: false } });
   });
 
   it('keeps a base allowBuilds entry when extension permissions would deny it', () => {
