@@ -141,8 +141,8 @@ const PnpmUserConfig = Object.freeze({
 /**
 * Merge two configs immutably. `extension` values win; `base` fills in
 * undefined slots. `allowBuilds` and `permissions` are deep-merged with base
-* entries winning, and `allowBuilds` is also filled from `permissions` so
-* older pnpm versions see the same build approvals. `overrides` is
+* entries winning. Default `allowBuilds` compatibility entries are generated
+* from `permissions` when the defaults are constructed. `overrides` is
 * deep-merged with extension entries winning. `minimumReleaseAgeExclude`,
 * `hoistPattern`, and `publicHoistPattern` are merged as deduplicated unions of both arrays
 * (base first, extension second — so pnpm `!`-negation entries in extension

@@ -17,18 +17,25 @@
       "version": "0.23.8"
     },
     "w5s-using-git-worktrees": {
-      "computedHash": "241e798a01d0bc29d7df2be7b5df4f65f9f79687a0c2791daeec4f60fdef5867",
+      "computedHash": "a61834c22c10ff15c4e040a459d07cdf526b8d69cdc21bba7c6d9638d5402208",
       "skillPath": "skills/w5s-using-git-worktrees/SKILL.md",
       "source": "@w5s/agent-config",
       "sourceType": "node_modules",
-      "version": "1.0.0-alpha.5"
+      "version": "1.0.0-alpha.7"
     },
     "w5s-writing-git-message": {
-      "computedHash": "b4d2aba84c6e027884ca7a82b92976866804f139f4b7fea078c82764acac51ef",
+      "computedHash": "43d0c096c8922808322ebf82b2eed4d62d1e44a345214e98a535bcb7e7b9123f",
       "skillPath": "skills/w5s-writing-git-message/SKILL.md",
       "source": "@w5s/agent-config",
       "sourceType": "node_modules",
-      "version": "1.0.0-alpha.5"
+      "version": "1.0.0-alpha.7"
+    },
+    "w5s-writing-git-pull-request": {
+      "computedHash": "71c06c019352a2b2d821ce175211037226c063451fec926f5738df1208766d43",
+      "skillPath": "skills/w5s-writing-git-pull-request/SKILL.md",
+      "source": "@w5s/agent-config",
+      "sourceType": "node_modules",
+      "version": "1.0.0-alpha.7"
     },
     "writing-for-agents": {
       "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
