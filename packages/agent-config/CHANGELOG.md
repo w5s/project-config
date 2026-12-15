@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-alpha.7](https://github.com/w5s/project-config/compare/@w5s/agent-config@1.0.0-alpha.6...@w5s/agent-config@1.0.0-alpha.7) (2026-12-15)
+
+### ✨ Features
+
+- Add pull request writing skill ([a4995f9](https://github.com/w5s/project-config/commit/a4995f9)) 
+- Add pull request writing skill with templates and evaluation scenarios ([84b741c](https://github.com/w5s/project-config/commit/84b741c)) 
+- Add skill mechanics documentation and integrate writing-for-agents skill ([1b8693a](https://github.com/w5s/project-config/commit/1b8693a))
+
+**Note:** Version bump only for package @w5s/agent-config
+
 # [1.0.0-alpha.6](https://github.com/w5s/project-config/compare/@w5s/agent-config@1.0.0-alpha.5...@w5s/agent-config@1.0.0-alpha.6) (2026-12-10)
 
 **Note:** Version bump only for package @w5s/agent-config
