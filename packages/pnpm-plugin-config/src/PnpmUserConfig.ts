@@ -1,6 +1,10 @@
 import type { PnpmConfig } from './PnpmConfig.js';
 
-export type PnpmUserConfig = Partial<PnpmConfig>;
+import { PnpmPermissions } from './PnpmPermissions.js';
+
+export type PnpmUserConfig = Partial<PnpmConfig> & {
+  readonly permissions?: PnpmPermissions;
+};
 
 function arrayMerge<T>(
   base: ReadonlyArray<T> | T | undefined,
@@ -39,9 +43,11 @@ function objectMergeForce<P extends string, V extends object>(
 export const PnpmUserConfig = Object.freeze({
   /**
    * Merge two configs immutably. `extension` values win; `base` fills in
-   * undefined slots. `allowBuilds` and `overrides` are deep-merged (extension
-   * entries win). `minimumReleaseAgeExclude`, `hoistPattern`, and
-   * `publicHoistPattern` are merged as deduplicated unions of both arrays
+   * undefined slots. `allowBuilds` and `permissions` are deep-merged with base
+   * entries winning, and `allowBuilds` is also filled from `permissions` so
+   * older pnpm versions see the same build approvals. `overrides` is
+   * deep-merged with extension entries winning. `minimumReleaseAgeExclude`,
+   * `hoistPattern`, and `publicHoistPattern` are merged as deduplicated unions of both arrays
    * (base first, extension second — so pnpm `!`-negation entries in extension
    * can exclude org defaults).
    *
@@ -64,6 +70,7 @@ export const PnpmUserConfig = Object.freeze({
       ),
       optimisticRepeatInstall: extension.optimisticRepeatInstall ?? base.optimisticRepeatInstall,
       overrides: objectMergeDefault(base, extension, 'overrides'),
+      permissions: PnpmPermissions.merge(base.permissions, extension.permissions),
       publicHoistPattern: arrayMerge(
         base.publicHoistPattern,
         extension.publicHoistPattern,

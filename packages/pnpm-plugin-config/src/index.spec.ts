@@ -13,6 +13,9 @@ describe('index', () => {
         name: expect.any(String),
         version: expect.any(String),
       }),
+      PnpmPermissions: expect.objectContaining({
+        merge: expect.any(Function),
+      }),
       PnpmUserConfig: expect.objectContaining({
         merge: expect.any(Function),
       }),

@@ -133,4 +133,60 @@ describe('PnpmUserConfig.merge', () => {
     expect(base.allowBuilds).toEqual({ '@swc/core': false });
     expect(extension.allowBuilds).toEqual({ 'core-js': true });
   });
+
+  it('keeps base permission capabilities and adds extension selectors', () => {
+    const result = PnpmUserConfig.merge(
+      { permissions: { esbuild: { build: true } } },
+      { permissions: { 'drizzle-kit': { skills: true }, 'esbuild': { build: false, skills: ['guide'] } } },
+    );
+
+    expect(result.permissions).toEqual({
+      'drizzle-kit': { skills: true },
+      'esbuild': { build: true, skills: ['guide'] },
+    });
+    expect(result.allowBuilds).toEqual({ esbuild: true });
+  });
+
+  it('writes permissions.build into allowBuilds without dropping an allowBuilds-only entry', () => {
+    const result = PnpmUserConfig.merge(
+      {},
+      {
+        allowBuilds: { 'esbuild': true, 'some-native': true },
+        permissions: { esbuild: { build: false } },
+      },
+    );
+
+    expect(result.allowBuilds).toEqual({
+      'esbuild': false,
+      'some-native': true,
+    });
+  });
+
+  it('keeps a base allowBuilds entry when extension permissions would deny it', () => {
+    const result = PnpmUserConfig.merge(
+      {
+        allowBuilds: { esbuild: true },
+        permissions: { esbuild: { build: true } },
+      },
+      { permissions: { esbuild: { build: false } } },
+    );
+
+    expect(result.permissions).toEqual({ esbuild: { build: true } });
+    expect(result.allowBuilds).toEqual({ esbuild: true });
+  });
+
+  it('preserves the { rules, unused } shape while merging selectors', () => {
+    const result = PnpmUserConfig.merge(
+      { permissions: { esbuild: { build: true } } },
+      { permissions: { rules: { 'drizzle-kit': { skills: ['migrate'] } }, unused: 'ignore' } },
+    );
+
+    expect(result.permissions).toEqual({
+      rules: {
+        'drizzle-kit': { skills: ['migrate'] },
+        'esbuild': { build: true },
+      },
+      unused: 'ignore',
+    });
+  });
 });

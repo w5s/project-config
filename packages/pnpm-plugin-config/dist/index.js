@@ -16,27 +16,104 @@ const betterDefaultConfig = Object.freeze({
 	trustPolicyIgnoreAfter: 10080,
 	verifyDepsBeforeRun: "install"
 });
-// src/defaultConfig.ts
-const defaultConfig = Object.freeze({
-	...betterDefaultConfig,
-	allowBuilds: {
-		"@parcel/watcher": true,
-		"@swc/core": true,
-		"core-js": true,
-		"core-js-pure": true,
-		"electron": true,
-		"es5-ext": true,
-		"esbuild": true,
-		"lefthook": true,
-		"nx": true,
-		"protobufjs": true,
-		"re2": true,
-		"sharp": true,
-		"sqlite3": true
+// src/PnpmPermissions.ts
+function mergePermissionMap(base, extension) {
+	const merged = {};
+	for (const [selector, permission] of Object.entries(extension)) if (permission != null) merged[selector] = permission;
+	for (const [selector, permission] of Object.entries(base)) {
+		if (permission == null) continue;
+		const extensionPermission = merged[selector];
+		merged[selector] = extensionPermission == null ? permission : {
+			...extensionPermission,
+			...permission
+		};
+	}
+	return merged;
+}
+/**
+* @namespace
+*/
+const PnpmPermissions = Object.freeze({
+	/**
+	* Merge two `permissions` settings. Base package capabilities win; extension can add selectors and unset capabilities.
+	* An extension written as `{ rules, unused }` keeps that shape.
+	*
+	* @param base
+	* @param extension
+	*/
+	merge(base, extension) {
+		if (base == null && extension == null) return;
+		const rules = mergePermissionMap(permissionMapOf(base), permissionMapOf(extension));
+		if (extension != null && isPermissionRules(extension)) return {
+			...extension,
+			rules
+		};
+		if (extension == null && base != null && isPermissionRules(base)) return {
+			...base,
+			rules
+		};
+		return rules;
 	},
+	/**
+	* Convert a `permissions` setting to a flat selector map.
+	*
+	* @param permissions The permissions setting to convert to a flat selector map.
+	* @returns A flat selector map representing the permissions.
+	*/
+	toPermissionMap(permissions) {
+		return permissionMapOf(permissions);
+	}
+});
+function isPackagePermission(value) {
+	if (!isRecord(value)) return false;
+	const keys = Object.keys(value);
+	return keys.length > 0 && keys.every((key) => key === "build" || key === "skills");
+}
+function isPermissionRules(permissions) {
+	const hasUnusedPolicy = "unused" in permissions && (permissions.unused === "ignore" || permissions.unused === "warn");
+	const hasRules = "rules" in permissions && !isPackagePermission(permissions.rules);
+	return hasUnusedPolicy || hasRules;
+}
+function isRecord(value) {
+	return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+function permissionMapOf(permissions) {
+	if (permissions == null) return {};
+	if (isPermissionRules(permissions)) return permissions.rules ?? {};
+	return permissions;
+}
+// src/defaultConfig.ts
+function allowBuildsFromPermissions(permissions) {
+	const allowBuilds = {};
+	for (const [selector, permission] of Object.entries(PnpmPermissions.toPermissionMap(permissions))) if (permission?.build != null) allowBuilds[selector] = permission.build;
+	return allowBuilds;
+}
+function createDefaultConfig(input) {
+	return Object.freeze({
+		...input,
+		allowBuilds: allowBuildsFromPermissions(input.permissions)
+	});
+}
+const defaultConfig = createDefaultConfig({
+	...betterDefaultConfig,
 	enableGlobalVirtualStore: false,
 	minimumReleaseAgeExclude: ["@w5s/*"],
 	overrides: {},
+	permissions: {
+		"@parcel/watcher": { build: true },
+		"@swc/core": { build: true },
+		"core-js": { build: true },
+		"core-js-pure": { build: true },
+		"electron": { build: true },
+		"es5-ext": { build: true },
+		"esbuild": { build: true },
+		"lefthook": { build: true },
+		"nx": { build: true },
+		"protobufjs": { build: true },
+		"re2": { build: true },
+		"sharp": { build: true },
+		"sqlite3": { build: true }
+	},
 	verifyDepsBeforeRun: "warn"
 });
 // src/PnpmUserConfig.ts
@@ -63,9 +140,11 @@ function objectMergeForce(base, extension, property) {
 const PnpmUserConfig = Object.freeze({ 
 /**
 * Merge two configs immutably. `extension` values win; `base` fills in
-* undefined slots. `allowBuilds` and `overrides` are deep-merged (extension
-* entries win). `minimumReleaseAgeExclude`, `hoistPattern`, and
-* `publicHoistPattern` are merged as deduplicated unions of both arrays
+* undefined slots. `allowBuilds` and `permissions` are deep-merged with base
+* entries winning, and `allowBuilds` is also filled from `permissions` so
+* older pnpm versions see the same build approvals. `overrides` is
+* deep-merged with extension entries winning. `minimumReleaseAgeExclude`,
+* `hoistPattern`, and `publicHoistPattern` are merged as deduplicated unions of both arrays
 * (base first, extension second — so pnpm `!`-negation entries in extension
 * can exclude org defaults).
 *
@@ -85,6 +164,7 @@ merge(base, extension) {
 		minimumReleaseAgeExclude: arrayMerge(base.minimumReleaseAgeExclude, extension.minimumReleaseAgeExclude),
 		optimisticRepeatInstall: extension.optimisticRepeatInstall ?? base.optimisticRepeatInstall,
 		overrides: objectMergeDefault(base, extension, "overrides"),
+		permissions: PnpmPermissions.merge(base.permissions, extension.permissions),
 		publicHoistPattern: arrayMerge(base.publicHoistPattern, extension.publicHoistPattern),
 		resolutionMode: extension.resolutionMode ?? base.resolutionMode,
 		trustPolicy: extension.trustPolicy ?? base.trustPolicy,
@@ -102,6 +182,6 @@ const meta = Object.freeze({
 	name: "@w5s/pnpm-plugin-config",
 	version: "1.22.1"
 });
-export { PnpmUserConfig, defaultConfig, hooks, meta };
+export { PnpmPermissions, PnpmUserConfig, defaultConfig, hooks, meta };
 
 //# sourceMappingURL=index.js.map

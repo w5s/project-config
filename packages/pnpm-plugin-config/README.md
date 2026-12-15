@@ -28,7 +28,8 @@ This adds the package to `configDependencies` in `pnpm-workspace.yaml`. Because 
 Defaults are applied only when a setting is not already defined in your workspace configuration.
 Inspired by [@pnpm/plugin-better-defaults](https://github.com/pnpm/pnpm/tree/main/plugins/plugin-better-defaults), extended with org-specific settings.
 
-- `allowBuilds`: `@swc/core: true`, `core-js: true`, `es5-ext: true`, `esbuild: true`, `lefthook: true`, `nx: true`, `protobufjs: true`
+- `permissions`: `build: true` for `@parcel/watcher`, `@swc/core`, `core-js`, `core-js-pure`, `electron`, `es5-ext`, `esbuild`, `lefthook`, `nx`, `protobufjs`, `re2`, `sharp`, `sqlite3`
+- `allowBuilds`: generated from `permissions` for pnpm versions that do not read `permissions`
 - `blockExoticSubdeps: true`
 - `enableGlobalVirtualStore: true`
 - `enablePrePostScripts: false`

@@ -1,32 +1,60 @@
 import { Cafs, ResolvedFrom } from "@pnpm/cafs-types";
 export declare const defaultConfig: Readonly<{
-  allowBuilds: {
-    '@parcel/watcher': true;
-    '@swc/core': true;
-    'core-js': true;
-    'core-js-pure': true;
-    electron: true;
-    'es5-ext': true;
-    esbuild: true;
-    lefthook: true;
-    nx: true;
-    protobufjs: true;
-    re2: true;
-    sharp: true;
-    sqlite3: true;
+  readonly enableGlobalVirtualStore: false;
+  readonly minimumReleaseAgeExclude: ["@w5s/*"];
+  readonly overrides: {};
+  readonly permissions: {
+    readonly '@parcel/watcher': {
+      readonly build: true;
+    };
+    readonly '@swc/core': {
+      readonly build: true;
+    };
+    readonly 'core-js': {
+      readonly build: true;
+    };
+    readonly 'core-js-pure': {
+      readonly build: true;
+    };
+    readonly electron: {
+      readonly build: true;
+    };
+    readonly 'es5-ext': {
+      readonly build: true;
+    };
+    readonly esbuild: {
+      readonly build: true;
+    };
+    readonly lefthook: {
+      readonly build: true;
+    };
+    readonly nx: {
+      readonly build: true;
+    };
+    readonly protobufjs: {
+      readonly build: true;
+    };
+    readonly re2: {
+      readonly build: true;
+    };
+    readonly sharp: {
+      readonly build: true;
+    };
+    readonly sqlite3: {
+      readonly build: true;
+    };
   };
-  enableGlobalVirtualStore: false;
-  minimumReleaseAgeExclude: string[];
-  overrides: {};
-  verifyDepsBeforeRun: "warn";
-  blockExoticSubdeps: true;
-  enablePrePostScripts: false;
-  ignorePatchFailures: false;
-  minimumReleaseAge: number;
-  optimisticRepeatInstall: true;
-  resolutionMode: "lowest-direct";
-  trustPolicy: "no-downgrade";
-  trustPolicyIgnoreAfter: number;
+  readonly verifyDepsBeforeRun: "warn";
+  readonly blockExoticSubdeps: true;
+  readonly enablePrePostScripts: false;
+  readonly ignorePatchFailures: false;
+  readonly minimumReleaseAge: number;
+  readonly optimisticRepeatInstall: true;
+  readonly resolutionMode: "lowest-direct";
+  readonly trustPolicy: "no-downgrade";
+  readonly trustPolicyIgnoreAfter: number;
+} & {
+  allowBuilds: Record<string, boolean>;
 }>;
 /**
  * Catalogs parsed from the pnpm-workspace.yaml file.
@@ -1144,25 +1172,75 @@ interface Config extends OptionsFromRootManifest {
   trustPolicyIgnoreAfter?: number;
   auditLevel?: 'low' | 'moderate' | 'high' | 'critical';
 }
-export declare const hooks: {
-  updateConfig(config: Partial<Config>): Partial<Config>;
-};
-export declare const meta: Readonly<{
-  buildNumber: number;
-  name: string;
-  version: string;
-}>;
 export type PnpmConfig = Config;
-export type PnpmUserConfig = Partial<PnpmConfig>;
+/**
+ * What a single dependency may do.
+ *
+ * @see https://pnpm.io/settings/build#permissions
+ */
+export interface PnpmPackagePermission {
+  /**
+   * The package may run its build scripts. Outranks that package's `allowBuilds` entry.
+   */
+  readonly build?: boolean;
+  /**
+   * Agent skills pnpm may link. `true` links every skill, `false` links none, and a list links those names.
+   *
+   * @see https://pnpm.io/agent-skills
+   */
+  readonly skills?: boolean | ReadonlyArray<string>;
+}
+/**
+ * Permissions keyed by package selector. Selectors use the same forms as `allowBuilds`.
+ */
+export type PnpmPermissionMap = Readonly<Record<string, PnpmPackagePermission>>;
+/**
+ * Structured `permissions` value, used to configure how unmatched selectors are reported.
+ *
+ * @see https://pnpm.io/settings/build#permissionsrules-and-permissionsunused
+ */
+export interface PnpmPermissionRules {
+  readonly rules?: PnpmPermissionMap;
+  readonly unused?: 'ignore' | 'warn';
+}
+/**
+ * The `permissions` setting: a flat selector map, or `{ rules, unused }`.
+ */
+export type PnpmPermissions = PnpmPermissionMap | PnpmPermissionRules;
+/**
+ * @namespace
+ */
+export declare const PnpmPermissions: Readonly<{
+  /**
+   * Merge two `permissions` settings. Base package capabilities win; extension can add selectors and unset capabilities.
+   * An extension written as `{ rules, unused }` keeps that shape.
+   *
+   * @param base
+   * @param extension
+   */
+  merge(base: PnpmPermissions | undefined, extension: PnpmPermissions | undefined): PnpmPermissions | undefined;
+  /**
+   * Convert a `permissions` setting to a flat selector map.
+   *
+   * @param permissions The permissions setting to convert to a flat selector map.
+   * @returns A flat selector map representing the permissions.
+   */
+  toPermissionMap(permissions: PnpmPermissions | undefined): PnpmPermissionMap;
+}>;
+export type PnpmUserConfig = Partial<PnpmConfig> & {
+  readonly permissions?: PnpmPermissions;
+};
 /**
  * @namespace
  */
 export declare const PnpmUserConfig: Readonly<{
   /**
    * Merge two configs immutably. `extension` values win; `base` fills in
-   * undefined slots. `allowBuilds` and `overrides` are deep-merged (extension
-   * entries win). `minimumReleaseAgeExclude`, `hoistPattern`, and
-   * `publicHoistPattern` are merged as deduplicated unions of both arrays
+   * undefined slots. `allowBuilds` and `permissions` are deep-merged with base
+   * entries winning, and `allowBuilds` is also filled from `permissions` so
+   * older pnpm versions see the same build approvals. `overrides` is
+   * deep-merged with extension entries winning. `minimumReleaseAgeExclude`,
+   * `hoistPattern`, and `publicHoistPattern` are merged as deduplicated unions of both arrays
    * (base first, extension second — so pnpm `!`-negation entries in extension
    * can exclude org defaults).
    *
@@ -1170,6 +1248,14 @@ export declare const PnpmUserConfig: Readonly<{
    * @param extension
    */
   merge(base: PnpmUserConfig, extension: PnpmUserConfig): PnpmUserConfig;
+}>;
+export declare const hooks: {
+  updateConfig(config: PnpmUserConfig): PnpmUserConfig;
+};
+export declare const meta: Readonly<{
+  buildNumber: number;
+  name: string;
+  version: string;
 }>;
 /** Hooks exported by this plugin's pnpmfile. */
 export interface PnpmHooks extends Omit<Hooks, 'updateConfig'> {

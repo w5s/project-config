@@ -27,6 +27,47 @@ exports[`defaultConfig > should match snapshot 1`] = `
   ],
   "optimisticRepeatInstall": true,
   "overrides": {},
+  "permissions": {
+    "@parcel/watcher": {
+      "build": true,
+    },
+    "@swc/core": {
+      "build": true,
+    },
+    "core-js": {
+      "build": true,
+    },
+    "core-js-pure": {
+      "build": true,
+    },
+    "electron": {
+      "build": true,
+    },
+    "es5-ext": {
+      "build": true,
+    },
+    "esbuild": {
+      "build": true,
+    },
+    "lefthook": {
+      "build": true,
+    },
+    "nx": {
+      "build": true,
+    },
+    "protobufjs": {
+      "build": true,
+    },
+    "re2": {
+      "build": true,
+    },
+    "sharp": {
+      "build": true,
+    },
+    "sqlite3": {
+      "build": true,
+    },
+  },
   "resolutionMode": "lowest-direct",
   "trustPolicy": "no-downgrade",
   "trustPolicyIgnoreAfter": 10080,
