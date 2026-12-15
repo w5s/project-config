@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.23.0](https://github.com/w5s/project-config/compare/@w5s/pnpm-plugin-config@1.22.1...@w5s/pnpm-plugin-config@1.23.0) (2026-12-15)
+
+### ✨ Features
+
+- Improve allowBuilds merging logic ([021bec4](https://github.com/w5s/project-config/commit/021bec4)) 
+- Update skills-lock.json to add new skill and update versions for existing skills ([88aab5a](https://github.com/w5s/project-config/commit/88aab5a))
+
+**Note:** Version bump only for package @w5s/pnpm-plugin-config
+
 ## [1.22.1](https://github.com/w5s/project-config/compare/@w5s/pnpm-plugin-config@1.22.0...@w5s/pnpm-plugin-config@1.22.1) (2026-12-07)
 
 **Note:** Version bump only for package @w5s/pnpm-plugin-config

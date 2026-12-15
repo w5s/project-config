@@ -1,6 +1,6 @@
 {
   "name": "@w5s/managed-script",
-  "version": "1.0.0-alpha.8",
+  "version": "1.0.0-alpha.9",
   "description": "CLI tool to run project scripts from a shared configuration",
   "keywords": [
     "cli",

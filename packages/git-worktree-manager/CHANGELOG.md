@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.3.0](https://github.com/w5s/project-config/compare/@w5s/git-worktree-manager@1.2.1...@w5s/git-worktree-manager@1.3.0) (2026-12-15)
+
+### ✨ Features
+
+- Prune empty directories for worktrees ([ccfeb67](https://github.com/w5s/project-config/commit/ccfeb67))
+
+**Note:** Version bump only for package @w5s/git-worktree-manager
+
 ## [1.2.1](https://github.com/w5s/project-config/compare/@w5s/git-worktree-manager@1.2.0...@w5s/git-worktree-manager@1.2.1) (2026-12-07)
 
 **Note:** Version bump only for package @w5s/git-worktree-manager

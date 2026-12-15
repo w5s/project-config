@@ -1,6 +1,6 @@
 {
   "name": "@w5s/agent-config",
-  "version": "1.0.0-alpha.7",
+  "version": "1.0.0-alpha.8",
   "description": "Skills collection for agent configuration",
   "homepage": "https://github.com/w5s/project-config/blob/main/packages/agent-config#readme",
   "bugs": {

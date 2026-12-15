@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.0.0-alpha.8](https://github.com/w5s/project-config/compare/@w5s/agent-config@1.0.0-alpha.7...@w5s/agent-config@1.0.0-alpha.8) (2026-12-15)
+
+### ✨ Features
+
+- Prune empty directories for worktrees ([ccfeb67](https://github.com/w5s/project-config/commit/ccfeb67))
+
+**Note:** Version bump only for package @w5s/agent-config
+
 # [1.0.0-alpha.7](https://github.com/w5s/project-config/compare/@w5s/agent-config@1.0.0-alpha.6...@w5s/agent-config@1.0.0-alpha.7) (2026-12-15)
 
 ### ✨ Features
