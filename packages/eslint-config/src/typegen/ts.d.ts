@@ -1870,6 +1870,8 @@ type TsStrictBooleanExpressions = []|[{
   
   allowAny?: boolean
   
+  allowEnum?: boolean
+  
   allowNullableBoolean?: boolean
   
   allowNullableEnum?: boolean

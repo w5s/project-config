@@ -13214,6 +13214,7 @@ type TsSortTypeConstituents = [] | [{
 // ----- ts/strict-boolean-expressions -----
 type TsStrictBooleanExpressions = [] | [{
   allowAny?: boolean;
+  allowEnum?: boolean;
   allowNullableBoolean?: boolean;
   allowNullableEnum?: boolean;
   allowNullableNumber?: boolean;
