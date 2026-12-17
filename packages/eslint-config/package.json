@@ -60,7 +60,7 @@
     "@eslint/js": "~10.0.0",
     "@eslint/markdown": "~9.0.0",
     "@next/eslint-plugin-next": "~16.5.0",
-    "@stylistic/eslint-plugin": "~6.0.0",
+    "@stylistic/eslint-plugin": "~6.1.0",
     "@typescript-eslint/eslint-plugin": "~8.75.0",
     "@typescript-eslint/parser": "^8.65.0",
     "@vitest/eslint-plugin": "~1.6.20",
