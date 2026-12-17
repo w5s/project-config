@@ -13,7 +13,7 @@
       when: always
     - when: never
   image:
-    name: renovate/renovate@sha256:d3dacf3fea82ba643ade309b29016fc6afa153537339f44d39a9c718d22835a1
+    name: renovate/renovate@sha256:1f09351dcecd984cb865e8c83565357e6ee0121e46e03f1ab9d1654a1870b21c
     entrypoint: ['']
   script:
     - >
