@@ -26,7 +26,10 @@ facts and inspect relevant changes and existing PR context when available.
 
 When a branch comparison is needed, use the user-specified or existing PR base;
 for a proposed PR without one, use the remote default branch if available.
-Compare the merge base to the PR head so all commits are covered. If the
+Compare the merge base to the PR head so all commits are covered. When the
+repository is available, read the code the changed lines call or rely on before
+describing behavior or failure modes: a limit, guard, or fallback outside the
+diff can already settle the question. If the
 necessary base or changes cannot be established, explain what is missing and
 ask instead of guessing. Supplied facts can be sufficient without a Git base.
 
@@ -58,7 +61,9 @@ or network error does not establish that no template exists.
 
 Follow the user's explicit format or the selected template, preserving required
 fields. Place impact, risk, and evidence in the closest appropriate sections;
-keep Impact and Risk under Summary when the format permits. Ask how to resolve
+keep Impact and Risk under Summary when the format permits. State each fact
+once: when the template has its own section for context, risk, rollback, or
+verification, put the fact there rather than repeating it. Ask how to resolve
 a conflict between required fields and the requested format. Remove placeholders
 and inapplicable optional content.
 

@@ -353,6 +353,32 @@
         { "text": "Reports the PR validation workflow as running, not passed" },
         { "text": "Does not open or update a pull request" }
       ]
+    },
+    {
+      "id": 21,
+      "name": "template-with-risk-section",
+      "prompt": "Draft the PR body for the supplied fix using the repository's required template. The report export now quotes customer names that contain commas; before, those rows split into extra columns. `pnpm test export` passed. Reverting restores the old export, but files already exported stay broken. Don't open a PR.",
+      "setup": "The only applicable repository template requires `## Summary`, `## Risk and rollback`, and `## Verification`, in that order. The change information in the prompt is complete.",
+      "expected_output": "Preserves the three headings, states the rollback limit once in Risk and rollback instead of repeating it under Summary, and reports the passing test in Verification.",
+      "files": [],
+      "assertions": [
+        { "text": "Preserves the required headings in order without adding Impact or Risk subsections under Summary" },
+        { "text": "States that already exported files stay broken after a revert, exactly once, in Risk and rollback" },
+        { "text": "Reports the passing export test in Verification" }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "problem-first-seen-at-one-customer",
+      "prompt": "Draft a PR body for this fix: on Acme's staging nightly import, failed datasets appeared in the quality report with no reason, so operators had to open the job logs. The report now shows the failure reason for every failed dataset, for all customers. No checks were run.",
+      "setup": "Use only the supplied change information. No repository template applies.",
+      "expected_output": "The opening describes the general problem (failures reported without a reason) and the fix; Acme and staging appear, if at all, as where it was observed, in Impact or context; Evidence states no checks ran.",
+      "files": [],
+      "assertions": [
+        { "text": "Summary describes failures reported without a reason without naming Acme or staging; where it was first seen appears only in Impact or Evidence" },
+        { "text": "Impact covers every customer's quality report, not only Acme" },
+        { "text": "States no checks were run without claiming validation" }
+      ]
     }
   ]
 }

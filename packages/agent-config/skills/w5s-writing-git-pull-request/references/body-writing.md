@@ -5,7 +5,9 @@ they are not evidence about the user's change.
 
 ## Summary: show the change
 
-Start with the problem and the meaningful behavior or design change. For a
+Start with the problem and the meaningful behavior or design change. Describe
+the problem as anyone affected would meet it; the customer, environment, or job
+where it was first observed belongs in Impact or the context. For a
 nontrivial change, choose the smallest sketch that reveals what changed:
 
 | What the reviewer needs to understand  | Useful sketch                           |
