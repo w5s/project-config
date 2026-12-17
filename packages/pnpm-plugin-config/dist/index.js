@@ -102,6 +102,7 @@ const defaultConfig = createDefaultConfig({
 	permissions: {
 		"@parcel/watcher": { build: true },
 		"@swc/core": { build: true },
+		"@w5s/pnpm-plugin-config": { skills: true },
 		"core-js": { build: true },
 		"core-js-pure": { build: true },
 		"electron": { build: true },
