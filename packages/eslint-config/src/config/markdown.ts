@@ -63,6 +63,7 @@ export async function markdown(options: markdown.Options = {}) {
               'markdown/no-multiple-h1': ['error', { frontmatterTitle: '' }], // Enforce a single H1, ignoring the frontmatter title
             }
           : {}),
+        'style/spaced-comment': 'off',
         ...(stylistic.enabled ? {} : {}),
         ...rules,
       },

@@ -167,6 +167,12 @@ exports[`index > should match snapshot 1`] = `
       "languageId": "markdown",
     },
     {
+      "languageId": "yaml,dockercompose",
+      "substitutions": [
+        "yaml-single-quote",
+      ],
+    },
+    {
       "dictionaries": [
         "w5s-typescript",
       ],
@@ -220,6 +226,18 @@ exports[`index > should match snapshot 1`] = `
     },
   ],
   "readonly": true,
+  "substitutionDefinitions": [
+    {
+      "description": "YAML single-quoted strings write a single quote as two single quotes.",
+      "entries": [
+        [
+          "''",
+          "'",
+        ],
+      ],
+      "name": "yaml-single-quote",
+    },
+  ],
   "useGitignore": true,
   "version": "0.2",
   "words": [],

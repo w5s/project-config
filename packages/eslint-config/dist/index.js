@@ -1051,6 +1051,7 @@ async function markdown(options = {}) {
 			rules: {
 				...recommended ? markdownPlugin.configs.recommended.at(0)?.rules : {},
 				...recommended ? { "markdown/no-multiple-h1": ["error", { frontmatterTitle: "" }] } : {},
+				"style/spaced-comment": "off",
 				...stylistic.enabled ? {} : {},
 				...rules
 			}
