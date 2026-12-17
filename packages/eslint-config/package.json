@@ -87,7 +87,7 @@
   },
   "devDependencies": {
     "@types/eslint-plugin-jsx-a11y": "6.10.1",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@typescript-eslint/parser": "8.75.0",
     "@w5s/tsdown-config": "workspace:*",
     "eslint-find-rules": "5.0.0",
