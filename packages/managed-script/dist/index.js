@@ -1,6 +1,6 @@
 import { createDefineConfig } from "c12";
-import { n as meta, t as ManagedScript } from "./ManagedScript--CqvODza.js";
-import { n as ManagedScriptEnv } from "./defaultContext-Xl2iA7UM.js";
+import { n as meta, t as ManagedScript } from "./ManagedScript-bcafc977.js";
+import { n as ManagedScriptEnv } from "./defaultContext-492db8d2.js";
 // src/defineConfig.ts
 /**
 * Define the configuration for the managed script.

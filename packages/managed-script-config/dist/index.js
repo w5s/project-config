@@ -1,6 +1,6 @@
 import { defineConfig } from "@w5s/managed-script";
 import path from "node:path";
-import "./npmRunAll-CUmuNlma.js";
+import "./npmRunAll-58daae9e.js";
 // src/config.ts
 const configDir = new URL(".", import.meta.url).pathname;
 const scriptDir = (...parts) => path.join(configDir, "script", ...parts);

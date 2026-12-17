@@ -2,7 +2,7 @@
 import { createRequire } from "node:module";
 import tty from "tty";
 import { readFile } from "node:fs/promises";
-import { n as meta, t as ManagedScript } from "./ManagedScript--CqvODza.js";
+import { n as meta, t as ManagedScript } from "./ManagedScript-bcafc977.js";
 // \0rolldown/runtime.js
 var __create = Object.create;
 var __defProp = Object.defineProperty;

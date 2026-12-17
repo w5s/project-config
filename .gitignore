@@ -161,3 +161,12 @@ dist
 !packages/prettier-config/dist/
 !packages/tsdown-config/dist/
 packages/*/dist/**/*.spec.*
+
+# skills:start
+/.agents/skills/skill-creator
+/.agents/skills/tsdown
+/.agents/skills/w5s-using-git-worktrees
+/.agents/skills/w5s-writing-git-message
+/.agents/skills/w5s-writing-git-pull-request
+/.agents/skills/writing-for-agents
+# skills:end

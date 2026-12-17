@@ -25,4 +25,4 @@ function npmCommandOrThrow(agent, command, args, options) {
 }
 export { detectAgent as n, npmCommandOrThrow as t };
 
-//# sourceMappingURL=npmCommandOrThrow-D7r_D9iV.js.map
+//# sourceMappingURL=npmCommandOrThrow-f4528c9a.js.map

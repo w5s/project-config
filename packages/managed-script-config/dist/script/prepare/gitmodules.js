@@ -1,6 +1,6 @@
 import { $ } from "@w5s/managed-script/zx";
 import { existsSync } from "node:fs";
-import { t as isGit } from "../../isGit-B965siHE.js";
+import { t as isGit } from "../../isGit-2fe37979.js";
 // src/script/prepare/gitmodules.ts
 async function main() {
 	if (!(isGit && existsSync(".gitmodules"))) return;
