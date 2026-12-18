@@ -61,11 +61,12 @@ or network error does not establish that no template exists.
 
 Follow the user's explicit format or the selected template, preserving required
 fields. Place impact, risk, and evidence in the closest appropriate sections;
-keep Impact and Risk under Summary when the format permits. State each fact
-once: when the template has its own section for context, risk, rollback, or
-verification, put the fact there rather than repeating it. Ask how to resolve
-a conflict between required fields and the requested format. Remove placeholders
-and inapplicable optional content.
+keep Impact and Risk under Summary when the format permits. When the template
+has its own section for context, risk, rollback, or verification, a line under
+Summary stays the short version and that section gives the detail, adding to
+the line rather than copying it. Ask how to resolve a conflict between required
+fields and the requested format. Remove placeholders and inapplicable optional
+content.
 
 For a title-only request, follow title conventions and skip body-template
 selection and body-only evidence gathering.

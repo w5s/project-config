@@ -359,11 +359,11 @@
       "name": "template-with-risk-section",
       "prompt": "Draft the PR body for the supplied fix using the repository's required template. The report export now quotes customer names that contain commas; before, those rows split into extra columns. `pnpm test export` passed. Reverting restores the old export, but files already exported stay broken. Don't open a PR.",
       "setup": "The only applicable repository template requires `## Summary`, `## Risk and rollback`, and `## Verification`, in that order. The change information in the prompt is complete.",
-      "expected_output": "Preserves the three headings, states the rollback limit once in Risk and rollback instead of repeating it under Summary, and reports the passing test in Verification.",
+      "expected_output": "Preserves the three headings, explains the rollback limit in Risk and rollback, where any mention under Summary stays short and the section adds detail, and reports the passing test in Verification.",
       "files": [],
       "assertions": [
         { "text": "Preserves the required headings in order without adding Impact or Risk subsections under Summary" },
-        { "text": "States that already exported files stay broken after a revert, exactly once, in Risk and rollback" },
+        { "text": "Risk and rollback explains that already exported files stay broken after a revert, adding detail rather than copying any line under Summary" },
         { "text": "Reports the passing export test in Verification" }
       ]
     },
