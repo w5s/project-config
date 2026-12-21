@@ -31,7 +31,7 @@
       "version": "1.0.0-alpha.8"
     },
     "w5s-writing-git-pull-request": {
-      "computedHash": "341aca78c4fc69f3c1903ab78d524816735b8ff47c0482a1cd9da78a7b2089f6",
+      "computedHash": "89dd15564320e5a1bd6a2151aa11b73ee550c759f7de4c756592d8ed4bc29a3a",
       "skillPath": "skills/w5s-writing-git-pull-request/SKILL.md",
       "source": "@w5s/agent-config",
       "sourceType": "node_modules",
