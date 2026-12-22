@@ -41,18 +41,18 @@ jobs:
           fetch-depth: 0 # full history for Lerna conventional-commits versioning
           ssh-key: ${{ secrets.AUTORELEASE_KEY }}
       - name: ⚙️ Setup
-        uses: w5s/actions/setup@ead0bd8400a261ee6f39059c4f22ab0719ac0861 # main
+        uses: w5s/actions/setup@6c4db48c618f7283d28c3d2f92f1604001ad74d5 # main
       - name: 🔨 Build
-        uses: w5s/actions/task@ead0bd8400a261ee6f39059c4f22ab0719ac0861 # main
+        uses: w5s/actions/task@6c4db48c618f7283d28c3d2f92f1604001ad74d5 # main
         with:
           task: build
       - name: 🔍 Validate
-        uses: w5s/actions/task@ead0bd8400a261ee6f39059c4f22ab0719ac0861 # main
+        uses: w5s/actions/task@6c4db48c618f7283d28c3d2f92f1604001ad74d5 # main
         with:
           task: validate
 
       - name: 🚀 Publish
-        uses: w5s/actions/task@ead0bd8400a261ee6f39059c4f22ab0719ac0861 # main
+        uses: w5s/actions/task@6c4db48c618f7283d28c3d2f92f1604001ad74d5 # main
         with:
           task: release
         env:
