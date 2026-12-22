@@ -1,9 +1,9 @@
-import path from "node:path";
 import { loadConfig } from "c12";
 import { access, readFile } from "node:fs/promises";
-import { spawn } from "node:child_process";
-import { n as ManagedScriptEnv, r as Stdio, t as defaultContext } from "./defaultContext-492db8d2.js";
+import path from "node:path";
 import path$1 from "node:path/win32";
+import { spawn } from "node:child_process";
+import { ManagedScriptEnv, Stdio, defaultContext } from "./defaultContext-492db8d2.js";
 // src/meta.ts
 const meta = Object.freeze({
 	binaryLabel: "W5S Managed Script",
@@ -65,6 +65,64 @@ function toLoaderResult(dir, result) {
 		configFile: layers.find((layer) => layer.configFile !== void 0)?.configFile,
 		layers
 	};
+}
+// src/ManagedScript/resolveScripts.ts
+function resolveScripts(loaded) {
+	const scripts = {};
+	const layers = loaded.layers.length > 0 ? loaded.layers : [{ config: loaded.config }];
+	for (const layer of layers) for (const [name, command] of Object.entries(layer.config?.scripts ?? {})) {
+		const configFile = layer.configFile ?? loaded.configFile;
+		const configDir = configFile == null ? void 0 : path$1.dirname(configFile);
+		scripts[name] ??= {
+			...normalizeScript(name, command),
+			configDir,
+			configFile
+		};
+	}
+	return { scripts };
+}
+function isPlainObject(value) {
+	return Object.prototype.toString.call(value) === "[object Object]";
+}
+function isStringArray(value) {
+	return Array.isArray(value) && value.every((item) => typeof item === "string");
+}
+const allowedKeys = /* @__PURE__ */ new Set([
+	"args",
+	"run",
+	"runner"
+]);
+function normalizeScript(name, definition) {
+	if (typeof definition === "string") return requireRun(name, definition);
+	if (!isPlainObject(definition)) throw new TypeError(`Script "${name}" must be a shell command string or an object with "run", or "runner" and "args".`);
+	const unknownKeys = Object.keys(definition).filter((key) => !allowedKeys.has(key));
+	if (unknownKeys.length > 0) throw new TypeError(`Script "${name}" has unknown option(s): ${unknownKeys.join(", ")}.`);
+	const { args, run, runner } = definition;
+	if (run !== void 0) {
+		if (runner !== void 0 || args !== void 0) throw new TypeError(`Script "${name}" cannot mix "run" with "runner" or "args".`);
+		return requireRun(name, run);
+	}
+	if (typeof runner !== "string" || runner.trim().length === 0) throw new TypeError(`Script "${name}" runner must be a non-empty string.`);
+	if (args !== void 0 && !isStringArray(args)) throw new TypeError(`Script "${name}" args must be an array of strings.`);
+	return {
+		args: [...args ?? []],
+		runner
+	};
+}
+function requireRun(name, run) {
+	if (typeof run !== "string" || run.trim().length === 0) throw new TypeError(`Script "${name}" run must be a non-empty string.`);
+	return { run };
+}
+// src/ManagedScript/listScripts.ts
+/**
+* Lists the script names available from the managed-script configuration for a working directory.
+*
+* @param options
+* @param options.cwd
+*/
+async function listScripts(options) {
+	const loaded = await ConfigLoader.load({ cwd: options.cwd });
+	return Object.keys(resolveScripts(loaded).scripts);
 }
 // src/internal/Executor.ts
 /**
@@ -218,53 +276,6 @@ function quoteShell(value) {
 const ScriptNameResolver = { resolve({ env, scriptName }) {
 	return scriptName ?? env["npm_lifecycle_event"];
 } };
-// src/ManagedScript/resolveScripts.ts
-function resolveScripts(loaded) {
-	const scripts = {};
-	const layers = loaded.layers.length > 0 ? loaded.layers : [{ config: loaded.config }];
-	for (const layer of layers) for (const [name, command] of Object.entries(layer.config?.scripts ?? {})) {
-		const configFile = layer.configFile ?? loaded.configFile;
-		const configDir = configFile == null ? void 0 : path$1.dirname(configFile);
-		scripts[name] ??= {
-			...normalizeScript(name, command),
-			configDir,
-			configFile
-		};
-	}
-	return { scripts };
-}
-function isPlainObject(value) {
-	return Object.prototype.toString.call(value) === "[object Object]";
-}
-function isStringArray(value) {
-	return Array.isArray(value) && value.every((item) => typeof item === "string");
-}
-const allowedKeys = /* @__PURE__ */ new Set([
-	"args",
-	"run",
-	"runner"
-]);
-function normalizeScript(name, definition) {
-	if (typeof definition === "string") return requireRun(name, definition);
-	if (!isPlainObject(definition)) throw new TypeError(`Script "${name}" must be a shell command string or an object with "run", or "runner" and "args".`);
-	const unknownKeys = Object.keys(definition).filter((key) => !allowedKeys.has(key));
-	if (unknownKeys.length > 0) throw new TypeError(`Script "${name}" has unknown option(s): ${unknownKeys.join(", ")}.`);
-	const { args, run, runner } = definition;
-	if (run !== void 0) {
-		if (runner !== void 0 || args !== void 0) throw new TypeError(`Script "${name}" cannot mix "run" with "runner" or "args".`);
-		return requireRun(name, run);
-	}
-	if (typeof runner !== "string" || runner.trim().length === 0) throw new TypeError(`Script "${name}" runner must be a non-empty string.`);
-	if (args !== void 0 && !isStringArray(args)) throw new TypeError(`Script "${name}" args must be an array of strings.`);
-	return {
-		args: [...args ?? []],
-		runner
-	};
-}
-function requireRun(name, run) {
-	if (typeof run !== "string" || run.trim().length === 0) throw new TypeError(`Script "${name}" run must be a non-empty string.`);
-	return { run };
-}
 // src/ManagedScript/execute.ts
 const handlers = { RunScript: async (command) => {
 	const { context: { color, cwd, dryRun, env, logLevel, stdio }, parameters: { scriptArgs = [], scriptName } } = command;
@@ -355,7 +366,10 @@ async function runScript(options) {
 /**
 * @namespace
 */
-const ManagedScript = Object.freeze({ runScript });
-export { meta as n, ManagedScript as t };
+const ManagedScript = Object.freeze({
+	listScripts,
+	runScript
+});
+export { ManagedScript, meta };
 
-//# sourceMappingURL=ManagedScript-bcafc977.js.map
+//# sourceMappingURL=ManagedScript-d4ab1e02.js.map

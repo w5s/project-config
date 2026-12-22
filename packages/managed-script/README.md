@@ -86,6 +86,16 @@ A string script is a shell command (shorthand for `{ "run": "..." }`, like a lef
 
 Keep a shell command string when the script uses pipes, `&&`, or other shell syntax. A program name that contains spaces is still one `runner`; put the remaining words in `args`, for example `{ "runner": "go", "args": ["run", "main.go"] }`.
 
+### Programmatic API
+
+Use `ManagedScript.listScripts({ cwd })` to retrieve the resolved script names for a working directory:
+
+```ts
+import { ManagedScript } from '@w5s/managed-script';
+
+const scriptNames = await ManagedScript.listScripts({ cwd: process.cwd() });
+```
+
 ### Global shared configuration (npm)
 
 ```jsonc

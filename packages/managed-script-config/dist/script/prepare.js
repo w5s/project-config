@@ -1,8 +1,9 @@
 import { $ } from "@w5s/managed-script/zx";
-import { t as npmRunAll } from "../npmRunAll-58daae9e.js";
+import { managedScriptRunAll } from "../managedScriptRunAll-835cf5b4.js";
+import "../npmRunAll-58daae9e.js";
 // src/script/prepare.ts
 async function main() {
-	await npmRunAll($)("prepare", "/");
+	await managedScriptRunAll($)("prepare", "/");
 }
 if (import.meta.main) await main();
 export { main };
