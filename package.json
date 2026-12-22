@@ -83,7 +83,7 @@
     "markdown-magic-package-json": "2.0.2",
     "markdown-magic-subpackage-list": "2.1.0",
     "skills": "1.11.0",
-    "tsdown": "0.23.10",
+    "tsdown": "0.23.11",
     "turbo": "2.11.17",
     "typescript": "6.0.3",
     "vite": "8.4.4",
