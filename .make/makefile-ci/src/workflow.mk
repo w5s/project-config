@@ -132,19 +132,19 @@ test-e2e: dependencies test-e2e.workflow-intro $(call core-hooks,.test-e2e) ## R
 	@:
 
 #-------------
-# DEVELOP
+# DEV
 #-------------
-.PHONY: develop $(call core-hooks,.develop)
-develop: dependencies develop.workflow-intro $(call core-hooks,.develop) ## Setups a local development environment
+.PHONY: dev $(call core-hooks,.dev)
+dev: dependencies dev.workflow-intro $(call core-hooks,.dev) ## Setups a local development environment
 
-.develop.before::
+.dev.before::
 	ifneq ($(call filter-false,$(CI)),)
-		@$(call log,warn,"[Develop] Job disabled in CI mode",0)
+		@$(call log,warn,"[Dev] Job disabled in CI mode",0)
 		@exit 0
 	endif
-.develop::
+.dev::
 	@:
-.develop.after::
+.dev.after::
 	@:
 
 #-------------

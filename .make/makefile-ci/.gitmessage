@@ -1,0 +1,8 @@
+# commit-message-format: gitmoji
+#
+# <emoji> <description>
+#
+# Choose a gitmoji matching the change, such as ✨ for a feature,
+# 🐛 for a fix, or 📝 for documentation.
+# Explain why and any important context in an optional body.
+# Include any required project trailers after a blank line.

@@ -34,6 +34,8 @@ As a result, the developer only has to learn a small set of command (ex: `make h
   - Heroku
   - (More coming)
 
+The `CI` variable is passed to child processes when explicitly set; otherwise it remains unset.
+
 ## Getting started
 
 ### 1. Installation

@@ -94,5 +94,5 @@ endif
 
 # End of all declarations
 
-# Export all CI_VARIABLES
-$(foreach var,$(CI_VARIABLES),$(eval export $(var)))
+# Export defined CI_VARIABLES without introducing an unset CI into the environment.
+$(foreach var,$(CI_VARIABLES),$(if $(filter undefined,$(origin $(var))),,$(eval export $(var))))

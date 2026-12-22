@@ -27,7 +27,7 @@ PROJECT_CACHE_PATH ?= .cache
 # Continuous Integration
 
 ## Available for all jobs executed in CI/CD. true when available.
-CI ?=
+# CI is left undefined when not supplied, so child processes see the same environment.
 
 # Well known default branch list
 .CI_DEFAULT_BRANCH_LIST := main master
