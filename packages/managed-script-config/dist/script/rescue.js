@@ -1,6 +1,6 @@
 import { $ } from "@w5s/managed-script/zx";
-import { t as isGit } from "../isGit-2fe37979.js";
-import { n as detectAgent, t as npmCommandOrThrow } from "../npmCommandOrThrow-f4528c9a.js";
+import { isGit } from "../isGit-2fe37979.js";
+import { detectAgent, npmCommandOrThrow } from "../npmCommandOrThrow-f4528c9a.js";
 // src/internal/npmInstall.ts
 /**
 * Installs the project dependencies using the detected package manager's "install" command

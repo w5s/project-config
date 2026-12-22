@@ -23,6 +23,6 @@ function npmCommandOrThrow(agent, command, args, options) {
 	if (resolved == null) throw new Error(`Could not resolve "${command}" command for package manager "${agent}"`);
 	return resolved;
 }
-export { detectAgent as n, npmCommandOrThrow as t };
+export { detectAgent, npmCommandOrThrow };
 
 //# sourceMappingURL=npmCommandOrThrow-f4528c9a.js.map

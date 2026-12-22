@@ -1,4 +1,4 @@
-import { n as detectAgent, t as npmCommandOrThrow } from "./npmCommandOrThrow-f4528c9a.js";
+import { detectAgent, npmCommandOrThrow } from "./npmCommandOrThrow-f4528c9a.js";
 // src/internal/npmExec.ts
 /**
 * Runs a locally installed binary using the detected package manager "exec" command
@@ -22,6 +22,6 @@ function npmExec(shell) {
 		return shell`${resolved.command} ${resolved.args}`;
 	};
 }
-export { npmExec as t };
+export { npmExec };
 
 //# sourceMappingURL=npmExec-ab94c9a3.js.map

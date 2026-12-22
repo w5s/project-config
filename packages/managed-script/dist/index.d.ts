@@ -1,4 +1,4 @@
-import { a as RunnerScript$1, c as UserConfig, n as CommandContext, o as ScriptDefinition, r as StdioOptions, s as ShellScript$1, t as ManagedScriptCommand } from "./type-94af4b11.js";
+import { CommandContext, ManagedScriptCommand, RunnerScript as RunnerScript$1, ScriptDefinition, ShellScript as ShellScript$1, StdioOptions, UserConfig } from "./type-94af4b11.js";
 /**
  * Define the configuration for the managed script.
  *
@@ -11,6 +11,16 @@ import { a as RunnerScript$1, c as UserConfig, n as CommandContext, o as ScriptD
  * ```
  */
 export declare const defineConfig: import("c12").DefineConfig<UserConfig, import("c12").ConfigLayerMeta>;
+interface ListScriptsOptions {
+  readonly cwd: string;
+}
+/**
+ * Lists the script names available from the managed-script configuration for a working directory.
+ *
+ * @param options
+ * @param options.cwd
+ */
+declare function listScripts(options: ListScriptsOptions): Promise<Array<string>>;
 export interface ResolvedConfig {
   readonly scripts: Record<string, ResolvedConfig.Script>;
 }
@@ -68,6 +78,7 @@ declare function runScript(options: ExecuteCommandParameters<ManagedScriptComman
  * @namespace
  */
 export declare const ManagedScript: Readonly<{
+  listScripts: typeof listScripts;
   runScript: typeof runScript;
 }>;
 /**
