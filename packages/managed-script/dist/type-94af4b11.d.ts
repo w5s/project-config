@@ -7,7 +7,7 @@ import { StdioOptions } from "node:child_process";
  * Arguments passed to the managed-script CLI are appended after `args`.
  * The process is spawned directly, so the shell does not parse the arguments.
  */
-interface RunnerScript {
+export interface RunnerScript {
   /**
    * Arguments passed to {@link RunnerScript.runner}.
    */
@@ -22,22 +22,22 @@ interface RunnerScript {
 /**
  * A shell command string (shorthand for `{ run }`), a {@link ShellScript} or a direct {@link RunnerScript}.
  */
-type ScriptDefinition = RunnerScript | ShellScript | string;
+export type ScriptDefinition = RunnerScript | ShellScript | string;
 /**
  * Run a shell command, in the same way as a lefthook `run`.
  * Arguments passed to the managed-script CLI are appended (shell-quoted).
  */
-interface ShellScript {
+export interface ShellScript {
   readonly args?: undefined;
   readonly run: string;
   readonly runner?: undefined;
 }
-interface UserConfig extends InputConfig<{
+export interface UserConfig extends InputConfig<{
   readonly scripts?: Record<string, ScriptDefinition> | undefined;
 }> {}
 type ColorMode = 'always' | 'auto' | 'never';
-type LogLevel = 'debug' | 'error' | 'info' | 'silent' | 'warn';
-interface CommandContext {
+export type LogLevel = 'debug' | 'error' | 'info' | 'silent' | 'warn';
+export interface CommandContext {
   /**
    * Command-line arguments passed to the script.
    */
@@ -75,8 +75,8 @@ interface CommandContext {
    */
   readonly stdio: StdioOptions;
 }
-type ManagedScriptCommand = ManagedScriptCommand.RunScript;
-declare namespace ManagedScriptCommand {
+export type ManagedScriptCommand = ManagedScriptCommand.RunScript;
+export declare namespace ManagedScriptCommand {
   interface Base<TName extends string, TParameters extends object> {
     /**
      * Name of the command.
@@ -97,7 +97,7 @@ declare namespace ManagedScriptCommand {
     scriptName: string | undefined;
   }> {}
 }
-declare const ManagedScriptCommand: Readonly<{
+export declare const ManagedScriptCommand: Readonly<{
   RunScript: (args: ManagedScriptCommand.Parameters<ManagedScriptCommand.RunScript>) => ManagedScriptCommand.RunScript;
 }>;
-export { RunnerScript as a, UserConfig as c, LogLevel as i, CommandContext as n, ScriptDefinition as o, StdioOptions as r, ShellScript as s, ManagedScriptCommand as t };
+export type { StdioOptions };

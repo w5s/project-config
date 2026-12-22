@@ -2,7 +2,7 @@ import path from "node:path";
 import { loadConfig } from "c12";
 import { access, readFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
-import { n as ManagedScriptEnv, r as Stdio, t as defaultContext } from "./defaultContext-492db8d2.js";
+import { ManagedScriptEnv, Stdio, defaultContext } from "./defaultContext-492db8d2.js";
 import path$1 from "node:path/win32";
 // src/meta.ts
 const meta = Object.freeze({
@@ -356,6 +356,6 @@ async function runScript(options) {
 * @namespace
 */
 const ManagedScript = Object.freeze({ runScript });
-export { meta as n, ManagedScript as t };
+export { ManagedScript, meta };
 
 //# sourceMappingURL=ManagedScript-bcafc977.js.map

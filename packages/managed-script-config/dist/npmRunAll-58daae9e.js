@@ -1,5 +1,5 @@
 import npmRunAllTasks from "npm-run-all2";
-import { n as detectAgent, t as npmCommandOrThrow } from "./npmCommandOrThrow-f4528c9a.js";
+import { detectAgent, npmCommandOrThrow } from "./npmCommandOrThrow-f4528c9a.js";
 // src/internal/npmRunAll.ts
 const whitespacePattern = /\s/;
 /**
@@ -43,6 +43,6 @@ function npmRunAll(shell) {
 		}
 	};
 }
-export { npmRunAll as t };
+export { npmRunAll };
 
 //# sourceMappingURL=npmRunAll-58daae9e.js.map
