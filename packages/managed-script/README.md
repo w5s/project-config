@@ -88,12 +88,14 @@ Keep a shell command string when the script uses pipes, `&&`, or other shell syn
 
 ### Programmatic API
 
-Use `ManagedScript.listScripts({ cwd })` to retrieve the resolved script names for a working directory:
+Use `ManagedScript.runAll` to run matching managed and package scripts. Scripts run in parallel by default; set `parallel` to `false` for sequential execution. The optional Node.js `stdio` setting controls child process output and warnings.
+When `stdio` is `pipe`, output is captured by zx but is not returned by `runAll`.
 
 ```ts
 import { ManagedScript } from '@w5s/managed-script';
+import { $ } from '@w5s/managed-script/zx';
 
-const scriptNames = await ManagedScript.listScripts({ cwd: process.cwd() });
+await ManagedScript.runAll($)('build', '/', { parallel: false, stdio: 'inherit' });
 ```
 
 ### Global shared configuration (npm)

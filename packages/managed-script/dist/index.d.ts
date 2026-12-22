@@ -1,4 +1,5 @@
-import { CommandContext, ManagedScriptCommand, RunnerScript as RunnerScript$1, ScriptDefinition, ShellScript as ShellScript$1, StdioOptions, UserConfig } from "./type-94af4b11.js";
+import { CommandContext, ManagedScriptCommand, RunnerScript as RunnerScript$1, ScriptDefinition, ShellScript as ShellScript$1, StdioOptions, UserConfig, ZXShell } from "./ZXShell-44faa636.js";
+import { StdioOptions as StdioOptions$1 } from "node:child_process";
 /**
  * Define the configuration for the managed script.
  *
@@ -11,16 +12,6 @@ import { CommandContext, ManagedScriptCommand, RunnerScript as RunnerScript$1, S
  * ```
  */
 export declare const defineConfig: import("c12").DefineConfig<UserConfig, import("c12").ConfigLayerMeta>;
-interface ListScriptsOptions {
-  readonly cwd: string;
-}
-/**
- * Lists the script names available from the managed-script configuration for a working directory.
- *
- * @param options
- * @param options.cwd
- */
-declare function listScripts(options: ListScriptsOptions): Promise<Array<string>>;
 export interface ResolvedConfig {
   readonly scripts: Record<string, ResolvedConfig.Script>;
 }
@@ -54,6 +45,17 @@ export declare namespace ResolvedConfig {
   }
   export {};
 }
+interface RunAllOptions {
+  readonly parallel?: boolean;
+  readonly stdio?: StdioOptions$1;
+}
+/**
+ * Runs scripts matching `scriptPrefix` and `separator` from managed-script configuration and
+ * the current package.json. Explicit `<name>!` package scripts override configured scripts.
+ *
+ * @param shell
+ */
+declare function runAll(shell: ZXShell): (scriptPrefix: string, separator: string, { parallel, stdio }?: RunAllOptions) => Promise<void>;
 declare const handlers: {
   RunScript: (command: ManagedScriptCommand.RunScript) => Promise<number>;
 };
@@ -78,7 +80,7 @@ declare function runScript(options: ExecuteCommandParameters<ManagedScriptComman
  * @namespace
  */
 export declare const ManagedScript: Readonly<{
-  listScripts: typeof listScripts;
+  runAll: typeof runAll;
   runScript: typeof runScript;
 }>;
 /**

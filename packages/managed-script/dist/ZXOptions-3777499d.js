@@ -1,3 +1,5 @@
+import { stripVTControlCharacters } from "node:util";
+import { chalk, log } from "zx";
 import { Writable } from "node:stream";
 // src/internal/Stdio.ts
 function createSink() {
@@ -86,6 +88,55 @@ const knownLogLevels = /* @__PURE__ */ new Set([
 function isLogLevel(value) {
 	return knownLogLevels.has(value);
 }
-export { ManagedScriptEnv, Stdio, defaultContext };
+// src/zx/ZXOptions.ts
+/**
+* @namespace
+*/
+const ZXOptions = { create(options) {
+	const { cwd: optionsCwd, env: optionsEnv, logLevel: optionsLogLevel, stdio: optionsStdio, ...optionsRest } = options;
+	const context = defaultContext({
+		env: optionsEnv == null ? process.env : {
+			...process.env,
+			...optionsEnv
+		},
+		...optionsCwd == null ? {} : { cwd: optionsCwd },
+		...optionsLogLevel == null ? {} : { logLevel: optionsLogLevel },
+		...optionsStdio == null ? {} : { stdio: optionsStdio }
+	});
+	const { stderr, stdout } = Stdio.resolve(context.stdio);
+	return {
+		cwd: context.cwd,
+		env: context.env,
+		log: (entry) => {
+			const target = entry.kind === "cmd" || entry.kind === "stdout" ? stdout : stderr;
+			const colorEnabled = context.color === "always" || context.color === "auto" && autoColor(context.env, target);
+			const previousOutput = log.output;
+			const previousLevel = chalk.level;
+			log.output = colorEnabled ? target : { write: (chunk) => target.write(stripVTControlCharacters(chunk)) };
+			if (colorEnabled && !chalk.level) chalk.level = 1;
+			else if (!colorEnabled) chalk.level = 0;
+			try {
+				log(entry.kind === "cmd" && (context.logLevel === "info" || context.logLevel === "debug") ? {
+					...entry,
+					verbose: true
+				} : entry);
+			} finally {
+				log.output = previousOutput;
+				chalk.level = previousLevel;
+			}
+		},
+		preferLocal: true,
+		quiet: context.logLevel === "silent",
+		stdio: "inherit",
+		verbose: context.logLevel === "debug",
+		...optionsRest
+	};
+} };
+function autoColor(env, stream) {
+	if (env["NO_COLOR"] != null && env["NO_COLOR"] !== "") return false;
+	const force = env["FORCE_COLOR"];
+	return force == null ? stream.isTTY === true : force !== "0" && force !== "false";
+}
+export { ManagedScriptEnv, Stdio, ZXOptions, defaultContext };
 
-//# sourceMappingURL=defaultContext-492db8d2.js.map
+//# sourceMappingURL=ZXOptions-3777499d.js.map

@@ -1,10 +1,10 @@
-import { listScripts } from './ManagedScript/listScripts.js';
+import { runAll } from './ManagedScript/runAll.js';
 import { runScript } from './ManagedScript/runScript.js';
 
 /**
  * @namespace
  */
 export const ManagedScript = Object.freeze({
-  listScripts,
+  runAll,
   runScript,
 });

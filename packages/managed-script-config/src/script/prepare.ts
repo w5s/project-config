@@ -1,10 +1,10 @@
+import { ManagedScript } from '@w5s/managed-script';
 import { $ } from '@w5s/managed-script/zx';
 
-import { managedScriptRunAll } from '../internal/managedScriptRunAll.js';
 import { npmRunAllSeparator } from '../internal/npmRunAll.js';
 
 export async function main() {
-  await managedScriptRunAll($)('prepare', npmRunAllSeparator);
+  await ManagedScript.runAll($)('prepare', npmRunAllSeparator);
 }
 
 if (import.meta.main) await main();

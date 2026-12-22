@@ -1,57 +1,6 @@
-import { $ as $$1, chalk, log } from "zx";
-import { stripVTControlCharacters } from "node:util";
-import { Stdio, defaultContext } from "./defaultContext-492db8d2.js";
+import { $ as $$1 } from "zx";
+import { ZXOptions } from "./ZXOptions-3777499d.js";
 import { bool, cleanEnv } from "envalid";
-// src/zx/ZXOptions.ts
-/**
-* @namespace
-*/
-const ZXOptions = { create(options) {
-	const { cwd: optionsCwd, env: optionsEnv, logLevel: optionsLogLevel, stdio: optionsStdio, ...optionsRest } = options;
-	const env = optionsEnv == null ? process.env : {
-		...process.env,
-		...optionsEnv
-	};
-	const context = defaultContext({
-		env,
-		...optionsCwd == null ? {} : { cwd: optionsCwd },
-		...optionsLogLevel == null ? {} : { logLevel: optionsLogLevel },
-		...optionsStdio == null ? {} : { stdio: optionsStdio }
-	});
-	const { stderr, stdout } = Stdio.resolve(context.stdio);
-	return {
-		cwd: context.cwd,
-		env: context.env,
-		log: (entry) => {
-			const target = entry.kind === "cmd" || entry.kind === "stdout" ? stdout : stderr;
-			const colorEnabled = context.color === "always" || context.color === "auto" && autoColor(context.env, target);
-			const previousOutput = log.output;
-			const previousLevel = chalk.level;
-			log.output = colorEnabled ? target : { write: (chunk) => target.write(stripVTControlCharacters(chunk)) };
-			if (colorEnabled && !chalk.level) chalk.level = 1;
-			else if (!colorEnabled) chalk.level = 0;
-			try {
-				log(entry.kind === "cmd" && (context.logLevel === "info" || context.logLevel === "debug") ? {
-					...entry,
-					verbose: true
-				} : entry);
-			} finally {
-				log.output = previousOutput;
-				chalk.level = previousLevel;
-			}
-		},
-		preferLocal: true,
-		quiet: context.logLevel === "silent",
-		stdio: "inherit",
-		verbose: context.logLevel === "debug",
-		...optionsRest
-	};
-} };
-function autoColor(env, stream) {
-	if (env["NO_COLOR"] != null && env["NO_COLOR"] !== "") return false;
-	const force = env["FORCE_COLOR"];
-	return force == null ? stream.isTTY === true : force !== "0" && force !== "false";
-}
 // src/zx/zx.ts
 /**
 * Creates a zx `$` preset configured from managed-script context and environment variables.

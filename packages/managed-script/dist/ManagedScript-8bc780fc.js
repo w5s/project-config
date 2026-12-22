@@ -1,9 +1,10 @@
-import { loadConfig } from "c12";
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
+import { detect, getUserAgent, resolveCommand } from "package-manager-detector";
+import { ManagedScriptEnv, Stdio, ZXOptions, defaultContext } from "./ZXOptions-3777499d.js";
+import { loadConfig } from "c12";
 import path$1 from "node:path/win32";
 import { spawn } from "node:child_process";
-import { ManagedScriptEnv, Stdio, defaultContext } from "./defaultContext-492db8d2.js";
 // src/meta.ts
 const meta = Object.freeze({
 	binaryLabel: "W5S Managed Script",
@@ -13,6 +14,51 @@ const meta = Object.freeze({
 	name: "@w5s/managed-script",
 	version: "1.0.0-alpha.9"
 });
+// src/internal/Logger.ts
+/**
+* Rank order used to compare log levels, higher means more verbose.
+*/
+const logLevelRank = {
+	debug: 4,
+	error: 1,
+	info: 3,
+	silent: 0,
+	warn: 2
+};
+/**
+* Creates a logger writing to `stream`, filtering out messages above the configured `level`.
+*/
+const Logger = { create({ color = "auto", level, name = meta.binaryName, stdio }) {
+	const { stderr } = Stdio.resolve(stdio);
+	const write = (messageLevel, message) => {
+		if (!(logLevelRank[messageLevel] <= logLevelRank[level])) return;
+		const outputStream = stderr;
+		const shouldColor = color === "always" || color === "auto" && "isTTY" in outputStream && outputStream.isTTY === true;
+		const colorCode = {
+			debug: "\x1B[36m",
+			error: "\x1B[31m",
+			info: "",
+			silent: "",
+			warn: "\x1B[33m"
+		}[messageLevel];
+		const label = {
+			debug: "debug",
+			error: "error",
+			info: "",
+			silent: "",
+			warn: "warning"
+		}[messageLevel];
+		const coloredLabel = shouldColor && colorCode !== "" ? `${colorCode}${label}\u{1B}[0m` : label;
+		const prefix = label === "" ? `${name}: ` : `${name}: ${coloredLabel}: `;
+		outputStream.write(`${prefix}${message}\n`);
+	};
+	return {
+		debug: (message) => write("debug", message),
+		error: (message) => write("error", message),
+		info: (message) => write("info", message),
+		warn: (message) => write("warn", message)
+	};
+} };
 // src/internal/ConfigLoader.ts
 const ConfigLoader = { 
 /**
@@ -124,6 +170,90 @@ async function listScripts(options) {
 	const loaded = await ConfigLoader.load({ cwd: options.cwd });
 	return Object.keys(resolveScripts(loaded).scripts);
 }
+// src/ManagedScript/runAll.ts
+/**
+* Runs scripts matching `scriptPrefix` and `separator` from managed-script configuration and
+* the current package.json. Explicit `<name>!` package scripts override configured scripts.
+*
+* @param shell
+*/
+function runAll(shell) {
+	return async (scriptPrefix, separator, { parallel = true, stdio } = {}) => {
+		const cwd = process.cwd();
+		const prefix = `${scriptPrefix}${separator}`;
+		const matchingConfiguredNames = (await listScripts({ cwd })).filter((name) => name.startsWith(prefix));
+		const configuredNameSet = new Set(matchingConfiguredNames);
+		const packageScriptNames = await readPackageScriptNames(cwd);
+		const activeScriptName = process.env[ManagedScriptEnv.Name];
+		const skipActiveScript = activeScriptName != null && activeScriptName.startsWith(prefix) && (configuredNameSet.has(activeScriptName) || packageScriptNames.includes(activeScriptName) || packageScriptNames.includes(`${activeScriptName}!`));
+		if (skipActiveScript && activeScriptName != null) {
+			const { color, logLevel, stdio: resolvedStdio } = defaultContext({ ...stdio == null ? {} : { stdio } });
+			Logger.create({
+				color,
+				level: logLevel,
+				stdio: resolvedStdio
+			}).warn(`Skipping active script "${activeScriptName}" to prevent recursion.`);
+		}
+		const tasks = matchingConfiguredNames.filter((name) => !skipActiveScript || name !== activeScriptName).map((name) => ({
+			name,
+			source: "managed-script"
+		}));
+		const taskNames = new Set(tasks.map(({ name }) => name));
+		for (const name of packageScriptNames) {
+			if (!name.startsWith(prefix)) continue;
+			if (skipActiveScript && (name === activeScriptName || name === `${activeScriptName}!`)) continue;
+			const overriddenName = name.endsWith("!") ? name.slice(0, -1) : void 0;
+			if (overriddenName != null && configuredNameSet.has(overriddenName)) continue;
+			if (taskNames.has(name)) continue;
+			tasks.push({
+				name,
+				source: "package.json"
+			});
+			taskNames.add(name);
+		}
+		if (tasks.length === 0) return;
+		const agent = tasks.some(({ source }) => source === "package.json") ? getUserAgent() ?? (await detect({ cwd }))?.agent ?? "npm" : void 0;
+		const log = stdio == null ? void 0 : ZXOptions.create({ stdio }).log;
+		const taskShell = stdio == null ? shell : shell({
+			stdio,
+			...log == null ? {} : { log }
+		});
+		const runTask = async ({ name, source }) => {
+			if (source === "managed-script") {
+				await taskShell`managed-script ${name}`;
+				return;
+			}
+			if (agent == null) throw new Error("Unable to detect the package manager");
+			const command = resolveCommand(agent, "run", [name]);
+			if (command == null) throw new Error(`Could not resolve "run" command for package manager "${agent}"`);
+			await taskShell`${command.command} ${command.args}`;
+		};
+		if (parallel) await Promise.all(tasks.map(runTask));
+		else for (const task of tasks) await runTask(task);
+	};
+}
+function isRecord(value) {
+	return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+async function readPackageScriptNames(cwd) {
+	const packagePath = path.join(cwd, "package.json");
+	let contents;
+	try {
+		contents = await readFile(packagePath, "utf8");
+	} catch (error) {
+		if (error instanceof Error && "code" in error && error.code === "ENOENT") return [];
+		throw error;
+	}
+	const manifest = JSON.parse(contents);
+	if (!isRecord(manifest)) throw new TypeError(`Invalid package.json at ${packagePath}: expected an object`);
+	const scripts = manifest["scripts"];
+	if (scripts == null) return [];
+	if (!isRecord(scripts)) throw new TypeError(`Invalid scripts in package.json at ${packagePath}: expected an object`);
+	return Object.entries(scripts).map(([name, script]) => {
+		if (typeof script !== "string") throw new TypeError(`Invalid package.json script "${name}" at ${packagePath}: expected a string`);
+		return name;
+	});
+}
 // src/internal/Executor.ts
 /**
 * Runs a shell command (`run`), or a program spawned directly without a shell (`runner`).
@@ -152,51 +282,6 @@ const Executor = { async run(request) {
 			resolve(code ?? (signal == null ? 1 : 128));
 		});
 	});
-} };
-// src/internal/Logger.ts
-/**
-* Rank order used to compare log levels, higher means more verbose.
-*/
-const logLevelRank = {
-	debug: 4,
-	error: 1,
-	info: 3,
-	silent: 0,
-	warn: 2
-};
-/**
-* Creates a logger writing to `stream`, filtering out messages above the configured `level`.
-*/
-const Logger = { create({ color = "auto", level, name = meta.binaryName, stdio }) {
-	const { stderr } = Stdio.resolve(stdio);
-	const write = (messageLevel, message) => {
-		if (!(logLevelRank[messageLevel] <= logLevelRank[level])) return;
-		const outputStream = stderr;
-		const shouldColor = color === "always" || color === "auto" && "isTTY" in outputStream && outputStream.isTTY === true;
-		const colorCode = {
-			debug: "\x1B[36m",
-			error: "\x1B[31m",
-			info: "",
-			silent: "",
-			warn: "\x1B[33m"
-		}[messageLevel];
-		const label = {
-			debug: "debug",
-			error: "error",
-			info: "",
-			silent: "",
-			warn: "warning"
-		}[messageLevel];
-		const coloredLabel = shouldColor && colorCode !== "" ? `${colorCode}${label}\u{1B}[0m` : label;
-		const prefix = label === "" ? `${name}: ` : `${name}: ${coloredLabel}: `;
-		outputStream.write(`${prefix}${message}\n`);
-	};
-	return {
-		debug: (message) => write("debug", message),
-		error: (message) => write("error", message),
-		info: (message) => write("info", message),
-		warn: (message) => write("warn", message)
-	};
 } };
 // src/internal/PackageScriptOverride.ts
 /**
@@ -367,9 +452,9 @@ async function runScript(options) {
 * @namespace
 */
 const ManagedScript = Object.freeze({
-	listScripts,
+	runAll,
 	runScript
 });
 export { ManagedScript, meta };
 
-//# sourceMappingURL=ManagedScript-d4ab1e02.js.map
+//# sourceMappingURL=ManagedScript-8bc780fc.js.map

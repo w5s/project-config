@@ -546,6 +546,9 @@ importers:
       envalid:
         specifier: ^9.0.0
         version: 9.0.0
+      package-manager-detector:
+        specifier: ^1.9.0
+        version: 1.10.0
       zx:
         specifier: 8.8.5-lite
         version: 8.8.5-lite

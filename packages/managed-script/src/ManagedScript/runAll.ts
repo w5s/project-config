@@ -1,15 +1,20 @@
-import type { ZXShell } from '@w5s/managed-script/zx';
+import type { StdioOptions } from 'node:child_process';
 
-import { ManagedScript, ManagedScriptEnv } from '@w5s/managed-script';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import npmRunAllTasks from 'npm-run-all2';
+import { detect, getUserAgent, resolveCommand } from 'package-manager-detector';
 
-import { detectAgent } from './detectAgent.js';
-import { npmCommandOrThrow } from './npmCommandOrThrow.js';
+import type { ZXShell } from '../zx/ZXShell.js';
 
-export interface ManagedScriptRunAllOptions {
+import { Logger } from '../internal/Logger.js';
+import { ManagedScriptEnv } from '../ManagedScriptEnv.js';
+import { ZXOptions } from '../zx/ZXOptions.js';
+import { defaultContext } from './defaultContext.js';
+import { listScripts } from './listScripts.js';
+
+export interface RunAllOptions {
   readonly parallel?: boolean;
+  readonly stdio?: StdioOptions;
 }
 
 interface ScriptTask {
@@ -17,24 +22,21 @@ interface ScriptTask {
   readonly source: 'managed-script' | 'package.json';
 }
 
-const whitespacePattern = /\s/;
-const globSpecialCharacterPattern = /[{}*?()[\]\\!+@]/g;
-
 /**
  * Runs scripts matching `scriptPrefix` and `separator` from managed-script configuration and
  * the current package.json. Explicit `<name>!` package scripts override configured scripts.
  *
  * @param shell
  */
-export function managedScriptRunAll(shell: ZXShell) {
+export function runAll(shell: ZXShell) {
   return async (
     scriptPrefix: string,
     separator: string,
-    { parallel = true }: ManagedScriptRunAllOptions = {},
+    { parallel = true, stdio }: RunAllOptions = {},
   ): Promise<void> => {
     const cwd = process.cwd();
     const prefix = `${scriptPrefix}${separator}`;
-    const configuredNames = await ManagedScript.listScripts({ cwd });
+    const configuredNames = await listScripts({ cwd });
     const matchingConfiguredNames = configuredNames.filter((name) => name.startsWith(prefix));
     const configuredNameSet = new Set(matchingConfiguredNames);
     const packageScriptNames = await readPackageScriptNames(cwd);
@@ -46,7 +48,10 @@ export function managedScriptRunAll(shell: ZXShell) {
         packageScriptNames.includes(`${activeScriptName}!`));
 
     if (skipActiveScript && activeScriptName != null) {
-      logSkippedActiveScript(activeScriptName);
+      const { color, logLevel, stdio: resolvedStdio } = defaultContext({ ...(stdio == null ? {} : { stdio }) });
+      Logger.create({ color, level: logLevel, stdio: resolvedStdio }).warn(
+        `Skipping active script "${activeScriptName}" to prevent recursion.`,
+      );
     }
 
     const tasks: Array<ScriptTask> = matchingConfiguredNames
@@ -69,26 +74,21 @@ export function managedScriptRunAll(shell: ZXShell) {
 
     if (tasks.length === 0) return;
 
-    const agent = tasks.some(({ source }) => source === 'package.json') ? await detectAgent() : undefined;
-    const npmPath = agent == null ? undefined : npmCommandOrThrow(agent, 'agent', []).command;
+    const agent = tasks.some(({ source }) => source === 'package.json')
+      ? getUserAgent() ?? (await detect({ cwd }))?.agent ?? 'npm'
+      : undefined;
+    const log = stdio == null ? undefined : ZXOptions.create({ stdio }).log;
+    const taskShell = stdio == null ? shell : shell({ stdio, ...(log == null ? {} : { log }) });
     const runTask = async ({ name, source }: ScriptTask): Promise<void> => {
       if (source === 'managed-script') {
-        await shell`managed-script ${name}`;
+        await taskShell`managed-script ${name}`;
         return;
       }
 
-      if (whitespacePattern.test(name)) {
-        throw new Error('npm-run-all2 does not support whitespace in script names');
-      }
-      await npmRunAllTasks(name.replaceAll(globSpecialCharacterPattern, (character) =>
-        character === '{' || character === '}' ? `[${character}]` : `\\${character}`), {
-        npmPath: npmPath ?? null,
-        parallel,
-        printLabel: true,
-        stderr: process.stderr,
-        stdin: process.stdin,
-        stdout: process.stdout,
-      });
+      if (agent == null) throw new Error('Unable to detect the package manager');
+      const command = resolveCommand(agent, 'run', [name]);
+      if (command == null) throw new Error(`Could not resolve "run" command for package manager "${agent}"`);
+      await taskShell`${command.command} ${command.args}`;
     };
 
     if (parallel) {
@@ -101,12 +101,6 @@ export function managedScriptRunAll(shell: ZXShell) {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function logSkippedActiveScript(name: string): void {
-  const logLevel = process.env[ManagedScriptEnv.LogLevel];
-  if (logLevel === 'silent' || logLevel === 'error') return;
-  process.stderr.write(`managed-script: warning: Skipping active script "${name}" to prevent recursion.\n`);
 }
 
 async function readPackageScriptNames(cwd: string): Promise<Array<string>> {

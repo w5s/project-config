@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ConfigLoader } from '../internal/ConfigLoader.js';
-import { ManagedScript } from '../ManagedScript.js';
+import { listScripts } from './listScripts.js';
 
 vi.mock('../internal/ConfigLoader.js', () => ({
   ConfigLoader: { load: vi.fn() },
 }));
 
-describe(ManagedScript.listScripts, () => {
+describe(listScripts, () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -20,7 +20,7 @@ describe(ManagedScript.listScripts, () => {
       layers: [{ config }],
     });
 
-    await expect(ManagedScript.listScripts({ cwd: '/cwd' })).resolves.toEqual(['build', 'test']);
+    await expect(listScripts({ cwd: '/cwd' })).resolves.toEqual(['build', 'test']);
     expect(ConfigLoader.load).toHaveBeenCalledWith({ cwd: '/cwd' });
   });
 });
