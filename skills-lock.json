@@ -14,7 +14,7 @@
       "skillPath": "skills/tsdown/SKILL.md",
       "source": "tsdown",
       "sourceType": "node_modules",
-      "version": "0.23.10"
+      "version": "0.23.11"
     },
     "w5s-using-git-worktrees": {
       "computedHash": "5f822abb947dcb5af9c18c0038fcce4eef1f632f7c82d1dd92600431ec4411e6",

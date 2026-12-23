@@ -3336,6 +3336,7 @@ type JsdocTypeFormatting = [] | [{
   functionOrClassTypeParameterSpacing?: string;
   genericAndTupleElementSpacing?: string;
   genericDot?: boolean;
+  ignoreMultilineTuples?: boolean;
   keyValuePostColonSpacing?: string;
   keyValuePostKeySpacing?: string;
   keyValuePostOptionalSpacing?: string;

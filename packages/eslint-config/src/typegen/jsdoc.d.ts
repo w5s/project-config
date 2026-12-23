@@ -1258,6 +1258,8 @@ type JsdocTypeFormatting = []|[{
   
   genericDot?: boolean
   
+  ignoreMultilineTuples?: boolean
+  
   keyValuePostColonSpacing?: string
   
   keyValuePostKeySpacing?: string
