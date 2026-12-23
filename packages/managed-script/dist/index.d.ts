@@ -50,32 +50,16 @@ interface RunAllOptions {
   readonly stdio?: StdioOptions$1;
 }
 /**
- * Runs scripts matching `scriptPrefix` and `separator` from managed-script configuration and
- * the current package.json. Explicit `<name>!` package scripts override configured scripts.
+ * Runs scripts matching the prefix and separator from configuration and package.json.
  *
  * @param shell
  */
 declare function runAll(shell: ZXShell): (scriptPrefix: string, separator: string, { parallel, stdio }?: RunAllOptions) => Promise<void>;
-declare const handlers: {
-  RunScript: (command: ManagedScriptCommand.RunScript) => Promise<number>;
-};
 type ExecuteCommand<T extends ManagedScriptCommand> = Omit<T, 'context'> & {
-  /**
-   * Context is optional
-   */
-  context?: Partial<ManagedScriptCommand['context']>;
+  context?: Partial<T['context']>;
 };
-/**
- * Extract command parameter from execute handler
- */
-type ExecuteCommandParameters<T extends ManagedScriptCommand> = Omit<Parameters<typeof execute<T>>[0], '_'>;
-/**
- * Dispatch the command to the appropriate handler based on its type.
- *
- * @param command
- */
-declare function execute<T extends ManagedScriptCommand>(command: ExecuteCommand<T>): Promise<Awaited<ReturnType<typeof handlers[T['_']]>>>;
-declare function runScript(options: ExecuteCommandParameters<ManagedScriptCommand.RunScript>): Promise<number>;
+type ExecuteCommandParameters<T extends ManagedScriptCommand> = Omit<ExecuteCommand<T>, '_'>;
+declare function runScript(options: ExecuteCommandParameters<ManagedScriptCommand.RunScript>): Promise<number | void>;
 /**
  * @namespace
  */

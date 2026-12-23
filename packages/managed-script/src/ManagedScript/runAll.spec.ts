@@ -9,6 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ManagedScriptEnv } from '../ManagedScriptEnv.js';
 import { zx } from '../zx/zx.js';
+import { execute } from './execute.js';
 import { listScripts } from './listScripts.js';
 import { runAll } from './runAll.js';
 
@@ -183,5 +184,16 @@ describe(runAll, () => {
     await fs.writeFile(path.join(cwd, 'package.json'), '{ invalid');
     const shell = zx({ cwd });
     await expect(runAll(shell)('build', '/')).rejects.toThrow(SyntaxError);
+  });
+
+  it('uses the command context when dispatching RunAll', async () => {
+    const shell = zx({ cwd });
+    await execute({
+      _: 'RunAll',
+      context: { cwd, env: {} },
+      parameters: { parallel: true, scriptPrefix: 'build', separator: '/', shell },
+    });
+
+    expect(listScripts).toHaveBeenCalledWith({ cwd });
   });
 });

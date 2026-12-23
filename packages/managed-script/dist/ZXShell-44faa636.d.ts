@@ -74,7 +74,7 @@ export interface CommandContext {
    */
   readonly stdio: StdioOptions;
 }
-export type ManagedScriptCommand = ManagedScriptCommand.RunScript;
+export type ManagedScriptCommand = ManagedScriptCommand.RunAll | ManagedScriptCommand.RunScript;
 export declare namespace ManagedScriptCommand {
   interface Base<TName extends string, TParameters extends object> {
     /**
@@ -91,12 +91,20 @@ export declare namespace ManagedScriptCommand {
     readonly parameters: Readonly<TParameters>;
   }
   type Parameters<T extends Base<string, object>> = Omit<T, '_'>;
+  interface RunAll extends Base<'RunAll', {
+    parallel: boolean;
+    scriptPrefix: string;
+    separator: string;
+    shell: ZXShell;
+    stdio?: CommandContext['stdio'];
+  }> {}
   interface RunScript extends Base<'RunScript', {
     scriptArgs?: ReadonlyArray<string>;
     scriptName: string | undefined;
   }> {}
 }
 export declare const ManagedScriptCommand: Readonly<{
+  RunAll: (args: ManagedScriptCommand.Parameters<ManagedScriptCommand.RunAll>) => ManagedScriptCommand.RunAll;
   RunScript: (args: ManagedScriptCommand.Parameters<ManagedScriptCommand.RunScript>) => ManagedScriptCommand.RunScript;
 }>;
 type ColorMode = 'always' | 'auto' | 'never';

@@ -1,5 +1,5 @@
 import { createDefineConfig } from "c12";
-import { ManagedScript, meta } from "./ManagedScript-8bc780fc.js";
+import { ManagedScript, meta } from "./ManagedScript-dd9a7527.js";
 import { ManagedScriptEnv } from "./ZXOptions-3777499d.js";
 // src/defineConfig.ts
 /**
@@ -85,10 +85,16 @@ function toArray(target) {
 	return Array.isArray(target) ? target : [target];
 }
 // src/type/Command.ts
-const ManagedScriptCommand = Object.freeze({ RunScript: (args) => ({
-	_: "RunScript",
-	...args
-}) });
+const ManagedScriptCommand = Object.freeze({
+	RunAll: (args) => ({
+		_: "RunAll",
+		...args
+	}),
+	RunScript: (args) => ({
+		_: "RunScript",
+		...args
+	})
+});
 export { ManagedScript, ManagedScriptCommand, ManagedScriptEnv, defineConfig, mergeConfig, meta };
 
 //# sourceMappingURL=index.js.map

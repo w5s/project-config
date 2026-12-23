@@ -1,37 +1,6 @@
 import { stripVTControlCharacters } from "node:util";
 import { chalk, log } from "zx";
 import { Writable } from "node:stream";
-// src/internal/Stdio.ts
-function createSink() {
-	return new Writable({ write(_chunk, _encoding, callback) {
-		callback();
-	} });
-}
-function resolveEntry(entry, fd) {
-	const parent = fd === 1 ? process.stdout : process.stderr;
-	if (entry === "inherit" || entry === fd) return parent;
-	return typeof entry === "object" && entry != null && "write" in entry && typeof entry.write === "function" ? entry : createSink();
-}
-/**
-* Helpers for Node.js {@link StdioOptions}
-*
-* @namespace
-*/
-const Stdio = { 
-/**
-* Resolve the writable streams (stdout is index 1, stderr is index 2) described by `stdio`.
-*
-* @param stdio
-*/
-resolve(stdio) {
-	return typeof stdio === "string" ? {
-		stderr: resolveEntry(stdio, 2),
-		stdout: resolveEntry(stdio, 1)
-	} : {
-		stderr: resolveEntry(stdio[2], 2),
-		stdout: resolveEntry(stdio[1], 1)
-	};
-} };
 // src/ManagedScriptEnv.ts
 /**
 * Enum for managed script environment variables.
@@ -88,6 +57,37 @@ const knownLogLevels = /* @__PURE__ */ new Set([
 function isLogLevel(value) {
 	return knownLogLevels.has(value);
 }
+// src/internal/Stdio.ts
+function createSink() {
+	return new Writable({ write(_chunk, _encoding, callback) {
+		callback();
+	} });
+}
+function resolveEntry(entry, fd) {
+	const parent = fd === 1 ? process.stdout : process.stderr;
+	if (entry === "inherit" || entry === fd) return parent;
+	return typeof entry === "object" && entry != null && "write" in entry && typeof entry.write === "function" ? entry : createSink();
+}
+/**
+* Helpers for Node.js {@link StdioOptions}
+*
+* @namespace
+*/
+const Stdio = {
+/**
+* Resolve the writable streams (stdout is index 1, stderr is index 2) described by `stdio`.
+*
+* @param stdio
+*/
+resolve(stdio) {
+	return typeof stdio === "string" ? {
+		stderr: resolveEntry(stdio, 2),
+		stdout: resolveEntry(stdio, 1)
+	} : {
+		stderr: resolveEntry(stdio[2], 2),
+		stdout: resolveEntry(stdio[1], 1)
+	};
+} };
 // src/zx/ZXOptions.ts
 /**
 * @namespace

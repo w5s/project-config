@@ -1,6 +1,8 @@
+import type { ZXShell } from '../zx/ZXShell.js';
 import type { CommandContext } from './CommandContext.js';
 
 export type ManagedScriptCommand =
+  | ManagedScriptCommand.RunAll
   | ManagedScriptCommand.RunScript;
 
 export namespace ManagedScriptCommand {
@@ -23,6 +25,14 @@ export namespace ManagedScriptCommand {
 
   export type Parameters<T extends Base<string, object>> = Omit<T, '_'>;
 
+  export interface RunAll extends Base<'RunAll', {
+    parallel: boolean;
+    scriptPrefix: string;
+    separator: string;
+    shell: ZXShell;
+    stdio?: CommandContext['stdio'];
+  }> {}
+
   export interface RunScript extends Base<'RunScript', {
     scriptArgs?: ReadonlyArray<string>;
     scriptName: string | undefined;
@@ -30,6 +40,10 @@ export namespace ManagedScriptCommand {
 }
 
 export const ManagedScriptCommand = Object.freeze({
+  RunAll: (args: ManagedScriptCommand.Parameters<ManagedScriptCommand.RunAll>): ManagedScriptCommand.RunAll => ({
+    _: 'RunAll' as const,
+    ...args,
+  }),
   RunScript: (args: ManagedScriptCommand.Parameters<ManagedScriptCommand.RunScript>): ManagedScriptCommand.RunScript => ({
     _: 'RunScript' as const,
     ...args,
