@@ -10,7 +10,7 @@ export declare const defaultConfig: Readonly<{
     readonly '@swc/core': {
       readonly build: true;
     };
-    readonly '@w5s/pnpm-plugin-config': {
+    readonly '@w5s/agent-config': {
       readonly skills: true;
     };
     readonly 'core-js': {

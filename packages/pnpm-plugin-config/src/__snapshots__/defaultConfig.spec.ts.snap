@@ -34,7 +34,7 @@ exports[`defaultConfig > should match snapshot 1`] = `
     "@swc/core": {
       "build": true,
     },
-    "@w5s/pnpm-plugin-config": {
+    "@w5s/agent-config": {
       "skills": true,
     },
     "core-js": {
