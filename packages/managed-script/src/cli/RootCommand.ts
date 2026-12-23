@@ -68,16 +68,16 @@ export class RootCommand extends Command {
     }
 
     try {
-      await ManagedScript.runScript({
-        context: {
-          cli: { color, cwd: this.cwd, dryRun: this.dryRun, logLevel },
-          stdio: ['inherit', this.context.stdout, this.context.stderr],
-        },
-        parameters: {
+      await ManagedScript.runScript(
+        {
           scriptArgs,
           scriptName,
         },
-      });
+        {
+          cli: { color, cwd: this.cwd, dryRun: this.dryRun, logLevel },
+          stdio: ['inherit', this.context.stdout, this.context.stderr],
+        },
+      );
       return 0;
     } catch (error) {
       this.context.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);

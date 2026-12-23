@@ -1,5 +1,4 @@
-import { CommandContext, ManagedScriptCommand, RunnerScript as RunnerScript$1, ScriptDefinition, ShellScript as ShellScript$1, StdioOptions, UserConfig, ZXShell } from "./ZXShell-44faa636.js";
-import { StdioOptions as StdioOptions$1 } from "node:child_process";
+import { CommandContext, ManagedScriptCommand, RunnerScript as RunnerScript$1, ScriptDefinition, ShellScript as ShellScript$1, StdioOptions, UserConfig } from "./type-94af4b11.js";
 /**
  * Define the configuration for the managed script.
  *
@@ -45,21 +44,17 @@ export declare namespace ResolvedConfig {
   }
   export {};
 }
-interface RunAllOptions {
-  readonly parallel?: boolean;
-  readonly stdio?: StdioOptions$1;
-}
-/**
- * Runs scripts matching the prefix and separator from configuration and package.json.
- *
- * @param shell
- */
-declare function runAll(shell: ZXShell): (scriptPrefix: string, separator: string, { parallel, stdio }?: RunAllOptions) => Promise<void>;
 type ExecuteCommand<T extends ManagedScriptCommand> = Omit<T, 'context'> & {
   context?: Partial<T['context']>;
 };
-type ExecuteCommandParameters<T extends ManagedScriptCommand> = Omit<ExecuteCommand<T>, '_'>;
-declare function runScript(options: ExecuteCommandParameters<ManagedScriptCommand.RunScript>): Promise<number | void>;
+/**
+ * Runs scripts matching the prefix and separator from configuration and package.json.
+ *
+ * @param parameters
+ * @param context
+ */
+declare function runAll(parameters: ExecuteCommand<ManagedScriptCommand.RunAll>['parameters'], context?: ExecuteCommand<ManagedScriptCommand.RunAll>['context']): Promise<void>;
+declare function runScript(parameters: ExecuteCommand<ManagedScriptCommand.RunScript>['parameters'], context?: ExecuteCommand<ManagedScriptCommand.RunScript>['context']): Promise<number | void>;
 /**
  * @namespace
  */

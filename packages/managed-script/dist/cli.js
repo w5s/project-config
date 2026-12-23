@@ -2742,23 +2742,20 @@ var RootCommand = class extends Command {
 		else if (this.loglevel != null) logLevel = this.loglevel;
 		try {
 			await ManagedScript.runScript({
-				context: {
-					cli: {
-						color,
-						cwd: this.cwd,
-						dryRun: this.dryRun,
-						logLevel
-					},
-					stdio: [
-						"inherit",
-						this.context.stdout,
-						this.context.stderr
-					]
+				scriptArgs,
+				scriptName
+			}, {
+				cli: {
+					color,
+					cwd: this.cwd,
+					dryRun: this.dryRun,
+					logLevel
 				},
-				parameters: {
-					scriptArgs,
-					scriptName
-				}
+				stdio: [
+					"inherit",
+					this.context.stdout,
+					this.context.stderr
+				]
 			});
 			return 0;
 		} catch (error) {

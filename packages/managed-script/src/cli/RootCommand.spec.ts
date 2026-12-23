@@ -34,11 +34,9 @@ describe(RootCommand, () => {
     });
 
     expect(ManagedScript.runScript).toHaveBeenCalledWith(
+      expect.objectContaining({ scriptName: 'build' }),
       expect.objectContaining({
-        context: expect.objectContaining({
-          cli: expect.any(Object),
-        }),
-        parameters: expect.objectContaining({ scriptName: 'build' }),
+        cli: expect.any(Object),
       }),
     );
     expect(exitCode).toBe(0);
@@ -60,10 +58,9 @@ describe(RootCommand, () => {
     });
 
     expect(ManagedScript.runScript).toHaveBeenCalledWith(
+      expect.any(Object),
       expect.objectContaining({
-        context: expect.objectContaining({
-          cli: expect.objectContaining({ color }),
-        }),
+        cli: expect.objectContaining({ color }),
       }),
     );
     expect(exitCode).toBe(0);
@@ -99,9 +96,8 @@ describe(RootCommand, () => {
     });
 
     expect(ManagedScript.runScript).toHaveBeenCalledWith(
-      expect.objectContaining({
-        parameters: expect.objectContaining({ scriptArgs: ['--watch', 'value'], scriptName: 'build' }),
-      }),
+      expect.objectContaining({ scriptArgs: ['--watch', 'value'], scriptName: 'build' }),
+      expect.any(Object),
     );
     expect(exitCode).toBe(0);
   });
@@ -116,10 +112,9 @@ describe(RootCommand, () => {
     });
 
     expect(ManagedScript.runScript).toHaveBeenCalledWith(
+      expect.any(Object),
       expect.objectContaining({
-        context: expect.objectContaining({
-          cli: expect.objectContaining({ dryRun: true }),
-        }),
+        cli: expect.objectContaining({ dryRun: true }),
       }),
     );
     expect(exitCode).toBe(0);
@@ -135,10 +130,9 @@ describe(RootCommand, () => {
     });
 
     expect(ManagedScript.runScript).toHaveBeenCalledWith(
+      expect.any(Object),
       expect.objectContaining({
-        context: expect.objectContaining({
-          cli: expect.objectContaining({ dryRun: true }),
-        }),
+        cli: expect.objectContaining({ dryRun: true }),
       }),
     );
     expect(exitCode).toBe(0);
@@ -174,10 +168,9 @@ describe(RootCommand, () => {
     });
 
     expect(ManagedScript.runScript).toHaveBeenCalledWith(
+      expect.any(Object),
       expect.objectContaining({
-        context: expect.objectContaining({
-          cli: expect.objectContaining({ logLevel: 'debug' }),
-        }),
+        cli: expect.objectContaining({ logLevel: 'debug' }),
       }),
     );
     expect(exitCode).toBe(0);
@@ -213,10 +206,9 @@ describe(RootCommand, () => {
     });
 
     expect(ManagedScript.runScript).toHaveBeenCalledWith(
+      expect.any(Object),
       expect.objectContaining({
-        context: expect.objectContaining({
-          cli: expect.objectContaining({ logLevel: 'silent' }),
-        }),
+        cli: expect.objectContaining({ logLevel: 'silent' }),
       }),
     );
     expect(exitCode).toBe(0);
@@ -232,10 +224,9 @@ describe(RootCommand, () => {
     });
 
     expect(ManagedScript.runScript).toHaveBeenCalledWith(
+      expect.any(Object),
       expect.objectContaining({
-        context: expect.objectContaining({
-          cli: expect.objectContaining({ logLevel: 'debug' }),
-        }),
+        cli: expect.objectContaining({ logLevel: 'debug' }),
       }),
     );
     expect(exitCode).toBe(0);
@@ -251,10 +242,9 @@ describe(RootCommand, () => {
     });
 
     expect(ManagedScript.runScript).toHaveBeenCalledWith(
+      expect.any(Object),
       expect.objectContaining({
-        context: expect.objectContaining({
-          cli: expect.objectContaining({ logLevel: 'silent' }),
-        }),
+        cli: expect.objectContaining({ logLevel: 'silent' }),
       }),
     );
     expect(exitCode).toBe(0);

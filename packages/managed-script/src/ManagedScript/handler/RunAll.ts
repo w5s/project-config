@@ -1,13 +1,17 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { detect, getUserAgent, resolveCommand } from 'package-manager-detector';
+import { detect, resolveCommand } from 'package-manager-detector';
+import { normalizeAgentVersion, resolveAgent } from 'package-manager-detector/detect';
 
 import type { ManagedScriptCommand } from '../../type.js';
 
+import { Executor } from '../../internal/Executor.js';
 import { Logger } from '../../internal/Logger.js';
+import { ScriptInvocation } from '../../internal/ScriptInvocation.js';
+import { Stdio } from '../../internal/Stdio.js';
 import { ManagedScriptEnv } from '../../ManagedScriptEnv.js';
-import { ZXOptions } from '../../zx/ZXOptions.js';
 import { listScripts } from '../listScripts.js';
+import { RunScript } from './RunScript.js';
 
 interface ScriptTask {
   readonly name: string;
@@ -15,19 +19,20 @@ interface ScriptTask {
 }
 
 /**
- * Runs scripts matching `scriptPrefix` and `separator` from managed-script configuration and
+ * Runs scripts matching `scriptPrefix` and `scriptSeparator` from managed-script configuration and
  * the current package.json. Explicit `<name>!` package scripts override configured scripts.
  *
  * @param command
  */
 export async function RunAll(command: ManagedScriptCommand.RunAll): Promise<void> {
-  const { parallel, scriptPrefix, separator, shell, stdio } = command.parameters;
-  const { color, cwd, env, logLevel, stdio: resolvedStdio } = command.context;
+  const { parallel = true, scriptPrefix, scriptSeparator: separator } = command.parameters;
+  const { color, cwd, dryRun, env, logLevel, stdio } = command.context;
   const prefix = `${scriptPrefix}${separator}`;
   const configuredNames = await listScripts({ cwd });
   const matchingConfiguredNames = configuredNames.filter((name) => name.startsWith(prefix));
   const configuredNameSet = new Set(matchingConfiguredNames);
   const packageScriptNames = await readPackageScriptNames(cwd);
+  const logger = Logger.create({ color, level: logLevel, stdio });
   const activeScriptName = env[ManagedScriptEnv.Name];
   const skipActiveScript = activeScriptName != null &&
     activeScriptName.startsWith(prefix) &&
@@ -36,7 +41,7 @@ export async function RunAll(command: ManagedScriptCommand.RunAll): Promise<void
       packageScriptNames.includes(`${activeScriptName}!`));
 
   if (skipActiveScript && activeScriptName != null) {
-    Logger.create({ color, level: logLevel, stdio: resolvedStdio }).warn(
+    logger.warn(
       `Skipping active script "${activeScriptName}" to prevent recursion.`,
     );
   }
@@ -62,26 +67,46 @@ export async function RunAll(command: ManagedScriptCommand.RunAll): Promise<void
   if (tasks.length === 0) return;
 
   const agent = tasks.some(({ source }) => source === 'package.json')
-    ? getUserAgent() ?? (await detect({ cwd }))?.agent ?? 'npm'
+    ? agentFromUserAgent(env['npm_config_user_agent']) ?? (await detect({ cwd }))?.agent ?? 'npm'
     : undefined;
-  const log = stdio == null ? undefined : ZXOptions.create({ stdio }).log;
-  const taskShell = stdio == null ? shell : shell({ stdio, ...(log == null ? {} : { log }) });
+  const { stdout } = Stdio.resolve(stdio);
   const runTask = async ({ name, source }: ScriptTask): Promise<void> => {
     if (source === 'managed-script') {
-      await taskShell`managed-script ${name}`;
+      await RunScript({ _: 'RunScript', context: command.context, parameters: { scriptName: name } });
       return;
     }
 
     if (agent == null) throw new Error('Unable to detect the package manager');
     const resolved = resolveCommand(agent, 'run', [name]);
     if (resolved == null) throw new Error(`Could not resolve "run" command for package manager "${agent}"`);
-    await taskShell`${resolved.command} ${resolved.args}`;
+    const invocation = { target: { args: resolved.args, runner: resolved.command } };
+    stdout.write(`$ ${ScriptInvocation.format(invocation)}\n`);
+    if (dryRun) return;
+    const exitCode = await Executor.run({ ...invocation.target, cwd, env, stdio });
+    if (exitCode !== 0) throw new Error(`Script "${name}" exited with code ${exitCode}.`);
   };
 
   if (parallel) {
     await Promise.all(tasks.map(runTask));
   } else {
     for (const task of tasks) await runTask(task);
+  }
+}
+
+function agentFromUserAgent(userAgent: string | undefined) {
+  const [name, version] = userAgent?.split(' ', 1)[0]?.split('/') ?? [];
+  switch (name) {
+    case 'aube':
+    case 'bun':
+    case 'deno':
+    case 'npm':
+    case 'nub':
+    case 'pnpm':
+    case 'upm':
+    case 'yarn':
+      return resolveAgent(name, normalizeAgentVersion(version))?.agent;
+    default:
+      return undefined;
   }
 }
 

@@ -1,10 +1,43 @@
-import { ManagedScriptEnv, Stdio, ZXOptions, defaultContext } from "./ZXOptions-3777499d.js";
+import { ManagedScriptEnv, Stdio, defaultContext } from "./Stdio-492db8d2.js";
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
-import { detect, getUserAgent, resolveCommand } from "package-manager-detector";
+import { detect, resolveCommand } from "package-manager-detector";
+import { normalizeAgentVersion, resolveAgent } from "package-manager-detector/detect";
+import { spawn } from "node:child_process";
 import { loadConfig } from "c12";
 import path$1 from "node:path/win32";
-import { spawn } from "node:child_process";
+// src/internal/Executor.ts
+/**
+* Runs a shell command (`run`), or a program spawned directly without a shell (`runner`).
+* Stdio is inherited by default and the exit code is forwarded.
+*/
+const Executor = { async run(request) {
+	const env = request.env == null ? process.env : {
+		...process.env,
+		...request.env
+	};
+	const options = {
+		cwd: request.cwd,
+		env,
+		stdio: request.stdio ?? "inherit"
+	};
+	const child = request.runner == null ? spawn(request.run, {
+		...options,
+		shell: true
+	}) : spawn(request.runner, request.args ?? [], {
+		...options,
+		shell: false
+	});
+	child.stdin?.end();
+	child.stdout?.resume();
+	child.stderr?.resume();
+	return new Promise((resolve, reject) => {
+		child.on("error", reject);
+		child.on("close", (code, signal) => {
+			resolve(code ?? (signal == null ? 1 : 128));
+		});
+	});
+} };
 // src/meta.ts
 const meta = Object.freeze({
 	binaryLabel: "W5S Managed Script",
@@ -59,6 +92,42 @@ const Logger = { create({ color = "auto", level, name = meta.binaryName, stdio }
 		warn: (message) => write("warn", message)
 	};
 } };
+// src/internal/ScriptInvocation.ts
+const shellSafe = /^[\w@%+=:,./-]+$/;
+/**
+* @namespace
+*/
+const ScriptInvocation = {
+	/**
+	* Builds the command line shown to the user and the target passed to the executor.
+	* A `run` script stays one command string. A `runner` script receives real arguments.
+	*
+	* @param script
+	* @param scriptArgs
+	*/
+	create(script, scriptArgs) {
+		if (script.runner != null) return { target: {
+			args: [...script.args, ...scriptArgs],
+			runner: script.runner
+		} };
+		return { target: { run: [script.run, ...scriptArgs.map((argument) => quoteShell(argument))].join(" ") } };
+	},
+	/**
+	* Returns the command line as a string suitable for display.
+	*
+	* @param self
+	*/
+	format(self) {
+		const { args, run, runner } = self.target;
+		return runner == null ? run : formatArgv([runner, ...args ?? []]);
+	}
+};
+function formatArgv(argv) {
+	return argv.map((part) => shellSafe.test(part) ? part : quoteShell(part)).join(" ");
+}
+function quoteShell(value) {
+	return `'${value.replaceAll("'", String.raw`'\''`)}'`;
+}
 // src/internal/ConfigLoader.ts
 const ConfigLoader = { 
 /**
@@ -170,115 +239,6 @@ async function listScripts(options) {
 	const loaded = await ConfigLoader.load({ cwd: options.cwd });
 	return Object.keys(resolveScripts(loaded).scripts);
 }
-// src/ManagedScript/handler/RunAll.ts
-/**
-* Runs scripts matching `scriptPrefix` and `separator` from managed-script configuration and
-* the current package.json. Explicit `<name>!` package scripts override configured scripts.
-*
-* @param command
-*/
-async function RunAll(command) {
-	const { parallel, scriptPrefix, separator, shell, stdio } = command.parameters;
-	const { color, cwd, env, logLevel, stdio: resolvedStdio } = command.context;
-	const prefix = `${scriptPrefix}${separator}`;
-	const matchingConfiguredNames = (await listScripts({ cwd })).filter((name) => name.startsWith(prefix));
-	const configuredNameSet = new Set(matchingConfiguredNames);
-	const packageScriptNames = await readPackageScriptNames(cwd);
-	const activeScriptName = env[ManagedScriptEnv.Name];
-	const skipActiveScript = activeScriptName != null && activeScriptName.startsWith(prefix) && (configuredNameSet.has(activeScriptName) || packageScriptNames.includes(activeScriptName) || packageScriptNames.includes(`${activeScriptName}!`));
-	if (skipActiveScript && activeScriptName != null) Logger.create({
-		color,
-		level: logLevel,
-		stdio: resolvedStdio
-	}).warn(`Skipping active script "${activeScriptName}" to prevent recursion.`);
-	const tasks = matchingConfiguredNames.filter((name) => !skipActiveScript || name !== activeScriptName).map((name) => ({
-		name,
-		source: "managed-script"
-	}));
-	const taskNames = new Set(tasks.map(({ name }) => name));
-	for (const name of packageScriptNames) {
-		if (!name.startsWith(prefix)) continue;
-		if (skipActiveScript && (name === activeScriptName || name === `${activeScriptName}!`)) continue;
-		const overriddenName = name.endsWith("!") ? name.slice(0, -1) : void 0;
-		if (overriddenName != null && configuredNameSet.has(overriddenName)) continue;
-		if (taskNames.has(name)) continue;
-		tasks.push({
-			name,
-			source: "package.json"
-		});
-		taskNames.add(name);
-	}
-	if (tasks.length === 0) return;
-	const agent = tasks.some(({ source }) => source === "package.json") ? getUserAgent() ?? (await detect({ cwd }))?.agent ?? "npm" : void 0;
-	const log = stdio == null ? void 0 : ZXOptions.create({ stdio }).log;
-	const taskShell = stdio == null ? shell : shell({
-		stdio,
-		...log == null ? {} : { log }
-	});
-	const runTask = async ({ name, source }) => {
-		if (source === "managed-script") {
-			await taskShell`managed-script ${name}`;
-			return;
-		}
-		if (agent == null) throw new Error("Unable to detect the package manager");
-		const resolved = resolveCommand(agent, "run", [name]);
-		if (resolved == null) throw new Error(`Could not resolve "run" command for package manager "${agent}"`);
-		await taskShell`${resolved.command} ${resolved.args}`;
-	};
-	if (parallel) await Promise.all(tasks.map(runTask));
-	else for (const task of tasks) await runTask(task);
-}
-function isRecord(value) {
-	return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-async function readPackageScriptNames(cwd) {
-	const packagePath = path.join(cwd, "package.json");
-	let contents;
-	try {
-		contents = await readFile(packagePath, "utf8");
-	} catch (error) {
-		if (error instanceof Error && "code" in error && error.code === "ENOENT") return [];
-		throw error;
-	}
-	const manifest = JSON.parse(contents);
-	if (!isRecord(manifest)) throw new TypeError(`Invalid package.json at ${packagePath}: expected an object`);
-	const scripts = manifest["scripts"];
-	if (scripts == null) return [];
-	if (!isRecord(scripts)) throw new TypeError(`Invalid scripts in package.json at ${packagePath}: expected an object`);
-	return Object.entries(scripts).map(([name, script]) => {
-		if (typeof script !== "string") throw new TypeError(`Invalid package.json script "${name}" at ${packagePath}: expected a string`);
-		return name;
-	});
-}
-// src/internal/Executor.ts
-/**
-* Runs a shell command (`run`), or a program spawned directly without a shell (`runner`).
-* Stdio is inherited and the exit code is forwarded.
-*/
-const Executor = { async run(request) {
-	const env = request.env == null ? process.env : {
-		...process.env,
-		...request.env
-	};
-	const options = {
-		cwd: request.cwd,
-		env,
-		stdio: "inherit"
-	};
-	const child = request.runner == null ? spawn(request.run, {
-		...options,
-		shell: true
-	}) : spawn(request.runner, request.args ?? [], {
-		...options,
-		shell: false
-	});
-	return new Promise((resolve, reject) => {
-		child.on("error", reject);
-		child.on("close", (code, signal) => {
-			resolve(code ?? (signal == null ? 1 : 128));
-		});
-	});
-} };
 // src/internal/PackageScriptOverride.ts
 /**
 * Suffix marking a package.json script as an override of the managed script with the same name.
@@ -309,42 +269,6 @@ const PackageScriptOverride = {
 	*/
 	marker: OVERRIDE_MARKER
 };
-// src/internal/ScriptInvocation.ts
-const shellSafe = /^[\w@%+=:,./-]+$/;
-/**
-* @namespace
-*/
-const ScriptInvocation = {
-	/**
-	* Builds the command line shown to the user and the target passed to the executor.
-	* A `run` script stays one command string. A `runner` script receives real arguments.
-	*
-	* @param script
-	* @param scriptArgs
-	*/
-	create(script, scriptArgs) {
-		if (script.runner != null) return { target: {
-			args: [...script.args, ...scriptArgs],
-			runner: script.runner
-		} };
-		return { target: { run: [script.run, ...scriptArgs.map((argument) => quoteShell(argument))].join(" ") } };
-	},
-	/**
-	* Returns the command line as a string suitable for display.
-	*
-	* @param self
-	*/
-	format(self) {
-		const { args, run, runner } = self.target;
-		return runner == null ? run : formatArgv([runner, ...args ?? []]);
-	}
-};
-function formatArgv(argv) {
-	return argv.map((part) => shellSafe.test(part) ? part : quoteShell(part)).join(" ");
-}
-function quoteShell(value) {
-	return `'${value.replaceAll("'", String.raw`'\''`)}'`;
-}
 // src/internal/ScriptNameResolver.ts
 /**
 * Resolves the script name to run.
@@ -409,6 +333,7 @@ async function RunScript(command) {
 	stdout.write(`$ ${ScriptInvocation.format(invocation)}\n`);
 	if (dryRun) return 0;
 	const scriptEnv = {
+		...env,
 		[ManagedScriptEnv.Color]: color,
 		[ManagedScriptEnv.ConfigDir]: origin.configDir,
 		[ManagedScriptEnv.ConfigFile]: origin.configFile,
@@ -419,10 +344,118 @@ async function RunScript(command) {
 	const exitCode = await Executor.run({
 		...invocation.target,
 		cwd,
-		env: scriptEnv
+		env: scriptEnv,
+		stdio
 	});
 	if (exitCode !== 0) throw new Error(`Script "${scriptLabel}" exited with code ${exitCode}.`);
 	return exitCode;
+}
+// src/ManagedScript/handler/RunAll.ts
+/**
+* Runs scripts matching `scriptPrefix` and `scriptSeparator` from managed-script configuration and
+* the current package.json. Explicit `<name>!` package scripts override configured scripts.
+*
+* @param command
+*/
+async function RunAll(command) {
+	const { parallel = true, scriptPrefix, scriptSeparator: separator } = command.parameters;
+	const { color, cwd, dryRun, env, logLevel, stdio } = command.context;
+	const prefix = `${scriptPrefix}${separator}`;
+	const matchingConfiguredNames = (await listScripts({ cwd })).filter((name) => name.startsWith(prefix));
+	const configuredNameSet = new Set(matchingConfiguredNames);
+	const packageScriptNames = await readPackageScriptNames(cwd);
+	const logger = Logger.create({
+		color,
+		level: logLevel,
+		stdio
+	});
+	const activeScriptName = env[ManagedScriptEnv.Name];
+	const skipActiveScript = activeScriptName != null && activeScriptName.startsWith(prefix) && (configuredNameSet.has(activeScriptName) || packageScriptNames.includes(activeScriptName) || packageScriptNames.includes(`${activeScriptName}!`));
+	if (skipActiveScript && activeScriptName != null) logger.warn(`Skipping active script "${activeScriptName}" to prevent recursion.`);
+	const tasks = matchingConfiguredNames.filter((name) => !skipActiveScript || name !== activeScriptName).map((name) => ({
+		name,
+		source: "managed-script"
+	}));
+	const taskNames = new Set(tasks.map(({ name }) => name));
+	for (const name of packageScriptNames) {
+		if (!name.startsWith(prefix)) continue;
+		if (skipActiveScript && (name === activeScriptName || name === `${activeScriptName}!`)) continue;
+		const overriddenName = name.endsWith("!") ? name.slice(0, -1) : void 0;
+		if (overriddenName != null && configuredNameSet.has(overriddenName)) continue;
+		if (taskNames.has(name)) continue;
+		tasks.push({
+			name,
+			source: "package.json"
+		});
+		taskNames.add(name);
+	}
+	if (tasks.length === 0) return;
+	const agent = tasks.some(({ source }) => source === "package.json") ? agentFromUserAgent(env["npm_config_user_agent"]) ?? (await detect({ cwd }))?.agent ?? "npm" : void 0;
+	const { stdout } = Stdio.resolve(stdio);
+	const runTask = async ({ name, source }) => {
+		if (source === "managed-script") {
+			await RunScript({
+				_: "RunScript",
+				context: command.context,
+				parameters: { scriptName: name }
+			});
+			return;
+		}
+		if (agent == null) throw new Error("Unable to detect the package manager");
+		const resolved = resolveCommand(agent, "run", [name]);
+		if (resolved == null) throw new Error(`Could not resolve "run" command for package manager "${agent}"`);
+		const invocation = { target: {
+			args: resolved.args,
+			runner: resolved.command
+		} };
+		stdout.write(`$ ${ScriptInvocation.format(invocation)}\n`);
+		if (dryRun) return;
+		const exitCode = await Executor.run({
+			...invocation.target,
+			cwd,
+			env,
+			stdio
+		});
+		if (exitCode !== 0) throw new Error(`Script "${name}" exited with code ${exitCode}.`);
+	};
+	if (parallel) await Promise.all(tasks.map(runTask));
+	else for (const task of tasks) await runTask(task);
+}
+function agentFromUserAgent(userAgent) {
+	const [name, version] = userAgent?.split(" ", 1)[0]?.split("/") ?? [];
+	switch (name) {
+		case "aube":
+		case "bun":
+		case "deno":
+		case "npm":
+		case "nub":
+		case "pnpm":
+		case "upm":
+		case "yarn": return resolveAgent(name, normalizeAgentVersion(version))?.agent;
+		default: return;
+	}
+}
+function isRecord(value) {
+	return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+async function readPackageScriptNames(cwd) {
+	const packagePath = path.join(cwd, "package.json");
+	let contents;
+	try {
+		contents = await readFile(packagePath, "utf8");
+	} catch (error) {
+		if (error instanceof Error && "code" in error && error.code === "ENOENT") return [];
+		throw error;
+	}
+	const manifest = JSON.parse(contents);
+	if (!isRecord(manifest)) throw new TypeError(`Invalid package.json at ${packagePath}: expected an object`);
+	const scripts = manifest["scripts"];
+	if (scripts == null) return [];
+	if (!isRecord(scripts)) throw new TypeError(`Invalid scripts in package.json at ${packagePath}: expected an object`);
+	return Object.entries(scripts).map(([name, script]) => {
+		if (typeof script !== "string") throw new TypeError(`Invalid package.json script "${name}" at ${packagePath}: expected a string`);
+		return name;
+	});
 }
 // src/ManagedScript/execute.ts
 const handlers = {
@@ -445,26 +478,22 @@ async function execute(command) {
 /**
 * Runs scripts matching the prefix and separator from configuration and package.json.
 *
-* @param shell
+* @param parameters
+* @param context
 */
-function runAll(shell) {
-	return (scriptPrefix, separator, { parallel = true, stdio } = {}) => execute({
+async function runAll(parameters, context) {
+	return execute({
 		_: "RunAll",
-		...stdio == null ? {} : { context: { stdio } },
-		parameters: {
-			parallel,
-			scriptPrefix,
-			separator,
-			shell,
-			...stdio == null ? {} : { stdio }
-		}
+		context: context ?? {},
+		parameters
 	});
 }
 // src/ManagedScript/runScript.ts
-async function runScript(options) {
+async function runScript(parameters, context) {
 	return execute({
 		_: "RunScript",
-		...options
+		context: context ?? {},
+		parameters
 	});
 }
 // src/ManagedScript.ts

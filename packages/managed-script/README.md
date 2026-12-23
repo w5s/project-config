@@ -88,14 +88,15 @@ Keep a shell command string when the script uses pipes, `&&`, or other shell syn
 
 ### Programmatic API
 
-Use `ManagedScript.runAll` to run matching managed and package scripts. Scripts run in parallel by default; set `parallel` to `false` for sequential execution. The optional Node.js `stdio` setting controls child process output and warnings.
-When `stdio` is `pipe`, output is captured by zx but is not returned by `runAll`.
+Use `ManagedScript.runAll` to run matching managed and package scripts. Scripts run in parallel by default; set `parallel` to `false` for sequential execution. The optional context controls the working directory, environment, dry-run mode, logging and Node.js `stdio`. Piped child output is discarded.
 
 ```ts
 import { ManagedScript } from '@w5s/managed-script';
-import { $ } from '@w5s/managed-script/zx';
 
-await ManagedScript.runAll($)('build', '/', { parallel: false, stdio: 'inherit' });
+await ManagedScript.runAll(
+  { parallel: false, scriptPrefix: 'build', scriptSeparator: '/' },
+  { stdio: 'inherit' },
+);
 ```
 
 ### Global shared configuration (npm)

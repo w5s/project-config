@@ -53,4 +53,13 @@ describe(Executor.run, () => {
     });
     expect(result).toBe(0);
   });
+
+  it('drains piped output so verbose children can finish', async () => {
+    const result = await Executor.run({
+      args: ['-e', 'process.stdout.write("x".repeat(2_000_000))'],
+      runner: process.execPath,
+      stdio: 'pipe',
+    });
+    expect(result).toBe(0);
+  });
 });

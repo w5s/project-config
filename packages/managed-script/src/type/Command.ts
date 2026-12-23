@@ -1,4 +1,3 @@
-import type { ZXShell } from '../zx/ZXShell.js';
 import type { CommandContext } from './CommandContext.js';
 
 export type ManagedScriptCommand =
@@ -26,15 +25,33 @@ export namespace ManagedScriptCommand {
   export type Parameters<T extends Base<string, object>> = Omit<T, '_'>;
 
   export interface RunAll extends Base<'RunAll', {
-    parallel: boolean;
+    /**
+     * Whether to run the scripts in parallel.
+     */
+    parallel?: boolean;
+
+    /**
+     * Prefix of the scripts to run.
+     */
     scriptPrefix: string;
-    separator: string;
-    shell: ZXShell;
-    stdio?: CommandContext['stdio'];
+
+    /**
+     * Separator between the script prefix and the rest of the script name.
+     *
+     * @example "/" or ":"
+     */
+    scriptSeparator: string;
   }> {}
 
   export interface RunScript extends Base<'RunScript', {
+    /**
+     * Arguments to pass to the script.
+     */
     scriptArgs?: ReadonlyArray<string>;
+
+    /**
+     * Name of the script to run.
+     */
     scriptName: string | undefined;
   }> {}
 }

@@ -95,7 +95,7 @@ describe('ConfigLoader', () => {
         }),
       );
 
-      await runScript({ context: { cwd: childDir }, parameters: { scriptName: 'build' } });
+      await runScript({ scriptName: 'build' }, { cwd: childDir });
 
       expect(await readFile(nodePath.join(childDir, 'result.txt'), 'utf8')).toBe(
         `${childDir}\n${nodePath.join(sharedDir, 'managed-script.config.json')}`,

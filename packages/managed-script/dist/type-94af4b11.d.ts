@@ -1,4 +1,3 @@
-import { Options as ZXDefaultOptions, ProcessOutput, ProcessPromise } from "zx";
 import { InputConfig } from "c12";
 import { StdioOptions } from "node:child_process";
 /**
@@ -36,6 +35,8 @@ export interface ShellScript {
 export interface UserConfig extends InputConfig<{
   readonly scripts?: Record<string, ScriptDefinition> | undefined;
 }> {}
+type ColorMode = 'always' | 'auto' | 'never';
+export type LogLevel = 'debug' | 'error' | 'info' | 'silent' | 'warn';
 export interface CommandContext {
   /**
    * Command-line arguments passed to the script.
@@ -92,14 +93,29 @@ export declare namespace ManagedScriptCommand {
   }
   type Parameters<T extends Base<string, object>> = Omit<T, '_'>;
   interface RunAll extends Base<'RunAll', {
-    parallel: boolean;
+    /**
+     * Whether to run the scripts in parallel.
+     */
+    parallel?: boolean;
+    /**
+     * Prefix of the scripts to run.
+     */
     scriptPrefix: string;
-    separator: string;
-    shell: ZXShell;
-    stdio?: CommandContext['stdio'];
+    /**
+     * Separator between the script prefix and the rest of the script name.
+     *
+     * @example "/" or ":"
+     */
+    scriptSeparator: string;
   }> {}
   interface RunScript extends Base<'RunScript', {
+    /**
+     * Arguments to pass to the script.
+     */
     scriptArgs?: ReadonlyArray<string>;
+    /**
+     * Name of the script to run.
+     */
     scriptName: string | undefined;
   }> {}
 }
@@ -107,82 +123,4 @@ export declare const ManagedScriptCommand: Readonly<{
   RunAll: (args: ManagedScriptCommand.Parameters<ManagedScriptCommand.RunAll>) => ManagedScriptCommand.RunAll;
   RunScript: (args: ManagedScriptCommand.Parameters<ManagedScriptCommand.RunScript>) => ManagedScriptCommand.RunScript;
 }>;
-type ColorMode = 'always' | 'auto' | 'never';
-type LogLevel = 'debug' | 'error' | 'info' | 'silent' | 'warn';
-/**
- * Default ZX options for the managed script environment.
- */
-export declare const defaults: Partial<ZXOptions>;
-/**
- * Determines if the current environment is a CI (Continuous Integration) environment.
- * Checks the `CI` and `CONTINUOUS_INTEGRATION` environment variables to determine if the current environment is a CI environment.
- *
- * @example
- * ```ts
- * const ci = isCI();
- * ```
- * @returns `true` if the current environment is a CI environment, otherwise `false`
- */
-export declare const isCI: () => boolean;
-export interface CreateZXOptions {
-  /**
-   * Working directory for spawned commands. Defaults to `MANAGED_SCRIPT_CWD`, then `process.cwd()`.
-   */
-  readonly cwd?: string | undefined;
-  /**
-   * Environment variables passed to spawned commands. Merged over `process.env`.
-   */
-  readonly env?: NodeJS.ProcessEnv | undefined;
-  /**
-   * Log level used to derive zx `verbose` / `quiet` and command instrumentation.
-   * Defaults to `MANAGED_SCRIPT_LOGLEVEL`, then `info`.
-   */
-  readonly logLevel?: CommandContext['logLevel'] | undefined;
-  /**
-   * Standard I/O used to write instrumented command logs (index `1` for command lines and output, index `2` for the rest).
-   */
-  readonly stdio?: StdioOptions | undefined;
-}
-/**
- * Creates a zx `$` preset configured from managed-script context and environment variables.
- *
- * @param options
- */
-export declare function zx(options?: CreateZXOptions): ZXShell;
-/**
- * Default `$` preset for scripts launched by managed-script.
- * Reads `MANAGED_SCRIPT_*` from the process environment at import time.
- *
- * @example
- * ```ts
- * import { $ } from '@w5s/managed-script/zx';
- * await $`echo Hello, world!`;
- * ```
- */
-export declare const $: ZXShell;
-export interface ZXOptions extends ZXDefaultOptions {
-  /**
-   *
-   */
-  logLevel?: LogLevel | undefined;
-}
-/**
- * @namespace
- */
-export declare const ZXOptions: {
-  create(options: Partial<ZXOptions>): Partial<ZXOptions>;
-};
-/**
- * Shell interface with some extensions
- */
-export interface ZXShell<S = false, R = S extends true ? ProcessOutput : ProcessPromise> {
-  (pieces: TemplateStringsArray, ...args: Array<any>): R;
-  <O extends Partial<ZXOptions> = Partial<ZXOptions>, R = O extends {
-    sync: true;
-  } ? ZXShell<true> : ZXShell>(opts: O): R;
-  sync: {
-    (pieces: TemplateStringsArray, ...args: Array<any>): ProcessOutput;
-    (opts: Partial<Omit<ZXOptions, 'sync'>>): ZXShell<true>;
-  };
-}
-export type { StdioOptions, ZXDefaultOptions };
+export type { StdioOptions };

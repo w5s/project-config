@@ -1,9 +1,12 @@
-import { ManagedScriptCommand } from '../type.js';
-import { execute, type ExecuteCommandParameters } from './execute.js';
+import type { ExecuteCommand } from './execute.js';
 
-export async function runScript(options: ExecuteCommandParameters<ManagedScriptCommand.RunScript>) {
+import { ManagedScriptCommand } from '../type.js';
+import { execute } from './execute.js';
+
+export async function runScript(parameters: ExecuteCommand<ManagedScriptCommand.RunScript>['parameters'], context?: ExecuteCommand<ManagedScriptCommand.RunScript>['context']) {
   return execute({
     _: 'RunScript',
-    ...options,
+    context: context ?? {},
+    parameters,
   });
 }

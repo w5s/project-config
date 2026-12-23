@@ -32,10 +32,10 @@ describe(runScript, () => {
     });
     vi.mocked(Executor.run).mockResolvedValue(0);
 
-    const exitCode = await runScript({
-      context: { cwd: '/cwd', env: {} },
-      parameters: { scriptName: 'build' },
-    });
+    const exitCode = await runScript(
+      { scriptName: 'build' },
+      { cwd: '/cwd', env: {} },
+    );
 
     expect(Executor.run).toHaveBeenCalledWith({
       cwd: '/cwd',
@@ -48,6 +48,7 @@ describe(runScript, () => {
         MANAGED_SCRIPT_NAME: 'build',
       },
       run: 'my-command',
+      stdio: 'inherit',
     });
     expect(exitCode).toBe(0);
   });
@@ -60,10 +61,10 @@ describe(runScript, () => {
     });
     vi.mocked(Executor.run).mockResolvedValue(0);
 
-    await runScript({
-      context: { cwd: '/cwd', env: {} },
-      parameters: { scriptArgs: ['--watch', 'hello world', "it's"], scriptName: 'build' },
-    });
+    await runScript(
+      { scriptArgs: ['--watch', 'hello world', "it's"], scriptName: 'build' },
+      { cwd: '/cwd', env: {} },
+    );
 
     expect(Executor.run).toHaveBeenCalledWith(expect.objectContaining({ run: String.raw`my-command '--watch' 'hello world' 'it'\''s'` }));
   });
@@ -76,10 +77,10 @@ describe(runScript, () => {
     });
     vi.mocked(Executor.run).mockResolvedValue(0);
 
-    await runScript({
-      context: { cwd: '/cwd', env: {} },
-      parameters: { scriptArgs: ['--watch', 'hello world'], scriptName: 'build' },
-    });
+    await runScript(
+      { scriptArgs: ['--watch', 'hello world'], scriptName: 'build' },
+      { cwd: '/cwd', env: {} },
+    );
 
     expect(Executor.run).toHaveBeenCalledWith({
       args: ['script.js', '--watch', 'hello world'],
@@ -88,6 +89,7 @@ describe(runScript, () => {
         MANAGED_SCRIPT_NAME: 'build',
       }),
       runner: 'node',
+      stdio: 'inherit',
     });
   });
 
@@ -99,10 +101,10 @@ describe(runScript, () => {
     });
     const writeSpy = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
 
-    const exitCode = await runScript({
-      context: { cwd: '/cwd', dryRun: true, env: {} },
-      parameters: { scriptArgs: ['hello world'], scriptName: 'build' },
-    });
+    const exitCode = await runScript(
+      { scriptArgs: ['hello world'], scriptName: 'build' },
+      { cwd: '/cwd', dryRun: true, env: {} },
+    );
 
     expect(writeSpy).toHaveBeenCalledWith("$ node script.js 'hello world'\n");
     expect(Executor.run).not.toHaveBeenCalled();
@@ -119,10 +121,10 @@ describe(runScript, () => {
     });
     const writeSpy = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
 
-    const exitCode = await runScript({
-      context: { cwd: '/cwd', dryRun: true, env: {} },
-      parameters: { scriptName: 'build' },
-    });
+    const exitCode = await runScript(
+      { scriptName: 'build' },
+      { cwd: '/cwd', dryRun: true, env: {} },
+    );
 
     expect(writeSpy).toHaveBeenCalledWith('$ my-command\n');
     expect(Executor.run).not.toHaveBeenCalled();
@@ -145,10 +147,10 @@ describe(runScript, () => {
       },
     });
 
-    const exitCode = await runScript({
-      context: { cwd: '/cwd', dryRun: true, env: {}, stdio: ['inherit', stdout, 'inherit'] },
-      parameters: { scriptName: 'build' },
-    });
+    const exitCode = await runScript(
+      { scriptName: 'build' },
+      { cwd: '/cwd', dryRun: true, env: {}, stdio: ['inherit', stdout, 'inherit'] },
+    );
 
     expect(chunks.join('')).toBe('$ my-command\n');
     expect(Executor.run).not.toHaveBeenCalled();
@@ -163,10 +165,10 @@ describe(runScript, () => {
     });
     vi.mocked(Executor.run).mockResolvedValue(0);
 
-    await runScript({
-      context: { cwd: '/cwd', env: {}, logLevel: 'debug' },
-      parameters: { scriptName: 'build' },
-    });
+    await runScript(
+      { scriptName: 'build' },
+      { cwd: '/cwd', env: {}, logLevel: 'debug' },
+    );
 
     expect(Executor.run).toHaveBeenCalledWith(expect.objectContaining({
       env: expect.objectContaining({ MANAGED_SCRIPT_LOGLEVEL: 'debug' }),
@@ -196,10 +198,10 @@ describe(runScript, () => {
       },
     });
 
-    await runScript({
-      context: { cwd: '/cwd', env: {}, logLevel: 'debug', stdio: ['inherit', stdout, stderr] },
-      parameters: { scriptName: 'build' },
-    });
+    await runScript(
+      { scriptName: 'build' },
+      { cwd: '/cwd', env: {}, logLevel: 'debug', stdio: ['inherit', stdout, stderr] },
+    );
 
     const output = stderrChunks.join('');
     expect(output).toContain('Resolved configuration from /cwd/config/managed-script.config');
@@ -228,10 +230,10 @@ describe(runScript, () => {
       },
     });
 
-    await runScript({
-      context: { cwd: '/cwd', env: {}, logLevel: 'silent', stdio: ['inherit', stdout, stderr] },
-      parameters: { scriptName: 'build' },
-    });
+    await runScript(
+      { scriptName: 'build' },
+      { cwd: '/cwd', env: {}, logLevel: 'silent', stdio: ['inherit', stdout, stderr] },
+    );
 
     expect(stdoutChunks).toEqual(['$ my-command\n']);
     expect(stderrChunks).toEqual([]);
@@ -244,10 +246,10 @@ describe(runScript, () => {
       layers: [{ config: { scripts: {} } }],
     });
 
-    await expect(runScript({
-      context: { cwd: '/cwd', env: {} },
-      parameters: { scriptName: undefined },
-    })).rejects.toThrow(/Unable to resolve/);
+    await expect(runScript(
+      { scriptName: undefined },
+      { cwd: '/cwd', env: {} },
+    )).rejects.toThrow(/Unable to resolve/);
   });
 
   it('throws when the script name is not found in the configuration', async () => {
@@ -257,10 +259,10 @@ describe(runScript, () => {
       layers: [{ config: { scripts: { build: 'my-command' } } }],
     });
 
-    await expect(runScript({
-      context: { cwd: '/cwd', env: {} },
-      parameters: { scriptName: 'test' },
-    })).rejects.toThrow(
+    await expect(runScript(
+      { scriptName: 'test' },
+      { cwd: '/cwd', env: {} },
+    )).rejects.toThrow(
       /No script named "test".*Available scripts: build/,
     );
   });
@@ -277,10 +279,10 @@ describe(runScript, () => {
       vi.mocked(PackageScriptOverride.find).mockResolvedValueOnce('build!');
       vi.mocked(Executor.run).mockResolvedValue(0);
 
-      const exitCode = await runScript({
-        context: { cwd: '/cwd', env: {} },
-        parameters: { scriptArgs: ['--watch'], scriptName: 'build' },
-      });
+      const exitCode = await runScript(
+        { scriptArgs: ['--watch'], scriptName: 'build' },
+        { cwd: '/cwd', env: {} },
+      );
 
       expect(PackageScriptOverride.find).toHaveBeenCalledWith({ cwd: '/cwd', name: 'build' });
       expect(Executor.run).toHaveBeenCalledWith({
@@ -293,6 +295,7 @@ describe(runScript, () => {
           MANAGED_SCRIPT_NAME: 'build',
         },
         runner: 'npm',
+        stdio: 'inherit',
       });
       expect(exitCode).toBe(0);
     });
@@ -302,7 +305,10 @@ describe(runScript, () => {
       vi.mocked(PackageScriptOverride.find).mockResolvedValueOnce('build!');
       vi.mocked(Executor.run).mockResolvedValue(0);
 
-      await runScript({ context: { cwd: '/cwd', env: {} }, parameters: { scriptName: 'build' } });
+      await runScript(
+        { scriptName: 'build' },
+        { cwd: '/cwd', env: {} },
+      );
 
       expect(Executor.run).toHaveBeenCalledWith(expect.objectContaining({ args: ['run', 'build!'], runner: 'npm' }));
     });
@@ -312,7 +318,10 @@ describe(runScript, () => {
       vi.mocked(PackageScriptOverride.find).mockResolvedValueOnce('other!');
       vi.mocked(Executor.run).mockResolvedValue(0);
 
-      await expect(runScript({ context: { cwd: '/cwd', env: {} }, parameters: { scriptName: 'other' } })).resolves.toBe(0);
+      await expect(runScript(
+        { scriptName: 'other' },
+        { cwd: '/cwd', env: {} },
+      )).resolves.toBe(0);
       expect(Executor.run).toHaveBeenCalledWith(expect.objectContaining({ args: ['run', 'other!'], runner: 'npm' }));
     });
 
@@ -327,10 +336,10 @@ describe(runScript, () => {
         },
       });
 
-      await runScript({
-        context: { cwd: '/cwd', dryRun: true, env: {}, stdio: ['inherit', stdout, 'inherit'] },
-        parameters: { scriptName: 'build' },
-      });
+      await runScript(
+        { scriptName: 'build' },
+        { cwd: '/cwd', dryRun: true, env: {}, stdio: ['inherit', stdout, 'inherit'] },
+      );
 
       expect(chunks.join('')).toBe("$ npm run 'build!'\n");
       expect(Executor.run).not.toHaveBeenCalled();
@@ -341,7 +350,10 @@ describe(runScript, () => {
       vi.mocked(PackageScriptOverride.find).mockResolvedValueOnce('build!');
       vi.mocked(Executor.run).mockResolvedValue(2);
 
-      await expect(runScript({ context: { cwd: '/cwd', env: {} }, parameters: { scriptName: 'build' } })).rejects.toThrow(
+      await expect(runScript(
+        { scriptName: 'build' },
+        { cwd: '/cwd', env: {} },
+      )).rejects.toThrow(
         'Script "build!" exited with code 2.',
       );
     });

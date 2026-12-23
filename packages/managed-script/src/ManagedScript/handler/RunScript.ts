@@ -73,6 +73,7 @@ export async function RunScript(command: ManagedScriptCommand.RunScript): Promis
 
   // Prepare the environment variables for the script execution.
   const scriptEnv = {
+    ...env,
     [ManagedScriptEnv.Color]: color,
     [ManagedScriptEnv.ConfigDir]: origin.configDir,
     [ManagedScriptEnv.ConfigFile]: origin.configFile,
@@ -80,7 +81,7 @@ export async function RunScript(command: ManagedScriptCommand.RunScript): Promis
     [ManagedScriptEnv.LogLevel]: logLevel,
     [ManagedScriptEnv.Name]: name,
   };
-  const exitCode = await Executor.run({ ...invocation.target, cwd, env: scriptEnv });
+  const exitCode = await Executor.run({ ...invocation.target, cwd, env: scriptEnv, stdio });
 
   if (exitCode !== 0) {
     throw new Error(`Script "${scriptLabel}" exited with code ${exitCode}.`);
