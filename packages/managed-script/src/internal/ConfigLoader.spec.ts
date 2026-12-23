@@ -6,9 +6,9 @@ import { runScript } from '../ManagedScript/runScript.js';
 import { ConfigLoader } from './ConfigLoader.js';
 
 describe('ConfigLoader', () => {
-  const TEST_PATH = '.cache/managed-script-config';
-  const RUNNER_TEST_PATH = '.cache/managed-script-config-runner';
-  const EXTENDS_TEST_PATH = '.cache/managed-script-config-extends';
+  const TEST_PATH = nodePath.join('.temp', 'managed-script-config');
+  const RUNNER_TEST_PATH = nodePath.join('.temp', 'managed-script-config-runner');
+  const EXTENDS_TEST_PATH = nodePath.join('.temp', 'managed-script-config-extends');
 
   beforeEach(async () => {
     await rm(TEST_PATH, { force: true, recursive: true });
