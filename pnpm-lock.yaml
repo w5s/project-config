@@ -315,8 +315,8 @@ importers:
         specifier: workspace:*
         version: link:../tsdown-config
       browserslist:
-        specifier: 4.29.6
-        version: 4.29.6
+        specifier: 4.30.0
+        version: 4.30.0
       lodash-es:
         specifier: 4.18.1
         version: 4.18.1
@@ -2297,8 +2297,8 @@ packages:
     resolution: {integrity: sha512-yQbXgO/OSZVD2IsiLlro+7Hf6Q18EJrKSEsdoMzKePKXct3gvD8oLcOQdIzGupr5Fj+EDe8gO/lxc1BzfMpxvA==}
     engines: {node: '>=8'}
 
-  browserslist@4.29.6:
-    resolution: {integrity: sha512-CmVVIQ3RVc5HxYEc9X84GvxK/C8C1wH8TlKAiO7uTxF8PDwt7r8t9Qk3J9NkMOVzX5O/HbLv3yzxZg9HPrnI9w==}
+  browserslist@4.30.0:
+    resolution: {integrity: sha512-t4ozzUM4hG9tl8A7aKwCVFmXBSbKDkYeduivsnuYQ50ZremInN4uYkxAq4AnwqLxOp03cC4cMf3Dl2VkCxOUEQ==}
     engines: {node: ^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7}
     hasBin: true
 
@@ -8325,13 +8325,13 @@ snapshots:
     dependencies:
       fill-range: 7.1.1
 
-  browserslist@4.29.6:
+  browserslist@4.30.0:
     dependencies:
       baseline-browser-mapping: 2.11.45
       caniuse-lite: 1.0.30001835
       electron-to-chromium: 1.5.513
       node-releases: 2.0.70
-      update-browserslist-db: 1.4.0(browserslist@4.29.6)
+      update-browserslist-db: 1.4.0(browserslist@4.30.0)
 
   builtin-modules@5.5.0: {}
 
@@ -8693,7 +8693,7 @@ snapshots:
 
   core-js-compat@3.52.0:
     dependencies:
-      browserslist: 4.29.6
+      browserslist: 4.30.0
 
   core-util-is@1.0.3: {}
 
@@ -9482,7 +9482,7 @@ snapshots:
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       '@eslint/css-tree': 4.1.5
-      browserslist: 4.29.6
+      browserslist: 4.30.0
       change-case: 5.4.4
       ci-info: 4.5.0
       core-js-compat: 3.52.0
@@ -12773,9 +12773,9 @@ snapshots:
 
   unzip-response@2.0.1: {}
 
-  update-browserslist-db@1.4.0(browserslist@4.29.6):
+  update-browserslist-db@1.4.0(browserslist@4.30.0):
     dependencies:
-      browserslist: 4.29.6
+      browserslist: 4.30.0
       escalade: 3.2.0
       picocolors: 1.1.1
 
