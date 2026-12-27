@@ -52,6 +52,22 @@ describe(defineConfig, () => {
     });
   });
 
+  it('does not override JSON schema validator settings for consumers', async () => {
+    const config = await defineConfig({
+      plugins: {
+        ...disabledPlugins,
+        jsonc: true,
+        markdown: true,
+        toml: true,
+        yml: true,
+      },
+    });
+
+    for (const entry of config) {
+      expect(entry.settings?.['json-schema-validator-2']).toBeUndefined();
+    }
+  });
+
   it('appends todo configs before final overrides', async () => {
     const todo: DefineConfigOptions['todo'] = [{ name: 'w5s/todo', rules: { 'no-undef': 'error' } }];
     const overrides: DefineConfigOptions['overrides'] = [{ files: ['**/*.ts'], rules: { semi: 'error' } }];

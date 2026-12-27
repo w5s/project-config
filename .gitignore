@@ -144,6 +144,9 @@ dist
 #==================================================================================================
 # END MANAGED BLOCK
 
+# JSON schema validator cache fixture
+!packages/eslint-config/test/json/.cache/
+
 # skill-creator eval scratch (sibling of each skill dir, e.g. skills/<name>-workspace)
 *-workspace/
 
