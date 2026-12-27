@@ -1,4 +1,4 @@
-import { Options as ZXDefaultOptions, ProcessOutput, ProcessPromise } from "zx";
+import { Options as ZXDefaultOptions, ProcessOutput, ProcessOutput as ZXProcessOutput, ProcessPromise } from "zx";
 import { CommandContext, LogLevel, StdioOptions } from "./type-94af4b11.js";
 interface ZXOptions extends ZXDefaultOptions {
   /**
@@ -76,4 +76,4 @@ export declare function zx(options?: CreateZXOptions): ZXShell;
  * ```
  */
 export declare const $: ZXShell;
-export type { ZXDefaultOptions, ZXOptions, ZXShell };
+export type { ZXDefaultOptions, ZXOptions, ZXProcessOutput, ZXShell };

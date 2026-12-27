@@ -52,7 +52,7 @@
     "test/src": "pnpm exec vitest run",
     "test_:rule-coverage": "eslint-find-rules --unused",
     "typecheck": "pnpm run \"/^typecheck\\/.*/\"",
-    "typecheck/src": "pnpm exec tsc --noEmit"
+    "typecheck/src": "pnpm --workspace-root exec tsc --noEmit -p packages/eslint-config"
   },
   "dependencies": {
     "@e18e/eslint-plugin": "~0.8.0",
