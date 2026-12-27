@@ -7,6 +7,7 @@ export * from './zx/isCI.js';
 export * from './zx/zx.js';
 export type * from './zx/ZXOptions.js';
 export type * from './zx/ZXShell.js';
+export type { ProcessOutput as ZXProcessOutput } from 'zx';
 
 /**
  * Default `$` preset for scripts launched by managed-script.

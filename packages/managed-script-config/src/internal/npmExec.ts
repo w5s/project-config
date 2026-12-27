@@ -1,4 +1,4 @@
-import type { ZXShell } from '@w5s/managed-script/zx';
+import type { ZXProcessOutput, ZXShell } from '@w5s/managed-script/zx';
 
 import { detectAgent } from './detectAgent.js';
 import { npmCommandOrThrow } from './npmCommandOrThrow.js';
@@ -18,7 +18,7 @@ import { npmCommandOrThrow } from './npmCommandOrThrow.js';
  * await npmExec($)('lefthook', ['install']);
  * ```
  */
-export function npmExec(shell: ZXShell) {
+export function npmExec(shell: ZXShell): (command: string, args: ReadonlyArray<string>) => Promise<ZXProcessOutput> {
   return async (command: string, args: ReadonlyArray<string>) => {
     const agent = await detectAgent();
     const resolved = npmCommandOrThrow(agent, 'execute-local', [command, ...args]);

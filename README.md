@@ -1,5 +1,10 @@
 # Project Configuration Presets
 
+## Development
+
+The workspace uses TypeScript 7 for type checking. TypeScript 6 remains installed
+alongside it for tools such as typescript-eslint that require the legacy compiler API.
+
 ## Packages
 
 <!-- AUTO-GENERATED-CONTENT:START (SUBPACKAGE_LIST:verbose=true) -->

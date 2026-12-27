@@ -63,6 +63,7 @@
     "@lerna-lite/publish": "5.9.2",
     "@types/node": "26.6.12",
     "@types/parse-gitignore": "1.0.2",
+    "@typescript/native": "npm:typescript@7.1.2",
     "@w5s/agent-config": "workspace:*",
     "@w5s/commitlint-config": "workspace:*",
     "@w5s/conventional-changelog": "workspace:*",
@@ -85,7 +86,7 @@
     "skills": "1.11.0",
     "tsdown": "0.23.11",
     "turbo": "2.11.17",
-    "typescript": "6.0.3",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
     "vite": "8.4.4",
     "vitest": "5.1.2"
   },

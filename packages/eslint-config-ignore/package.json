@@ -50,7 +50,7 @@
     "test": "pnpm run \"/^test\\/.*/\"",
     "test/src": "pnpm exec vitest run",
     "typecheck": "pnpm run \"/^typecheck\\/.*/\"",
-    "typecheck/src": "pnpm exec tsc --noEmit"
+    "typecheck/src": "pnpm --workspace-root exec tsc --noEmit -p packages/eslint-config-ignore"
   },
   "dependencies": {
     "find-up": "^8.0.0",
