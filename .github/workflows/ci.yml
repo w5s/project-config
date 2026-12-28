@@ -22,12 +22,12 @@ jobs:
       - name: ⬇️ Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: ⚙️ Setup
-        uses: w5s/actions/setup@51cb2049516aeff59c98a01d2757dab33806b609 # main
+        uses: w5s/actions/setup@2a79877cdd63240a234619962ad84614ea2fc68c # main
       - name: 🔨 Build
-        uses: w5s/actions/task@51cb2049516aeff59c98a01d2757dab33806b609 # main
+        uses: w5s/actions/task@2a79877cdd63240a234619962ad84614ea2fc68c # main
         with:
           task: build
       - name: 🔍 Validate
-        uses: w5s/actions/task@51cb2049516aeff59c98a01d2757dab33806b609 # main
+        uses: w5s/actions/task@2a79877cdd63240a234619962ad84614ea2fc68c # main
         with:
           task: validate
